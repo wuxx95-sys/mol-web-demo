@@ -126,11 +126,11 @@ footer img{height:30px;filter:brightness(0) invert(1)}
 
 <footer><div class="wrap"><img src="img/hyweb.png" alt="凌網資訊"><span>116年度勞動部暨所屬機關全球資訊網共通管理平台改版及維護案・畫面為雛型示意</span></div></footer>
 
-<script data-goatcounter="https://hyweb-sys.goatcounter.com/count" data-goatcounter-settings='{"allow_local":false,"no_onload":true}' async src="https://gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://hyweb-mol.goatcounter.com/count" data-goatcounter-settings='{"allow_local":false,"no_onload":true}' async src="https://gc.zgo.at/count.js"></script>
 <script>
 {
 const v=document.getElementById('v'),go=document.getElementById('go'),sent={},src=(new URLSearchParams(location.search).get('src')||'direct').replace(/[^a-z0-9_-]/gi,'').slice(0,20)||'direct';
-function track(e){if(sent[e])return;sent[e]=1;let n=0;(function t(){if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'mol-web-demo/'+src+'/'+e,title:'mol-web-demo '+e,event:true});else if(n++<40)setTimeout(t,250)})()}
+function track(e){if(sent[e])return;sent[e]=1;let n=0;(function t(){if(window.goatcounter&&goatcounter.count)goatcounter.count({path:''+src+'/'+e,title:''+e,event:true});else if(n++<40)setTimeout(t,250)})()}
 function fs(){try{const f=v.requestFullscreen||v.webkitRequestFullscreen;if(f&&!document.fullscreenElement){const p=f.call(v);if(p&&p.then)p.then(()=>{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}).catch(()=>{})}else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()}catch(e){}}
 track('open');
 if(!/github\.io$/.test(location.hostname))for(const a of document.querySelectorAll('a[data-art]')){a.href=a.dataset.art;a.target='_blank';a.rel='noopener'}
