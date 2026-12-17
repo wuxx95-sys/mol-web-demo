@@ -36,7 +36,7 @@ const morph=()=>{if(!FR)return;const H=innerHeight,r=RW.getBoundingClientRect(),
 const policy=d.querySelector('.policy'),trend=d.querySelector('.trend'),num=d.querySelector('[data-n]'),E=$('[data-e]'),K=$('[data-k]'),FU=$('.full');
 const P=$('[data-p],[data-x],.tilt').map(e=>({e,h:e.closest('.mosaic,.type,.stage,section'),p:+e.dataset.p||0,x:+e.dataset.x||0,t:e.classList.contains('tilt')}));
 let y=scrollY,mx=0,my=0,tx=0,ty=0,ti=-1;addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1}},{passive:true});
-function f(){const H=innerHeight,m=M()?.3:C(innerWidth/1440,.5,1);y+=(scrollY-y)*.14;if(Math.abs(scrollY-y)<.3)y=scrollY;const lag=scrollY-y;mx+=(tx-mx)*.06;my+=(ty-my)*.06;
+function f(){const H=innerHeight,m=M()?.6:C(innerWidth/1440,.5,1);y+=(scrollY-y)*.14;if(Math.abs(scrollY-y)<.3)y=scrollY;const lag=scrollY-y;mx+=(tx-mx)*.06;my+=(ty-my)*.06;
  if(scrollY<H*3.2)dive();
  morph();
  for(const s of K){const r=s.getBoundingClientRect(),t=r.top+lag;if(r.bottom>-200&&r.top<H+200)s.style.setProperty('--k',C((H-t)/(H+r.height)).toFixed(4))}
