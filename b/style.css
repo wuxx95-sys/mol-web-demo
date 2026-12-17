@@ -155,3 +155,16 @@ footer{background:var(--deep);padding:36px;display:flex;justify-content:center}f
 @media(max-width:760px){#f-zh .frost,#f-zh .fs::before{display:none}}
 
 .gt .pw{margin-top:8px;font-weight:600;letter-spacing:.04em}.gt .pw b{color:var(--sun);font-size:1.1em}
+
+/* 2026-12-17 手機版開場：同樣是鏡頭推進筆電、螢幕轉正（直式構圖） */
+@media(max-width:760px){
+.js .dive{height:calc(100svh + 100svh);background:#163f42}
+.js .hero{position:sticky;top:0;height:100svh;min-height:0;max-height:none;padding-top:92px;display:flex;flex-direction:column;justify-content:flex-start;background:#163f42}
+.js .hero .cam{position:absolute;inset:0;margin:0;order:0}
+.js .hero .bgl{position:absolute;inset:0;margin:0;height:100%;-webkit-mask-image:none;mask-image:none}
+.js .hero .bgl img{height:100%;object-fit:cover;object-position:60% 40%}
+.js .hero .hp{display:none}
+.js .scr{display:block}
+.js .hero::before{content:"";position:absolute;inset:0 0 auto;height:46%;z-index:1;pointer-events:none;background:linear-gradient(#163f42 30%,rgba(22,63,66,0));opacity:var(--o,1)}
+.js .hero .ht,.js .hero .ver,.js .hero .htx{opacity:var(--o,1)}
+}
