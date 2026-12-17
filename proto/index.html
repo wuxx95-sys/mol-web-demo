@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>前往線上操作雛型</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f1730;color:#fff;font:16px/1.7 "Noto Sans TC",system-ui,sans-serif;text-align:center}
+a{color:#f6d27a}p{margin:.4em}</style></head>
+<body><div><p>正在前往線上操作雛型…</p><p>登入密碼：<b>hyweb</b></p><p><a id="go" href="https://old-tree-4b19.var3710la.workers.dev/">沒有自動跳轉請點這裡</a></p></div>
+<script>(()=>{const T='https://old-tree-4b19.var3710la.workers.dev/';
+const src=(new URLSearchParams(location.search).get('src')||'direct').replace(/[^\w-]/g,'');
+let gone=false;const go=()=>{if(!gone){gone=true;location.replace(T)}};
+if(/github\.io$/.test(location.hostname)){const u='https://hyweb-mol.goatcounter.com/count?p='+encodeURIComponent('proto/'+src+'/open')+'&t='+encodeURIComponent('proto open')+'&e=true&rnd='+Math.random().toString(36).slice(2);
+ let ok=false;try{ok=navigator.sendBeacon&&navigator.sendBeacon(u)}catch(e){}
+ if(!ok){const i=new Image();i.onload=i.onerror=go;i.src=u}}
+setTimeout(go,450)})();</script></body></html>
