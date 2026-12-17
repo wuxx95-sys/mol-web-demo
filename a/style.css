@@ -580,12 +580,7 @@ img.ph{height:84vw}
 .js .qs p{transform:translateX(calc((1 - var(--e,1))*60vw))!important}
 }
 
-@media(prefers-reduced-motion:reduce){
-html{scroll-behavior:auto}
-.tick div,.cue.go{animation:none}
-.full,.policy{height:auto}
-.trend{--g2:1}
-}
+
 
 /* 2026-12-15 改版 2：開場暖光照亮、手機與平板畫面變形（與 B 版做出區隔） */
 .glow{display:none}
@@ -619,7 +614,7 @@ html{scroll-behavior:auto}
 .stp span{padding:6px 14px;font-size:15px}
 .fr{left:50%;top:66%}
 }
-@media(prefers-reduced-motion:reduce){.js .rwd{height:auto}.js .rwd .stk{position:relative}}
+
 /* 簡潔版：中間段落不放手機框 */
 .lite .p1 .win{margin-right:0}
 .lite .p2 .win{margin-left:0}

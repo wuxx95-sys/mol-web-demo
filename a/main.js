@@ -1,4 +1,4 @@
-(()=>{const d=document,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,$=(s,r=d)=>[...r.querySelectorAll(s)],C=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),M=()=>innerWidth<=760;
+(()=>{const d=document,calm=false,$=(s,r=d)=>[...r.querySelectorAll(s)],C=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),M=()=>innerWidth<=760;
 // 影片：進入畫面才播放，離開就停；點影片可暫停
 const vo=new IntersectionObserver(a=>a.forEach(({target:v,isIntersecting:i})=>{i&&!v._stop?v.play().catch(()=>{}):v.pause()}),{threshold:.15});
 if(M())$('video[data-m]').forEach(v=>{v.src=v.dataset.m;v.poster=v.dataset.m.replace('.mp4','.jpg');delete v.dataset.cues});

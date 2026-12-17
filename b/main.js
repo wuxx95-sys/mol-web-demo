@@ -1,4 +1,4 @@
-(()=>{const d=document,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,$=(s,r=d)=>[...r.querySelectorAll(s)],C=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+(()=>{const d=document,calm=false,$=(s,r=d)=>[...r.querySelectorAll(s)],C=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 // 影片：進入畫面才播放，離開就停；每支都有暫停鍵
 const vo=new IntersectionObserver(a=>a.forEach(({target:v,isIntersecting:i})=>{i&&!v._stop?v.play().catch(()=>{}):v.pause()}),{threshold:.15});
 if(innerWidth<=760)$('video[data-m]').forEach(v=>{v.src=v.dataset.m;v.poster=v.dataset.m.replace('.mp4','.jpg');delete v.dataset.cues});
@@ -37,7 +37,7 @@ const rp=d.querySelector('.r1'),NS='http://www.w3.org/2000/svg',dots=['halo','do
 const objs=d.querySelector('.objs'),E=$('[data-e]'),burst=()=>$('figure',objs).forEach((e,i)=>{e.style.setProperty('--bx',objs.clientWidth/2-e.offsetLeft-e.offsetWidth/2+'px');e.style.setProperty('--by',objs.clientHeight/2-e.offsetTop-e.offsetHeight/2+'px');e.style.setProperty('--sp',i%2?70:-70);e.style.setProperty('--dp',[-26,18,-14,34,-20,24,-30,16][i%8])});burst();addEventListener('resize',burst);addEventListener('load',burst);
 // 視差：以「區塊」位置計算，滑順跟隨
 const hero=d.querySelector('.hero'),road=d.querySelector('.road'),city=d.querySelector('.city'),ask=d.querySelector('.ask'),num=d.querySelector('[data-n]');
-const P=$('[data-p],[data-x],.tilt').map(e=>({e,h:e.closest('.st,.mosaic,.type,section'),p:+e.dataset.p||0,x:+e.dataset.x||0,r:+e.dataset.r||0,t:e.classList.contains('tilt')})),K=$('[data-k]'),FU=$('.full'),FC=matchMedia('(prefers-reduced-motion:reduce)').matches?[]:$('.fc2');
+const P=$('[data-p],[data-x],.tilt').map(e=>({e,h:e.closest('.st,.mosaic,.type,section'),p:+e.dataset.p||0,x:+e.dataset.x||0,r:+e.dataset.r||0,t:e.classList.contains('tilt')})),K=$('[data-k]'),FU=$('.full'),FC=false?[]:$('.fc2');
 let y=scrollY,mx=0,my=0,tx=0,ty2=0,last=-1;addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){tx=e.clientX/innerWidth*2-1;ty2=e.clientY/innerHeight*2-1}},{passive:true});
 function f(){const H=innerHeight,m=innerWidth<=760?.6:C(innerWidth/1440,.5,1);y+=(scrollY-y)*.14;if(Math.abs(scrollY-y)<.3)y=scrollY;const lag=scrollY-y;mx+=(tx-mx)*.06;my+=(ty2-my)*.06;
  if(scrollY<H*3.2){dive();hero.style.setProperty('--mx',mx.toFixed(3));hero.style.setProperty('--my',my.toFixed(3))}
