@@ -636,3 +636,13 @@ img.ph{height:84vw}
 @media(max-width:760px){#f-zh .frost,#f-zh .fs::before{display:none}}
 
 .gt .pw{margin-top:8px;font-weight:600;letter-spacing:.04em}.gt .pw b{color:var(--gold2);font-size:1.1em}
+
+/* 2026-12-17 手機版開場：同樣由暗轉亮、暖光照出筆電（直式構圖） */
+@media(max-width:760px){
+.js .dive{height:calc(100svh + 85svh);background:#070b1a}
+.js .hero{position:sticky;top:0;height:100svh;min-height:0;justify-content:center;padding-top:72px;overflow:hidden}
+.js .cam{--r:calc(4 + var(--z,0)*70);-webkit-mask-image:radial-gradient(circle at 56% 58%,#000 calc(var(--r)*1%),rgba(0,0,0,.25) calc(var(--r)*1% + 14%),transparent calc(var(--r)*1% + 30%));mask-image:radial-gradient(circle at 56% 58%,#000 calc(var(--r)*1%),rgba(0,0,0,.25) calc(var(--r)*1% + 14%),transparent calc(var(--r)*1% + 30%))}
+.js .cam .bgl{-webkit-mask-image:none;mask-image:none;filter:brightness(calc(.7 + var(--z,0)*.3))}
+.js .glow{display:block;position:absolute;z-index:1;left:56%;top:66%;width:150vw;height:150vw;translate:-50% -50%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(246,210,122,calc(.6 - var(--z,0)*.5)),rgba(230,168,23,0) 60%);mix-blend-mode:screen;scale:calc(.35 + var(--z,0)*.9)}
+.js .hero .ht{opacity:calc(.55 + var(--z,0)*.45)}
+}

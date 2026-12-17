@@ -27,7 +27,7 @@ $('.ht,.hd,.say h2,.dusk h2,.eng h2,.end h2,.nexta h2').forEach(h=>{let n=0;cons
 $('.crowd').forEach(e=>lo.observe(e));
 // 開場：從筆電的暖光往外照亮整個場景
 const hero=d.querySelector('.hero');
-const dive=()=>{if(M())return;hero.style.setProperty('--z',C(y/(innerHeight*1.15)).toFixed(4))};
+const dive=()=>{hero.style.setProperty('--z',C(y/(innerHeight*(M()?.7:1.15))).toFixed(4))};
 // 手機與平板：同一個框從電腦變平板再變手機
 const RW=d.querySelector('.rwd'),FR=RW&&RW.querySelector('.fr'),FL=FR?[...FR.children]:[],STP=RW?$('.stp span',RW):[];
 const morph=()=>{if(!FR)return;const H=innerHeight,r=RW.getBoundingClientRect(),p=C(-r.top/(r.height-H)),m=M(),W=m?[[.86,1900/1240],[.6,1000/1439],[.4,780/1688]]:[[.5,1900/1240],[.25,1000/1439],[.15,780/1688]],t=C((p-.12)/.76)*2,i=Math.min(1,Math.floor(t)),k=t-i,e=k*k*(3-2*k),w=(W[i][0]+(W[i+1][0]-W[i][0])*e)*innerWidth,ar=W[i][1]+(W[i+1][1]-W[i][1])*e;

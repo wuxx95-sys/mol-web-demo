@@ -5,7 +5,7 @@ const S='.vid,.fan img,.deck,.chart,.belt .row article,.acc figure,.ring,.feat,.
 const E=[...d.querySelectorAll(S)].filter(e=>!e.closest('.rv')&&!e.classList.contains('rv'));
 const o=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
 E.forEach((e,i)=>{e.classList.add('mr');if(!e.hasAttribute('data-p')&&!e.hasAttribute('data-x'))e.classList.add('mt');e.style.transitionDelay=(i%3)*.08+'s';o.observe(e)});
-const h=d.querySelector('.hero .bgl img')||d.querySelector('.hero .bgl'),H=innerHeight;let t=0;
+const h=d.querySelector('.dive')?null:(d.querySelector('.hero .bgl img')||d.querySelector('.hero .bgl')),H=innerHeight;let t=0;
 const f=()=>{t=0;const y=Math.min(scrollY/H,1);if(h)h.style.transform=`scale(${(1.12-y*.12).toFixed(4)}) translateY(${(y*6).toFixed(2)}%)`};
 addEventListener('scroll',()=>{if(!t){t=1;requestAnimationFrame(f)}},{passive:true});f()})();
 /* iPhone 省電模式會擋自動播放：使用者第一次觸碰或捲動時，把畫面中的影片補播 */
