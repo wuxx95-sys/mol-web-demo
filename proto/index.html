@@ -7,7 +7,7 @@ a{color:#f6d27a}p{margin:.4em}</style></head>
 <script>(()=>{const T='https://old-tree-4b19.var3710la.workers.dev/';
 const src=(new URLSearchParams(location.search).get('src')||'direct').replace(/[^\w-]/g,'');
 let gone=false;const go=()=>{if(!gone){gone=true;location.replace(T)}};
-if(/github\.io$/.test(location.hostname)){const u='https://hyweb-mol.goatcounter.com/count?p='+encodeURIComponent('proto/'+src+'/open')+'&t='+encodeURIComponent('proto open')+'&e=true&rnd='+Math.random().toString(36).slice(2);
+if(/github\.io$/.test(location.hostname)){const u='https://hyweb-mol.goatcounter.com/count?p='+encodeURIComponent('proto/'+src+'/open')+'&t='+encodeURIComponent('proto open')+'&e=true&b=0&s='+(screen.width||0)+'&q='+encodeURIComponent(location.search)+'&rnd='+Math.random().toString(36).slice(2);
  let ok=false;try{ok=navigator.sendBeacon&&navigator.sendBeacon(u)}catch(e){}
  if(!ok){const i=new Image();i.onload=i.onerror=go;i.src=u}}
 setTimeout(go,450)})();</script></body></html>
