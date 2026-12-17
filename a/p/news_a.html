@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新聞公告－勞動部全球資訊網（A 版提案）</title>
+<link rel="stylesheet" href="common.css">
+<style>
+/* VOICE 部會新聞台：政策與新聞先行
+   IDEA 首屏就是政策宣導輪播，第二屏是圖文化新聞
+   PICTURE 勞動部現行宣導 banner＋新聞卡片（有圖用圖、無圖用預設圖）
+   COLOUR 白底、勞動部藍主色、青綠與暖金點綴
+   LAYOUT 寬幅輪播→浮起的搜尋霧玻璃卡→新聞三欄輪播→數據帶→業務→問答 */
+.hero{padding:26px 0 0;background:linear-gradient(180deg,var(--blue-50) 0,#fff 78%)}
+.hero .car{border-radius:26px;overflow:hidden;box-shadow:var(--sh);background:#fff}
+.hero .track>a{aspect-ratio:4/1;display:block}
+.hero .track img{width:100%;height:100%;object-fit:cover}
+.hbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:16px 4px 0}
+.chips{display:flex;gap:10px;flex-wrap:wrap;flex:1}
+.dot{min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font-family:inherit;font-weight:700;font-size:1rem;color:var(--body);cursor:pointer}
+.dot[aria-current=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.round{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);flex:none}
+.round svg{width:22px;height:22px}
+.pause{display:inline-flex;align-items:center;gap:6px;min-height:52px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font-family:inherit;font-weight:700;font-size:1rem;cursor:pointer;color:var(--ink)}
+.pause svg{width:18px;height:18px}
+.find{position:relative;margin-top:30px;background:rgba(255,255,255,.55);backdrop-filter:blur(26px);border:1px solid rgba(255,255,255,.8);border-radius:24px;box-shadow:0 24px 60px -30px rgba(43,76,155,.45);padding:22px 26px;display:grid;grid-template-columns:auto 1fr;gap:12px 22px;align-items:center}
+.find::before{content:"";position:absolute;z-index:-1;width:260px;height:260px;right:6%;top:-90px;border-radius:50%;background:radial-gradient(circle,rgba(230,168,23,.35),transparent 70%)}
+.find label{font-weight:800;color:var(--ink);font-size:1.25rem}
+.sbox{display:flex;gap:10px}
+.sbox input{flex:1;min-height:56px;border-radius:999px;border:1.5px solid #cfd5e6;padding:0 24px;font-family:inherit;font-size:1.0625rem;background:#fff}
+.hot{grid-column:2;display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;font-size:.9375rem;color:var(--muted)}
+.hot a{background:var(--gold-50);color:#7a5400;border-radius:999px;padding:4px 14px;font-weight:700}
+.sechd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.sechd .en{font:200 clamp(2.5rem,5vw,4rem)/1 "PingFang TC","Noto Sans TC",sans-serif;letter-spacing:-.02em;color:var(--blue);display:block;margin-bottom:6px}
+[role=tablist]{display:flex;gap:6px;background:var(--bg);padding:6px;border-radius:999px;flex-wrap:wrap}
+[role=tab]{min-height:52px;padding:0 24px;border:0;border-radius:999px;background:none;font-family:inherit;font-weight:700;font-size:1.0625rem;color:var(--muted);cursor:pointer}
+[role=tab][aria-selected=true]{background:#fff;color:var(--blue);box-shadow:0 6px 16px -10px rgba(28,31,58,.4)}
+.news .track{gap:24px;padding:6px 2px 18px}
+.news .track>article{flex:0 0 calc((100% - 48px)/3)}
+.card{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;height:100%;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.card .pic{aspect-ratio:16/9}
+.card .pic img{width:100%;height:100%;object-fit:cover}
+.card .pic.def img{width:40%;height:auto;object-fit:contain}
+.card .tx{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:1.125rem;font-weight:700;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card time{margin-top:auto;color:var(--muted);font-size:.9375rem;font-variant-numeric:tabular-nums}
+.t-news{background:var(--blue-50);color:var(--blue)}.t-cl{background:var(--peach);color:#9a3d12}
+.nctl{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.board{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+.board li{display:flex;gap:16px;padding:18px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+.board time{flex:none;font-weight:700;color:var(--teal);font-variant-numeric:tabular-nums;font-size:.9375rem}
+.board small{display:block;color:var(--muted);font-size:.9375rem}
+.rec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.rec a{display:flex;gap:16px;align-items:center;padding:20px;border-radius:var(--r);background:#fff;border:1px solid var(--line);font-weight:700;color:var(--ink);min-height:104px;line-height:1.5}
+.rec a:hover{border-color:var(--blue);background:var(--blue-50)}
+.rec .lbl{text-wrap:balance}
+.ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;flex:none}
+.ic svg{width:28px;height:28px}
+.i1{background:var(--blue-50);color:var(--blue)}.i2{background:var(--gold-50);color:#a26f00}.i3{background:var(--teal-50);color:var(--teal)}.i4{background:var(--lav-50);color:var(--lav)}
+.stat{background:linear-gradient(180deg,var(--teal-50),#f3f8fb)}
+.sgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.sgrid div{background:rgba(255,255,255,.7);border:1px solid #fff;border-radius:var(--r);padding:22px 20px;display:flex;flex-direction:column;gap:6px}
+.sgrid h3{font-size:1rem;font-weight:700;color:var(--body);min-height:3.2em}
+.sgrid b{font:600 clamp(1.9rem,2.6vw,2.4rem)/1.1 "PingFang TC","Noto Sans TC",sans-serif;color:var(--teal)}
+.sgrid b small{font:700 1rem "Noto Sans TC";margin-left:4px;color:var(--body)}
+.sgrid span{font-size:.9375rem;color:var(--muted)}
+.biz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.biz article{border-radius:var(--r);padding:26px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.biz h3{font-size:1.25rem;display:flex;gap:14px;align-items:center}
+.biz ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.biz li a{display:inline-flex;padding:6px 14px;border-radius:999px;background:var(--bg);font-size:.9375rem}
+.faq{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.faqcats{display:flex;flex-wrap:wrap;gap:10px}
+.faqcats button{min-height:52px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-family:inherit;font-weight:700;font-size:1rem;color:var(--body);cursor:pointer}
+.faqcats button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.faqcount{font-weight:700;color:var(--teal)}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;list-style:none;display:flex;gap:14px;align-items:flex-start;padding:16px 4px;font-weight:700;color:var(--ink);font-size:1.0625rem}
+summary::before{content:"Q";flex:none;width:34px;height:34px;border-radius:50%;background:var(--teal-50);color:var(--teal);display:grid;place-items:center;font:600 1rem "PingFang TC","Noto Sans TC",sans-serif}
+details p{margin:0 0 18px 48px}
+.org{display:flex;flex-wrap:wrap;gap:12px}
+.org a{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:999px;border:1px solid var(--line);font-weight:700;background:#fff}
+.soc{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:1100px){.sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.rec{grid-template-columns:repeat(2,minmax(0,1fr))}.biz{grid-template-columns:repeat(2,minmax(0,1fr))}.news .track>article{flex-basis:calc((100% - 24px)/2)}}
+@media(max-width:700px){
+  .hero{padding-top:14px}.hero .car{border-radius:18px}
+  .find{grid-template-columns:1fr;padding:18px}.hot{grid-column:1}
+  .sbox .btn{padding:0 18px}
+  .news .track>article{flex-basis:84%}
+  .board{grid-template-columns:1fr}
+  .sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sgrid h3{min-height:0}
+  .rec,.biz{grid-template-columns:1fr}
+  .chips{display:none}
+  [role=tab]{padding:0 16px}
+  details p{margin-left:0}
+}
+
+/* ===== A 版風格：穩重、俐落、新聞版面 ===== */
+:root{--r:8px;--bg:#f4f6fa;--sh:none}
+body{background:#fff}
+.btn,.pause,.dot,[role=tab],.faqcats button,.org a,.round{border-radius:8px!important}
+.btn.solid{background:var(--blue)}
+.hero{background:#fff;padding-top:24px}
+.hero .car{border-radius:8px;box-shadow:none;border:1px solid var(--line)}
+.find{background:#fff;backdrop-filter:none;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:8px;box-shadow:0 10px 30px -24px rgba(28,31,58,.5)}
+.find::before{display:none}
+.sbox input{border-radius:8px}
+.hot a{border-radius:6px;background:var(--gold-50)}
+.colhd{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:28px}
+.colhd h2.sec{display:flex;align-items:center;gap:14px;font-weight:900;font-size:clamp(1.75rem,2.6vw,2.125rem)}
+.colhd h2.sec::before{content:"";width:8px;height:1.1em;background:var(--blue);border-radius:2px}
+.colhd .rule{flex:1;height:2px;background:linear-gradient(90deg,var(--ink) 0 64px,var(--line) 64px);min-width:40px}
+.mlink{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--blue);min-height:44px}
+.mlink:hover{text-decoration:underline}
+[role=tablist]{background:none;padding:0;border:1px solid var(--line);border-radius:8px;gap:0;overflow:hidden}
+[role=tab]{border-radius:0!important;border-right:1px solid var(--line)!important}
+[role=tab]:last-child{border-right:0!important}
+[role=tab][aria-selected=true]{background:var(--blue);color:#fff;box-shadow:none}
+.card{border-radius:8px}.card:hover{transform:none;box-shadow:none;border-color:var(--blue)}
+.card:hover h3{color:var(--blue)}
+.t-news{background:var(--blue);color:#fff}.t-cl{background:#fff3d6;color:#7a5400}
+.tag{border-radius:4px}
+.def{background:linear-gradient(135deg,#eef2fb,#f8f9fc)}.def::before{border-radius:0;background:repeating-linear-gradient(45deg,rgba(43,76,155,.06) 0 2px,transparent 2px 12px);width:100%;height:100%;inset:0;right:0;top:0}
+.def.c2{background:linear-gradient(135deg,#fff7e3,#fdf1d0)}.def.c3{background:linear-gradient(135deg,#eef2fb,#e8f0fa)}
+/* 熱門推薦 */
+.recA{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px;align-items:stretch}
+.feat{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.feat:hover{border-color:var(--blue)}
+.fpic img{width:100%;height:100%;object-fit:cover}
+.ftx{padding:26px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.ftx h3{font-size:1.375rem;font-weight:900}
+.ftx .mlink{margin-top:auto}
+.tA{background:var(--gold);color:var(--ink)}
+.idx{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-content:start}
+.idx li{border-bottom:1px solid var(--line)}
+.idx li:nth-child(-n+2){border-top:2px solid var(--ink)}
+.idx a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;padding:10px 2px;font-weight:700;color:var(--ink)}
+.idx a span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.idx svg{width:18px;height:18px;flex:none;color:var(--blue)}
+.idx a:hover{color:var(--blue)}
+/* 業務專區 */
+.bizA{display:grid;grid-template-columns:320px minmax(0,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.bizA [role=tablist]{flex-direction:column;border:0;border-right:1px solid var(--line);border-radius:0;background:var(--bg)}
+.bizA [role=tab]{text-align:left;border-right:0!important;border-bottom:1px solid var(--line)!important;min-height:60px;padding:0 22px;color:var(--ink);position:relative}
+.bizA [role=tab][aria-selected=true]{background:#fff;color:var(--blue)}
+.bizA [role=tab][aria-selected=true]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--blue)}
+.bpan>div{padding:30px 34px;display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.bpan h3{font-size:1.5rem;font-weight:900}
+.bpan .idx{width:100%}
+/* 勞動統計 */
+.stat{background:var(--bg)}
+.statA{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px}
+.statA .main{margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px 24px 12px;--c:#2b4c9b;--c2:#e6a817;--ink:#1c1f3a}
+.statA figcaption{display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap}
+.k{font-weight:700;color:var(--ink)}
+.statA b{font:600 2.6rem/1 "PingFang TC","Noto Sans TC",sans-serif;color:var(--blue)}.statA b small{font-size:1.1rem;margin-left:2px}
+.d{color:var(--muted);font-size:.9375rem}
+.statA .fig{height:300px;margin-top:10px}
+.statA .side{display:grid;gap:14px}
+.statA .sm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px;--c:#2b4c9b;--c2:#e6a817}
+.statA .sm>div:first-child{display:flex;flex-direction:column}
+.statA .sm b{font-size:1.75rem}
+.statA .sp{height:64px}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0 10px;border-top:2px solid var(--ink)}
+.mini div{padding:14px 4px;border-bottom:1px solid var(--line)}
+.mini dt{font-size:.9375rem;color:var(--muted)}.mini dd{margin:0;font:600 1.375rem "PingFang TC","Noto Sans TC",sans-serif;color:var(--ink)}
+/* 其他 */
+.faqcats button[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+summary::before{border-radius:6px;background:var(--blue);color:#fff}
+.faqcount{color:var(--blue)}
+.orgs a{border-radius:8px}.orgs a:hover{transform:none}
+footer.site{background:var(--blue)}
+@media(max-width:1100px){.recA,.statA{grid-template-columns:1fr}.bizA{grid-template-columns:240px minmax(0,1fr)}}
+@media(max-width:700px){
+  .feat{grid-template-columns:1fr}.fpic{aspect-ratio:16/9}.idx{grid-template-columns:1fr}.idx li:nth-child(2){border-top:0}
+  .bizA{grid-template-columns:1fr}.bizA [role=tablist]{flex-direction:row;overflow-x:auto;flex-wrap:nowrap;border-right:0;border-bottom:1px solid var(--line)}
+  .bizA [role=tab]{flex:none;border-bottom:0!important;border-right:1px solid var(--line)!important}
+  .bizA [role=tab][aria-selected=true]::before{width:auto;height:4px;right:0;top:auto;bottom:0}
+  .bpan>div{padding:22px}
+  .statA .fig{height:240px}.mini{grid-template-columns:1fr 1fr}
+  .colhd .rule{display:none}.colhd{justify-content:space-between}
+}
+
+/* 第二輪：報紙頭版視覺 */
+.hero{position:relative;padding:34px 0 0;background:linear-gradient(#e6a817,#e6a817) 0 22px/100% 5px no-repeat,linear-gradient(180deg,#2b4c9b 22px,#2b4c9b 400px,#fff 400px)}
+.hero .wrap{position:relative}
+.hero .car{position:relative;width:94%;margin:0 auto;border:6px solid #fff;border-radius:8px;box-shadow:0 0 0 1px rgba(43,76,155,.22)}
+.hbar{width:94%;margin:0 auto;padding:0;background:#fff;border:1px solid var(--line);border-top:0}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.chips .dot{position:relative;border:0!important;border-right:1px solid var(--line)!important;border-radius:0!important;min-height:68px;padding:10px 18px;text-align:left;background:#fff!important;color:var(--ink)!important}
+.chips .dot:last-child{border-right:0!important}
+.chips .dot[aria-current=true]{color:var(--blue)!important}
+.chips .dot[aria-current=true]::after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:5px;background:var(--gold)}
+.hbar>.ctl{padding:8px 12px;border-left:1px solid var(--line)}
+.hbar .prog{display:none}
+.find{width:86%;margin:-1px auto 0;transform:translateY(24px);z-index:3;border-top:1px solid var(--line);border-left:12px solid var(--blue);padding:24px 28px;box-shadow:none}
+.hero+.band{margin-top:24px}
+.band{border-top:4px double #cfd6e5}
+.band:nth-of-type(even){background:#f6f8fc}
+.news .card .pic.def{background:linear-gradient(145deg,#173a86,#4668b4)}
+.news .card .pic.def.c2{background:linear-gradient(145deg,#315779,#5c7e9e)}
+.news .card .pic.def.c3{background:linear-gradient(145deg,#244a92,#6382bc)}
+.news .card .pic.def::before{background:repeating-linear-gradient(135deg,rgba(255,255,255,.09) 0 2px,transparent 2px 12px)}
+.news .card .pic.def img{width:62%;opacity:.16;filter:grayscale(1) brightness(2.6);transform:rotate(-8deg) scale(1.25)}
+.news .card time{display:flex;align-items:baseline;gap:3px;color:var(--blue);font-weight:700;border-top:1px solid var(--line);padding-top:10px;letter-spacing:.02em}
+.news .card time .day{font:900 2rem/1 "PingFang TC","Noto Sans TC",sans-serif;color:var(--blue);order:2}
+.news .card time .ym{font-size:15px;order:1}
+.ftx{background:var(--blue);color:#fff}.ftx h3,.ftx .mlink{color:#fff}.ftx .tag{background:var(--gold)}
+.idx{counter-reset:recommend}
+.idx li{counter-increment:recommend}.idx li:nth-child(-n+2){border-top:1px solid var(--line)}
+.idx a{justify-content:flex-start;padding:10px 0}.idx a::before{content:'';width:10px;height:10px;flex:none;background:var(--gold);margin-right:4px}.idx a svg{margin-left:auto}
+.statA{grid-template-columns:minmax(0,2.05fr) minmax(0,.95fr)}
+.statA .fig{height:390px;background:repeating-linear-gradient(0deg,transparent 0 70px,rgba(43,76,155,.055) 70px 71px)}
+.statA .sm{border-top:5px solid var(--gold)}
+.mini dd{font-size:1.75rem;color:var(--blue);font-weight:900}
+.bpan>div{position:relative;min-height:410px;padding-right:170px}
+.biz-ill{position:absolute;right:34px;bottom:34px;width:108px;height:108px;display:grid;place-items:center;background:#eef2fb;border:2px solid #d9e1f4;color:var(--blue)}
+.biz-ill svg{width:70px;height:70px}.biz-ill:nth-of-type(even){background:#fff7df;color:#8b6000}
+.faqcats button{display:inline-flex;align-items:center;gap:10px}.faqcats button::before{content:"";width:20px;height:20px;border:2px solid currentColor;border-radius:4px;box-shadow:inset 0 0 0 4px #fff}
+.faqcats button:has(.faq-cat-icon)::before{display:none}.faq-cat-icon{width:26px;height:26px;display:grid;place-items:center;background:#eef2fb;color:var(--blue);border-radius:4px}.faq-cat-icon svg{width:17px;height:17px}
+summary{transition:background-color .2s,padding .2s}summary:hover{background:#eaf0fb;padding-left:12px}summary::before{border-radius:2px;width:38px;height:38px}
+.orgs .ic{border-radius:8px}
+@media(max-width:700px){
+  .hero{padding-top:24px;background:linear-gradient(#e6a817,#e6a817) 0 14px/100% 4px no-repeat,linear-gradient(180deg,#2b4c9b 14px,#2b4c9b 150px,#fff 150px)}
+  .hero .car,.hbar{width:100%}.hero .car{border-width:3px}.hbar>.ctl{margin-left:auto;border:0}
+  .find{width:auto;margin:0 10px;transform:translateY(16px);border-left-width:8px}.hero+.band{margin-top:16px}
+  .statA{grid-template-columns:1fr}.statA .fig{height:280px}.bpan>div{min-height:0;padding-right:22px;padding-bottom:120px}.biz-ill{width:82px;height:82px;right:auto;left:50%;bottom:18px;transform:translateX(-50%)}.biz-ill svg{width:54px;height:54px}
+}
+html.mobile .hero{padding-top:24px;background:linear-gradient(#e6a817,#e6a817) 0 14px/100% 4px no-repeat,linear-gradient(180deg,#2b4c9b 14px,#2b4c9b 150px,#fff 150px)}
+html.mobile .hero .car,html.mobile .hbar{width:100%}
+html.mobile .find{width:auto;margin:0 10px;transform:translateY(16px);border-left-width:8px}
+html.mobile .bpan>div{min-height:0;padding-right:22px;padding-bottom:120px}
+html.mobile .biz-ill{width:82px;height:82px;right:auto;left:50%;bottom:18px;transform:translateX(-50%)}
+
+/* Claude q1: 輪播索引長標題平均折行；手機改橫向捲動 */
+@media(max-width:760px){.chips{display:none!important}}
+.chips .dot{text-wrap:balance}
+</style>
+<link rel="stylesheet" href="a-carbon.css">
+<link rel="stylesheet" href="motion4.css">
+<link rel="stylesheet" href="ref5.css">
+<link rel="stylesheet" href="fix6.css"><link rel="stylesheet" href="pbar7.css"><link rel="stylesheet" href="a7.css"><link rel="stylesheet" href="a8.css">
+<link rel="stylesheet" href="q18.css"><link rel="stylesheet" href="mega.css"><link rel="stylesheet" href="faqp.css">
+<link rel="stylesheet" href="newsp.css">
+</head>
+<body class="edition-a">
+<a class="skip" href="#C">按 Enter 到主內容區</a>
+<div class="pbar"><div class="wrap"><b>凌網提案｜中文首頁 A 版：政策與新聞先行</b><a href="index.html">提案說明</a><a href="a.html">A 版</a><a href="b.html">B 版</a><a href="c.html">C 版</a><a href="en_a.html">英文 A</a><a href="en_b.html">英文 B</a><button type="button" data-mobile>手機預覽</button><button type="button" class="ck-reset">重看 Cookie 橫幅</button></div></div>
+
+<div class="util"><div class="wrap">
+  <a class="acc" href="#U" id="U" accesskey="U" title="上方功能區塊">:::</a>
+  <a href="#">政府資訊公開</a><a href="faq_a.html" aria-current="page">常見問答</a><a href="#">RSS</a><a href="#">勞動法令</a><a href="en_a.html" lang="en">English</a><a href="#">民意信箱</a><a href="#">網站導覽</a>
+  <div class="fs" role="group" aria-label="字級">字級<button type="button" data-fs="fs-s" aria-label="小字級">小</button><button type="button" data-fs="" aria-label="標準字級">中</button><button type="button" data-fs="fs-l" aria-label="大字級">大</button></div>
+</div></div>
+<header class="site"><div class="wrap hd">
+  <a class="logo" href="a.html"><img src="logo.webp" alt="勞動部 Ministry of Labor 回首頁" width="400" height="118"></a>
+  <nav class="main" aria-label="主選單"><ul>
+    <li><a href="#">本部簡介</a></li><li><a href="a.html#C">新聞公告</a></li><li><a href="a.html#biz">業務專區</a></li><li><a href="#">便民服務</a></li><li><a href="#">政府資訊公開</a></li><li><a href="a.html#stat">勞動統計專網</a></li><li><a href="#">相關連結</a></li>
+  </ul></nav>
+  <a class="icobtn" href="a.html#q" aria-label="站內搜尋"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+  <a class="icobtn" href="#" aria-label="文字客服"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></a>
+  <button class="icobtn burger" type="button" aria-label="開啟選單" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+
+<main id="C">
+<section class="newsp faqp" aria-labelledby="nph1"><div class="wrap">
+<nav class="crumb" aria-label="導覽路徑"><a href="a.html">首頁</a><span aria-hidden="true">/</span><span aria-current="page">新聞公告</span></nav>
+<h1 id="nph1">新聞公告</h1>
+<p class="lead">可依新聞稿、即時新聞澄清、公布欄切換，再用類別按鈕、關鍵字、發布單位或日期找到您要的消息。</p>
+<div id="newsp"></div>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <a class="acc" href="#Z" id="Z" accesskey="Z" title="下方功能區塊" style="color:#fff">:::</a>
+  <div class="fgrid">
+    <div><h3>本部簡介</h3><ul><li><a href="#">正副首長介紹</a></li><li><a href="#">職掌及組織</a></li><li><a href="#">聯絡資訊</a></li></ul></div>
+    <div><h3>新聞公告</h3><ul><li><a href="#">新聞稿</a></li><li><a href="#">即時新聞澄清</a></li><li><a href="#">公布欄</a></li></ul></div>
+    <div><h3>便民服務</h3><ul><li><a href="#">線上服務系統</a></li><li><a href="#">行政救濟/申訴專區</a></li><li><a href="#">常見問答</a></li></ul></div>
+    <div><h3>政府資訊公開</h3><ul><li><a href="#">預算、決算書及會計月報</a></li><li><a href="#">研究報告與出版品</a></li><li><a href="#">開放資料</a></li></ul></div>
+    <div><h3>聯絡我們</h3><ul><li>總機 (02)8995-6866</li><li>勞工諮詢申訴專線 1955</li><li>104472 臺北市中山區<span style="white-space:nowrap">松江路207號</span></li></ul></div>
+    <div><h3>社群與訂閱</h3><div class="soc">
+<a href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.2V10H7v4h3v7h4v-7h3l1-4h-4V8.6c0-.4.2-.6.6-.6z"/></svg>Facebook</a>
+<a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"/></svg>Instagram</a>
+<a href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>YouTube</a>
+<a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>電子報</a>
+</div></div>
+  </div>
+  <div class="fbot">
+    <a class="lg" href="a.html"><img src="logo.webp" alt="勞動部" width="400" height="118"></a>
+    <a href="#" class="aab"><img src="aa_badge.webp" alt="通過AA優先等級無障礙網頁檢測" width="196" height="70"></a>
+    <div class="links"><a href="#">隱私權政策及網站安全政策</a><a href="#">政府網站資料開放宣告</a><a href="#" class="ck-open">Cookie 設定</a></div>
+  </div>
+</div></footer>
+
+<div class="ck" role="region" aria-label="Cookie 使用告知">
+  <p><span style="display:block;font-weight:800;color:var(--ink);font-size:1.25rem">本網站使用 Cookie</span>本網站使用必要性 Cookie 維持基本運作；流量統計、站內搜尋、自動翻譯、AI 輔助與第三方嵌入等非必要 Cookie，須經您同意才會啟用，並可隨時變更或撤回。詳見<a href="#" style="color:var(--blue);text-decoration:underline">隱私權政策</a>。</p>
+  <div class="acts"><button class="btn ghost" id="ck-set" type="button">自訂設定</button><button class="btn" id="ck-min" type="button">拒絕非必要</button><button class="btn solid" id="ck-all" type="button">全部接受</button></div>
+</div>
+<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="ck-h"><div class="box">
+  <h2 id="ck-h">Cookie 偏好設定</h2><p class="note" style="margin:0">非必要 Cookie 預設關閉，您可隨時從頁尾「Cookie 設定」變更或撤回；非必要 Cookie 不用於跨站追蹤或行為側寫。</p>
+  <div class="opt"><div><h3>必要性 Cookie</h3><p>維持網站基本運作，如安全性驗證、字級設定與本偏好設定的紀錄。</p><p class="note">範圍：全站｜供應者：勞動部</p></div><label class="sw"><input type="checkbox" checked disabled aria-label="必要性 Cookie，一律啟用"><span></span></label></div>
+  <div class="opt"><div><h3>流量統計</h3><p>了解網頁瀏覽量與使用路徑，作為改善網站服務的依據。</p><p class="note">範圍：本網站各頁；以去識別化方式彙整｜供應者：Google Analytics</p></div><label class="sw"><input type="checkbox" data-ck="stat" aria-label="流量統計 Cookie"><span></span></label></div><div class="opt"><div><h3>站內搜尋</h3><p>記住最近搜尋的關鍵字，提供搜尋建議。</p><p class="note">範圍：本網站搜尋功能；保存 30 天｜供應者：勞動部自建</p></div><label class="sw"><input type="checkbox" data-ck="search" aria-label="站內搜尋 Cookie"><span></span></label></div><div class="opt"><div><h3>自動翻譯</h3><p>記住您選擇的翻譯語言。</p><p class="note">範圍：使用翻譯功能的頁面｜供應者：第三方翻譯服務</p></div><label class="sw"><input type="checkbox" data-ck="trans" aria-label="自動翻譯 Cookie"><span></span></label></div><div class="opt"><div><h3>AI 輔助</h3><p>記住文字客服對話狀態，讓問答可延續。</p><p class="note">範圍：文字客服視窗；關閉瀏覽器即清除｜供應者：勞動部文字客服系統</p></div><label class="sw"><input type="checkbox" data-ck="ai" aria-label="AI 輔助 Cookie"><span></span></label></div><div class="opt"><div><h3>第三方嵌入</h3><p>播放嵌入於頁面的影音與社群貼文。</p><p class="note">範圍：含影音或社群嵌入的頁面｜供應者：YouTube、Facebook、Instagram</p></div><label class="sw"><input type="checkbox" data-ck="embed" aria-label="第三方嵌入 Cookie"><span></span></label></div>
+  <details style="border:0;margin-top:10px"><summary style="padding:10px 0">第三方供應者盤點清單</summary><p style="margin:0 0 10px">Google Analytics（流量統計）、第三方翻譯服務（自動翻譯）、YouTube、Facebook、Instagram（第三方嵌入）。各供應者的隱私權政策連結與 Cookie 保存期限列於隱私權政策頁。</p></details>
+  <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap"><button class="btn ghost" id="ck-revoke" type="button">撤回全部同意</button><button class="btn ghost" id="ck-cancel" type="button">取消</button><button class="btn solid" id="ck-save" type="button">儲存設定</button></div>
+</div></div>
+<div class="toast" role="status" aria-live="polite"></div>
+<div class="mprev" role="dialog" aria-label="手機版預覽"><button class="btn x" type="button">關閉預覽</button><div class="ph"><iframe title="手機版預覽" src="about:blank"></iframe></div></div>
+<script src="common.js"></script>
+<script src="motion4.js"></script>
+<script src="ref5.js"></script>
+<script src="fix6.js"></script><script src="img7.js"></script><script src="pbar7.js"></script><script src="q7.js"></script><script src="a7.js"></script>
+<script src="q18.js"></script><script src="mega.js"></script><script src="newsdata.js"></script><script src="newsp.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+/* Claude q119：款 3 定稿修正（頁籤金褐、照片換裁切版） */
+body[data-bz118="3"] #biz .bizA [role="tablist"][aria-orientation="vertical"] [role="tab"][aria-selected="true"]{background:linear-gradient(118deg,#ad7709,#bb850f 60%,#c8921a)!important;color:#fff!important;text-shadow:0 1px 2px rgba(70,40,0,.5)!important}
+body[data-bz118="3"] #biz #bp0 h3{--ph:url(img_new/bz118b_policy.jpg)}
+body[data-bz118="3"] #biz #bp1 h3{--ph:url(img_new/bz118b_relation.jpg)}
+body[data-bz118="3"] #biz #bp7 h3{--ph:url(img_new/bz118b_other.jpg)}
+/* Claude q120：外框不用邊線，把左右柔陰影往上緣延伸，讓上緣自然浮出（邊角較明顯、中段淡） */
+body[data-bz118="3"] #biz .bizA{box-shadow:0 28px 60px -42px rgba(20,29,54,.72),0 -4px 18px -12px rgba(20,29,54,.08),-8px -4px 20px -14px rgba(20,29,54,.10),8px -4px 20px -14px rgba(20,29,54,.10),0 0 0 1px rgba(31,58,126,.035)!important}

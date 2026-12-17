@@ -1,0 +1,141 @@
+/* Claude q22：常見問答內頁 */
+.faqp{padding:28px 0 72px}
+.faqp .crumb{display:flex;gap:10px;align-items:center;font-size:15px;color:#5b6075;margin-bottom:14px}
+.faqp .crumb a{color:inherit;text-decoration:none}.faqp .crumb a:hover{text-decoration:underline}
+.faqp h1{margin:0 0 6px;font-size:40px;line-height:1.3}
+.faqp .lead{margin:0 0 28px;font-size:17px;color:#4a4f63}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fpgrid{display:grid;grid-template-columns:330px minmax(0,1fr);gap:32px;align-items:start}
+.fph2{margin:0 0 12px;font-size:17px;font-weight:800;display:flex;flex-wrap:wrap;align-items:baseline}
+.fpunit{font-size:15px;font-weight:600;opacity:.75}
+.fpcats{display:flex;flex-direction:column;gap:8px;margin-bottom:26px}
+.fpc{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:10px 14px;border:1px solid transparent;border-radius:16px;background:#fff;color:inherit;text-align:left;cursor:pointer;font:inherit;transition:transform .15s,box-shadow .15s}
+.fpc:hover{transform:translateY(-2px)}
+.fpi{width:44px;height:44px;min-width:44px;max-width:44px;flex:none;aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+.fpi svg{width:24px;height:24px}
+.fpt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fpt b{font-size:17px;line-height:1.4}
+.fpt em{font-style:normal;font-size:15px;opacity:.75}
+.fpsubs{display:flex;flex-wrap:wrap;gap:8px}
+.fpsubs button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid #d9dce6;background:#fff;color:inherit;font:600 15px/1.4 "PingFang TC","Noto Sans TC",sans-serif;cursor:pointer;text-align:left}
+.fpsubs button span{font-size:15px;font-weight:700;opacity:.6}
+.fpsearch{position:relative;margin-bottom:14px}
+.fpsearch svg{position:absolute;left:18px;top:50%;width:22px;height:22px;transform:translateY(-50%);opacity:.55}
+.fpsearch input{width:100%;min-height:56px;padding:0 20px 0 52px;border-radius:999px;border:1px solid #d9dce6;background:#fff;font:500 17px "PingFang TC","Noto Sans TC",sans-serif;color:inherit}
+.fpbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.fpcount{margin:0;font-size:16px}
+.fpdemo{font-size:15px;color:#6b7080}
+.edition-a .fpcats .fpsubw{padding:6px 4px 10px}
+.edition-a .fpcats .fpsubw .fph2{display:none}
+.fpsort{display:flex;gap:4px;padding:4px;border-radius:999px;background:#eef0f6}
+.fpsort button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;font:700 15px "PingFang TC","Noto Sans TC",sans-serif;cursor:pointer;color:inherit}
+.fplist{display:flex;flex-direction:column;gap:10px}
+.fpi1{border-radius:18px;background:#fff;border:1px solid #e6e8f0;overflow:hidden}
+.fpi1 summary{list-style:none;display:flex;gap:14px;align-items:flex-start;padding:18px 20px 6px;cursor:pointer;font-size:17px;font-weight:700;line-height:1.6}
+.fpi1 summary::-webkit-details-marker{display:none}
+.fpi1 summary::before,.fpi1 summary::after{display:none!important;content:none!important}
+.fpq{width:34px;height:34px;min-width:34px;flex:none;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:800;margin-top:-2px}
+.fpqw{display:flex;flex-direction:column;gap:8px;min-width:0}
+.fpi1 summary{padding-bottom:16px}
+.fpmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:15px;font-weight:500;color:#5b6075}
+.fptag{display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border-radius:999px;font-weight:700}
+.fpu{font-weight:700}
+.fpans{margin:0 20px 18px 68px;padding:14px 18px;border-radius:14px;font-size:16px;line-height:1.8}
+.fpans p{margin:0 0 8px}
+.fpfull{display:inline-flex;gap:6px;font-weight:700;text-decoration:none;font-size:16px}
+.fpfull:hover{text-decoration:underline}
+.fpnote{margin-top:14px;font-size:15px;color:#6b7080}
+.fpempty{display:flex;flex-direction:column;gap:4px;padding:28px;border-radius:18px;border:1px dashed #cfd3df;font-size:16px}
+.fporgs{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:40px;padding:20px 24px;border-radius:20px}
+.fporgs b{font-size:17px}
+.fporgs div{display:flex;flex-wrap:wrap;gap:8px}
+.fporgs a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;font-size:15px;font-weight:600;text-decoration:none;color:inherit;background:#fff}
+.fporgs a span{opacity:.55}
+
+/* ── A 版：藏青＋暖金 ── */
+.edition-a .faqp{background:linear-gradient(180deg,#f4f6fb,#fff 420px)}
+.edition-a .faqp h1{color:#141d36}
+.edition-a .faqp h1::after{content:"";display:block;width:56px;height:5px;border-radius:3px;background:#e6a817;margin-top:10px}
+.edition-a .fpside .fph2{color:#ffd877}.edition-a .fpunit{color:#fff}
+.edition-a .fpside{position:sticky;top:96px;padding:20px;border-radius:22px;background:#141d36;color:#fff;box-shadow:0 20px 40px -28px rgba(20,29,54,.7)}
+.edition-a .fpc{background:rgba(255,255,255,.06);color:#fff}
+.edition-a .fpc .fpi{background:rgba(255,255,255,.1);color:#ffd877}
+.edition-a .fpc[aria-pressed=true]{background:#fff;color:#141d36;box-shadow:0 12px 24px -16px rgba(0,0,0,.6)}
+.edition-a .fpc[aria-pressed=true] .fpi{background:#e6a817;color:#141d36}
+.edition-a .fpsubs button{background:transparent;border-color:rgba(255,255,255,.3);color:#fff}
+.edition-a .fpsubs button[aria-pressed=true]{background:#e6a817;border-color:#e6a817;color:#141d36}
+.edition-a .fpsubs button[aria-pressed=true] span{opacity:.8}
+.edition-a .fpsearch input:focus{outline:3px solid #e6a817;outline-offset:2px}
+.edition-a .fpsort button[aria-pressed=true]{background:#141d36;color:#fff}
+.edition-a .fpi1{box-shadow:0 12px 26px -24px rgba(20,29,54,.5)}
+.edition-a .fpi1[open]{border-color:#e6a817}
+.edition-a .fpq{background:#141d36;color:#e6a817}
+.edition-a .fptag{background:#fdf3d6;color:#7a5600}
+.edition-a .fpu{color:#1f3a7e}
+.edition-a .fpans{background:#f6f8fc}
+.edition-a .fpfull{color:#1f3a7e}
+.edition-a .fporgs{background:#f6f1e3}
+
+/* ── B 版：多色大圓角 ── */
+.edition-b .faqp{background:#faf6f0}
+.edition-b .faqp h1{color:#2a2230}
+.edition-b .fpgrid{grid-template-columns:1fr;gap:20px}
+.edition-b .fpcats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.edition-b .fpc{flex-direction:column;align-items:flex-start;gap:12px;min-height:150px;padding:18px;border-radius:24px;box-shadow:0 14px 30px -26px rgba(42,34,48,.5)}
+.edition-b .fpc .fpi{width:52px;height:52px;min-width:52px;max-width:52px;background:#f1edf5;color:#5e3a7d}
+.edition-b .fpc.k1 .fpi{background:#fdebe6;color:#c24a34}.edition-b .fpc.k2 .fpi{background:#e5f0fa;color:#22689f}
+.edition-b .fpc.k3 .fpi{background:#e0f3f0;color:#167567}.edition-b .fpc.k4 .fpi{background:#fdf2da;color:#8a5d00}
+.edition-b .fpc[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue),0 18px 34px -24px rgba(42,34,48,.6)}
+.edition-b .fpside .fph2:first-child{display:none}
+.edition-b .fpsubw{padding:16px 18px;border-radius:22px;background:#fff}
+.edition-b .fpsubs button{border-color:#ece3d8;background:#faf6f0}
+.edition-b .fpsubs button[aria-pressed=true]{color:#fff;border-color:transparent;background:var(--blue)}
+.edition-b .fpsubs.k1 button[aria-pressed=true]{background:#c24a34}.edition-b .fpsubs.k2 button[aria-pressed=true]{background:#22689f}
+.edition-b .fpsubs.k3 button[aria-pressed=true]{background:#167567}.edition-b .fpsubs.k4 button[aria-pressed=true]{background:#8a5d00}
+.edition-b .fpsearch input{border-color:#ece3d8}
+.edition-b .fpsearch input:focus{outline:3px solid var(--blue);outline-offset:2px}
+.edition-b .fpsort{background:#f1edf5}
+.edition-b .fpsort button[aria-pressed=true]{background:var(--blue);color:#fff}
+.edition-b .fpi1{border-color:#efe6dc;border-radius:24px}
+.edition-b .fpq{color:#fff;background:#8b5bb5}
+.edition-b .fpi1.k1 .fpq{background:#e0664f}.edition-b .fpi1.k2 .fpq{background:#2f86c9}.edition-b .fpi1.k3 .fpq{background:#1f9a8a}.edition-b .fpi1.k4 .fpq{background:#e09a12}
+.edition-b .fpi1.k1 .fptag{background:#fdebe6;color:#a33d2a}.edition-b .fpi1.k2 .fptag{background:#e5f0fa;color:#22689f}
+.edition-b .fpi1.k3 .fptag{background:#e0f3f0;color:#167567}.edition-b .fpi1.k4 .fptag{background:#fdf2da;color:#7a5200}
+.edition-b .fpu{color:#5e3a7d}
+.edition-b .fpans{background:#faf6f0;border-radius:20px 20px 20px 6px}
+.edition-b .fpfull{color:var(--blue)}
+.edition-b .fporgs{background:#fff}
+.edition-b .fporgs a{background:#faf6f0}
+
+@media (max-width:1100px){.fpgrid{grid-template-columns:1fr}.edition-a .fpside{position:static}.edition-b .fpcats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){
+  .faqp h1{font-size:30px}
+  .edition-a .fpcats,.edition-b .fpcats{display:flex;flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:8px;margin:0 -16px 14px;padding:2px 16px 6px}
+  .edition-a .fpc,.edition-b .fpc{flex:0 0 auto;width:auto;flex-direction:row;align-items:center;gap:10px;min-height:52px;padding:6px 16px 6px 6px;border-radius:999px}
+  .fpc .fpt em{display:none}
+  .fpc .fpt b{white-space:nowrap;font-size:16px}
+  .edition-a .fpc .fpi,.edition-b .fpc .fpi{width:38px;height:38px;min-width:38px;max-width:38px}
+  .edition-a .fpside{padding:16px}
+  .fporgs{margin-top:28px}
+  .fpsubs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+  .fpsubs button{flex:none;white-space:nowrap}
+  .fpans{margin-left:20px}
+}
+
+/* Claude q24：搜尋＋業務單位篩選同列；拿掉所屬機關列與雛型說明字 */
+.fptop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.fptop .fpsearch{flex:1 1 320px;margin-bottom:0}
+.fpunitsel{position:relative;display:flex;align-items:center;gap:0;min-height:56px;border-radius:999px;border:1px solid #d9dce6;background:#fff;padding-left:20px;flex:0 1 auto}
+.fpunitsel label{font-size:15px;font-weight:700;white-space:nowrap;padding-right:10px;border-right:1px solid #d9dce6}
+.fpunitsel select{appearance:none;-webkit-appearance:none;min-height:54px;max-width:260px;padding:0 44px 0 12px;border:0;border-radius:0 999px 999px 0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2.2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center/18px;font:600 16px "PingFang TC","Noto Sans TC",sans-serif;color:inherit;cursor:pointer}
+.edition-a .fpunitsel label{color:#141d36}
+.edition-a .fpunitsel:focus-within{outline:3px solid #e6a817;outline-offset:2px}
+.edition-a .fpunitsel select:focus{outline:0}
+.edition-b .fpunitsel{border-color:#ece3d8}
+.edition-b .fpunitsel label{color:var(--blue);border-color:#ece3d8}
+.edition-b .fpunitsel:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+.edition-b .fpunitsel select:focus{outline:0}
+.fpnote{text-align:right}
+@media (max-width:760px){.fpunitsel{flex:1 1 100%}.fpunitsel select{flex:1;max-width:none}}
+
+.fpt em .fpn{white-space:nowrap}.fpt em .fpu1 i{font-style:normal}

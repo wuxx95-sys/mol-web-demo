@@ -1,0 +1,96 @@
+/* 英文首頁共用（Claude q59）：Public Sans（美國政府網站設計系統用字）內文、官方英文 logo */
+@font-face{font-family:"Public Sans";src:url(fonts/publicsans.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(fonts/sourceserif4.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url(fonts/jakarta.woff2) format("woff2");font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;font:17px/1.65 "Public Sans","Helvetica Neue",Arial,sans-serif;color:#1f2433;background:#fff;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+button{font:inherit}
+h1,h2,h3{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:8px 14px;z-index:999}.skip:focus{left:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+svg{width:22px;height:22px;flex:none}
+:focus-visible{outline:3px solid #e6a817;outline-offset:3px}
+/* 工具列 */
+.util{background:#0f1730;color:#d9deea;font-size:15px}
+.util .wrap{display:flex;align-items:center;justify-content:flex-end;gap:22px;min-height:40px}
+.util a:hover{color:#fff;text-decoration:underline}
+.util .acc{margin-right:auto;color:#8f9ab5}
+.fz{display:flex;gap:4px}
+.fz button{min-width:34px;height:28px;border-radius:6px;border:1px solid rgba(255,255,255,.25);background:none;color:#d9deea;cursor:pointer;font-size:15px}
+.fz button[aria-pressed=true]{background:#fff;color:#0f1730}
+/* 頁首 */
+.mast{position:sticky;top:0;z-index:300;background:#fff;border-bottom:1px solid #e7e9ef;transition:box-shadow .3s}
+.mast.sh{box-shadow:0 10px 30px -18px rgba(15,23,48,.35)}
+.mast .wrap{display:flex;align-items:center;gap:28px;min-height:84px}
+.logo img{display:block;height:48px;width:auto}
+.mast nav{margin-left:auto}
+.menu{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.menu>li{position:relative}
+.menu>li>a{display:block;padding:10px 16px;font-weight:600;font-size:17px;border-radius:8px}
+.menu>li>a:hover,.menu>li:focus-within>a{background:#f1f3f8}
+.drop{position:absolute;top:100%;left:0;min-width:300px;list-style:none;margin:0;padding:12px;background:#fff;border-radius:12px;box-shadow:0 24px 48px -20px rgba(15,23,48,.35);border:1px solid #eceef4;opacity:0;visibility:hidden;translate:0 8px;transition:.2s}
+.drop.wide{min-width:440px}
+.menu>li:last-child .drop{left:auto;right:0}
+.logo .lw{display:none}
+.menu>li:hover .drop,.menu>li:focus-within .drop{opacity:1;visibility:visible;translate:0 0}
+.drop a{display:block;padding:9px 12px;border-radius:8px;font-size:16px}
+.drop a:hover{background:#f1f3f8}
+.icob{width:48px;height:48px;min-width:48px;border-radius:50%;border:1px solid #dfe3ec;background:#fff;display:grid;place-items:center;cursor:pointer;color:#1f2433}
+.burger{display:none}
+/* 區塊共用 */
+.band{padding:96px 0}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+.hd h2{font-size:44px;line-height:1.1;letter-spacing:-.01em}
+.more{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:16px;padding:10px 0;border-bottom:2px solid currentColor}
+.more svg{width:18px;height:18px;transition:translate .2s}.more:hover svg{translate:4px 0}
+.src{font-size:15px;color:#6b7289;margin:12px 0 0}
+/* 所屬機關 */
+.orgband{padding:72px 0;border-top:1px solid #eceef3}
+.orgband .hd h2{font-size:32px}
+.orgs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid #e3e6ee}
+.orgs a{display:flex;flex-direction:column;gap:14px;padding:26px 22px 26px 0;border-bottom:1px solid #e3e6ee;font-weight:600;font-size:16px;line-height:1.4;position:relative}
+.orgs a+a{padding-left:22px;border-left:1px solid #e3e6ee}
+.orgs img{width:56px;height:56px;border-radius:50%;border:1px solid #e6e9f0;object-fit:contain;background:#fff;padding:4px}
+.orgs .ex{position:absolute;top:26px;right:18px;width:18px;height:18px;color:#8a91a6}
+.orgs a:hover span{text-decoration:underline}
+/* 頁尾 */
+.foot{background:#0f1730;color:#c9cfdd;padding:56px 0 64px;font-size:15px}
+.foot .wrap{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.foot .fl img{height:46px;width:auto;margin-bottom:16px}
+.foot p{margin:4px 0}
+.fr{display:flex;flex-direction:column;align-items:flex-end;gap:18px}
+.soc{display:flex;gap:10px}
+.soc a{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;color:#fff}
+.soc a:hover{background:#fff;color:#0f1730}
+.pol{display:flex;gap:20px;flex-wrap:wrap}.pol a:hover{color:#fff;text-decoration:underline}
+.badge img{display:block}
+/* 提案切換膠囊 */
+.pbar{position:fixed;left:18px;bottom:18px;z-index:400;display:flex;gap:6px;padding:6px;background:rgba(28,31,58,.9);backdrop-filter:blur(14px);border-radius:999px;box-shadow:0 16px 36px -12px rgba(0,0,0,.45);transition:translate .4s,opacity .4s;font-family:"PingFang TC","Noto Sans TC",sans-serif}
+.pbar a{padding:7px 14px;border-radius:999px;color:#fff;font-size:15px;border:1px solid rgba(255,255,255,.3);white-space:nowrap}
+.pbar a[aria-current]{background:#fff;color:#1c1f3a}
+.pbar.hide{translate:0 140%;opacity:0}
+@media(max-width:1100px){.menu{display:none}.burger{display:grid}.mast nav{margin-left:auto}}
+@media(max-width:760px){
+ .wrap{padding:0 20px}
+ .util .wrap{gap:14px;overflow-x:auto;justify-content:flex-start;white-space:nowrap}
+ .util .acc{display:none}
+ .mast .wrap{min-height:68px;gap:10px}
+ .logo img{height:36px}
+ .band{padding:60px 0}
+ .hd{margin-bottom:26px}.hd h2{font-size:32px}
+ .orgs{grid-template-columns:1fr}
+ .orgs a{flex-direction:row;align-items:center;padding:16px 40px 16px 0}
+ .orgs a+a{padding-left:0;border-left:0}
+ .orgs .ex{top:50%;translate:0 -50%}
+ .fr{align-items:flex-start}
+ .pbar{left:10px;right:10px;bottom:10px;justify-content:center;flex-wrap:wrap;border-radius:20px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+.ch text.s,.bars text.s{text-anchor:start!important}.ch text.e,.bars text.e{text-anchor:end!important}
+/* q87 新聞標題最多 3 行（實際後台標題可能很長） */
+.newsA b,.newsB b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}

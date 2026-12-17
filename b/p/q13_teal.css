@@ -1,0 +1,144 @@
+/* Claude q13：B 版改多色系（不再以單一主色主導）
+   多色盤（彩度、明度一致）：珊瑚 #e0664f、琥珀 #e09a12、天藍 #2f86c9、青綠 #1f9a8a、藍綠 #2f7f86
+   按鈕、連結、選中狀態統一用中性深墨 #24676d；首屏文字底板為藍綠 */
+.edition-b{--k1:#e0664f;--k1l:#fdebe6;--k2:#e09a12;--k2l:#fdf2da;--k3:#2f86c9;--k3l:#e5f0fa;--k4:#1f9a8a;--k4l:#e0f3f0;--k5:#2f7f86;--k5l:#e3f0f1;--ink13:#24676d}
+
+/* ── 首屏：藍綠底板往右淡出，照片保持原色；邊緣一道多色光暈 ── */
+.edition-b .hero.full7::before{background:
+  linear-gradient(180deg,rgba(30,96,102,.55) 0,rgba(30,96,102,.36) 110px,rgba(30,96,102,.10) 170px,transparent 220px),
+  linear-gradient(90deg,rgba(47,127,134,.96) 0%,rgba(47,127,134,.94) 34%,rgba(52,136,142,.72) 44%,rgba(52,136,142,.18) 54%,rgba(52,136,142,0) 60%)!important}
+.edition-b .hero.full7::after{display:block!important;content:"";position:absolute;top:8%;bottom:4%;left:41%;width:9%;right:auto;height:auto;z-index:0;pointer-events:none;border-radius:50%;
+  background:linear-gradient(180deg,#e0664f 0%,#e09a12 50%,#2f86c9 100%);opacity:.38;filter:blur(44px)}
+.edition-b .hero.full7>.wrap{position:relative;z-index:1}
+.edition-b .hero.full7 .sbig .btn.solid{background:#24676d!important;border-color:#24676d!important}
+.edition-b .hero.full7 .sbig .ask{color:#24676d!important}
+.edition-b .hero.full7 .sbig>svg{color:#24676d!important}
+.edition-b .hero .quick .qh7{color:#fff!important}
+.edition-b .hero .quick .qh7::before{background:linear-gradient(90deg,#e0664f,#e09a12,#2f86c9)!important;width:22px!important;border-radius:4px!important;box-shadow:none!important}
+.edition-b .hero .quick a{position:relative;padding-left:34px!important}
+.edition-b .hero .quick a::before{content:"";position:absolute;left:14px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--dc,#e0664f)}
+.edition-b .hero .quick a:nth-of-type(1){--dc:#f08a6c}
+.edition-b .hero .quick a:nth-of-type(2){--dc:#f2b84b}
+.edition-b .hero .quick a:nth-of-type(3){--dc:#6fb3ea}
+.edition-b .hero.full7 .glass span{color:#24676d!important}
+.edition-b .hero.full7 .glass.g1 b{color:#e0664f!important}
+.edition-b .hero.full7 .glass.g2 b{color:#2f86c9!important}
+.edition-b .pics .rings circle:nth-child(1){stroke:rgba(224,102,79,.22)!important}
+.edition-b .pics .rings circle:nth-child(2){stroke:rgba(224,154,18,.22)!important}
+.edition-b .pics .rings circle:nth-child(3){stroke:rgba(47,134,201,.24)!important}
+.edition-b.over7.scr7 header.site{background:rgba(40,112,118,.96)!important}
+@media (max-width:760px){
+  .edition-b .hero.full7::before{background:linear-gradient(180deg,rgba(47,127,134,.95),rgba(52,136,142,.90))!important}
+  .edition-b .hero.full7::after{left:auto;right:-10%;top:auto;bottom:-6%;width:70%;height:30%;opacity:.28}
+}
+
+/* ── 區塊標題圓章：各區不同色 ── */
+.edition-b #life .seal{--sc:var(--k1);--sl:var(--k1l)}
+.edition-b .promo .seal{--sc:var(--k2);--sl:var(--k2l)}
+.edition-b [aria-labelledby=h-news] .seal{--sc:var(--k3);--sl:var(--k3l)}
+.edition-b #stat .seal{--sc:var(--k4);--sl:var(--k4l)}
+.edition-b #faq .seal{--sc:var(--k5);--sl:var(--k5l)}
+.edition-b #biz .seal{--sc:var(--k1);--sl:var(--k1l)}
+.edition-b .seal{color:var(--sc,#24676d)!important;background:var(--sl,#e8f2f2)!important}
+
+/* ── 便民服務：人生旅程五站各帶一色，路線顏色跟著選中的站 ── */
+.edition-b .stn:nth-child(1){--jc:var(--k3);--jl:var(--k3l)}
+.edition-b .stn:nth-child(2){--jc:var(--k1);--jl:var(--k1l)}
+.edition-b .stn:nth-child(3){--jc:var(--k2);--jl:var(--k2l)}
+.edition-b .stn:nth-child(4){--jc:var(--k5);--jl:var(--k5l)}
+.edition-b .stn:nth-child(5){--jc:var(--k4);--jl:var(--k4l)}
+.edition-b .dotc{background:var(--jl,#e8f2f2)!important;color:var(--jc,#24676d)!important}
+.edition-b .stn[aria-selected=true] .dotc{background:var(--jc,#24676d)!important;color:#fff!important}
+.edition-b .stn[aria-selected=true] .sl{box-shadow:inset 0 -3px var(--jc,#24676d)!important}
+.edition-b #life.journey-free .stn:hover .dotc{box-shadow:0 10px 22px -10px rgba(36,103,109,.45)!important}
+.edition-b #life{--jcur:var(--k1);--jcurl:var(--k1l)}
+.edition-b #life:has(.stn:nth-child(1)[aria-selected=true]){--jcur:var(--k3);--jcurl:var(--k3l)}
+.edition-b #life:has(.stn:nth-child(2)[aria-selected=true]){--jcur:var(--k1);--jcurl:var(--k1l)}
+.edition-b #life:has(.stn:nth-child(3)[aria-selected=true]){--jcur:var(--k2);--jcurl:var(--k2l)}
+.edition-b #life:has(.stn:nth-child(4)[aria-selected=true]){--jcur:var(--k5);--jcurl:var(--k5l)}
+.edition-b #life:has(.stn:nth-child(5)[aria-selected=true]){--jcur:var(--k4);--jcurl:var(--k4l)}
+.edition-b .journey-progress{stroke:var(--jcur)!important;filter:none!important;transition:stroke .4s}
+.edition-b .journey-traveller{stroke:var(--jcur)!important;transition:stroke .4s}
+
+/* ── 其他互動元件：統一深墨 ── */
+.edition-b .drag-strip{scrollbar-color:#24676d #e8f2f2}
+.edition-b .pills a:hover,.edition-b .pills a:focus-visible{background:#24676d!important;border-color:#24676d!important}
+.edition-b .nums b{color:var(--k3)!important}
+.edition-b .hero::after{background:none}
+
+/* ── 統計：每張圖一色 ── */
+.edition-b .dc.donut{--d1:#e0664f;--d2:#f2a37f}
+.edition-b .dc.wide{--c:#2f86c9;--b1:#2f86c9;--b2:#8cc3ee;--b3:#1f9a8a;--b4:#7fd1c4}
+.edition-b .dc.mid{--c:#2f7f86;--b1:#2f7f86;--b2:#9fcfd1;--b3:#e09a12;--b4:#f5cf7a}
+.edition-b .dc.donut b{color:#e0664f!important}
+
+/* ── 常見問答：Q 章輪流換色 ── */
+.edition-b #faq details:nth-of-type(5n+1) summary::before{background:var(--k1l)!important;color:#c24a34!important}
+.edition-b #faq details:nth-of-type(5n+2) summary::before{background:var(--k3l)!important;color:#22689f!important}
+.edition-b #faq details:nth-of-type(5n+3) summary::before{background:var(--k2l)!important;color:#a86c00!important}
+.edition-b #faq details:nth-of-type(5n+4) summary::before{background:var(--k4l)!important;color:#167567!important}
+.edition-b #faq details:nth-of-type(5n+5) summary::before{background:var(--k5l)!important;color:#24676d!important}
+
+/* ── 業務專區：白底標題列的箭頭與圖示各帶一色 ── */
+.edition-b .bizrow>a:nth-child(5n+1){--tc:var(--k1)}
+.edition-b .bizrow>a:nth-child(5n+2){--tc:var(--k3)}
+.edition-b .bizrow>a:nth-child(5n+3){--tc:var(--k2)}
+.edition-b .bizrow>a:nth-child(5n+4){--tc:var(--k4)}
+.edition-b .bizrow>a:nth-child(5n+5){--tc:var(--k5)}
+.edition-b .bizrow>a::after{background-color:var(--tc,#24676d)!important}
+.edition-b .bizrow>a .biz-icon{color:var(--tc,#24676d)!important}
+.edition-b .bizrow>a{border-bottom:4px solid var(--tc,#efe6dc)!important}
+
+/* ── 所屬機關：圖示各帶一色，連結深墨 ── */
+.edition-b #biz .orgs a:nth-child(5n+1){--oc:var(--k1);--ol:var(--k1l)}
+.edition-b #biz .orgs a:nth-child(5n+2){--oc:var(--k3);--ol:var(--k3l)}
+.edition-b #biz .orgs a:nth-child(5n+3){--oc:var(--k2);--ol:var(--k2l)}
+.edition-b #biz .orgs a:nth-child(5n+4){--oc:var(--k4);--ol:var(--k4l)}
+.edition-b #biz .orgs a:nth-child(5n+5){--oc:var(--k5);--ol:var(--k5l)}
+.edition-b #biz .orgs a .ic{background:var(--ol)!important;color:var(--oc)!important;border:0!important}
+.edition-b #biz .orgs a .go{color:#24676d!important}
+.edition-b #biz .orgs a:hover{background:rgba(36,103,109,.04)!important}
+
+/* 主色變數改深墨（覆蓋 b-marketplace 的 :root） */
+.edition-b{--blue:#24676d;--blue-2:#1d5459;--blue-50:#e8f2f2;--lav:#24676d;--lav-50:#e3f0f1;--coral:#e0664f}
+.edition-b .tag.t-news{color:#22689f!important;background:#e5f0fa!important;border-color:#e5f0fa!important}
+.edition-b .giant{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 85%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+/* 旅程面板的問題泡泡跟著選中站的顏色 */
+.edition-b #life .jpan ul a{background:var(--jcurl)!important}
+.edition-b #life .jpan ul a span{color:var(--jcur)!important}
+/* 第三列標題較長（就業服務、職業訓練、外國人才事務）會折兩行：整列標題列加高 */
+@media (min-width:761px){
+  .edition-b .bizrow>a:nth-child(n+6){--cap:88px}
+  .edition-b .bizrow>a:nth-child(n+6)::before{bottom:88px}
+}
+.edition-b .hero.full7 .glass{background:rgba(255,255,255,.95)!important}
+
+/* q16 安全帽完整入鏡：寬版照片（左右延伸背景）＋第三列照片區加高；其他重要專區換資料夾照 */
+.edition-b .bizrow>a:nth-child(6){--ph:url(img_new/bs_safety_w.jpg)!important}
+.edition-b .bizrow>a:nth-child(8){--ph:url(img_new/bs_other2.jpg)!important}
+@media (min-width:761px){.edition-b .bizrow,.edition-b .bizrow.drag-strip{grid-template-rows:190px 190px 250px}}
+@media (max-width:760px){.edition-b .bizrow,.edition-b .bizrow.drag-strip{grid-template-rows:160px 160px 160px 220px 220px 220px}}
+.edition-b .bizrow>a:nth-child(8)::before{background-position:center 60%!important}
+/* q17 便民服務各站：說明句＋2×2 卡片＋底部求助工具列，讓右側份量一致 */
+.edition-b .jpan>div:last-child{display:flex;flex-direction:column;justify-content:center;gap:0;padding:32px 36px 32px 0!important}
+.edition-b .jpan h3{margin:0 0 8px}
+.edition-b .jpan .jd{margin:0 0 20px;font-size:17px;line-height:1.7;color:#5a4a50}
+.edition-b .jpan ul.j4{display:grid!important;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch;margin:0;padding:0}
+.edition-b .jpan ul.j4 li{max-width:none!important;align-self:stretch!important;margin:0!important}
+.edition-b .jpan ul.j4 li:last-child:nth-child(odd){grid-column:span 2}
+.edition-b .jpan ul.j4 li a{height:100%;min-height:72px;border-radius:16px!important;padding:14px 18px!important;font-weight:700;font-size:17px;line-height:1.5;background:var(--jcurl)!important;border-left:4px solid var(--jcur)!important}
+.edition-b .jpan ul.j4 li a:hover{filter:brightness(.97)}
+.edition-b .jpan .jtool{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:20px;padding:14px 18px;border-radius:16px;border:1px dashed #ddd2da;background:#fff}
+.edition-b .jpan .jph{display:inline-flex;align-items:center;gap:12px;font-size:15px;color:#5a4a50}
+.edition-b .jpan .jph svg{width:36px;height:36px;flex:none;padding:8px;border-radius:50%;background:var(--jcurl);color:var(--jcur)}
+.edition-b .jpan .jph>span{display:flex;flex-direction:column;line-height:1.35}
+.edition-b .jpan .jph b{font-size:20px;color:#2a2230;letter-spacing:.02em}
+.edition-b .jpan .jbtn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap}
+.edition-b .jpan .jbtn:hover{filter:brightness(1.1)}
+@media (max-width:760px){
+  .edition-b .jpan>div:last-child{padding:22px!important}
+  .edition-b .jpan ul.j4{grid-template-columns:1fr}
+  .edition-b .jpan ul.j4 li:last-child:nth-child(odd){grid-column:auto}
+  .edition-b .jpan .jbtn{width:100%;justify-content:center}
+}
+.edition-b .jpan .jbtn span{color:#fff!important}

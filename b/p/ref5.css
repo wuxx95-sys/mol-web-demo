@@ -1,0 +1,119 @@
+/* 第五輪：Behance 參考 A2（ECIU）、B1（Houston）、B3（Ukraine for Every Child）只借手法 */
+
+/* ===== A 版：藍色滿版帶與淺色帶交替、統一線性圖示 ===== */
+.edition-a .band-blue{background:var(--blue)!important;color:#fff}
+.edition-a .band-blue .colhd{border-bottom-color:rgba(255,255,255,.45)}
+.edition-a .band-blue h2.sec,.edition-a .band-blue .colhd h2.sec{color:#fff}
+.edition-a .band-blue .eyebrow{color:#ffd877}
+.edition-a .band-blue .colhd>.mlink{color:#fff}
+.edition-a .band-blue .feat{border-color:#fff;color:var(--ink)}
+.edition-a .band-blue .feat h3{color:var(--ink)}
+.edition-a .band-blue .idx{border-color:rgba(255,255,255,.28)}
+.edition-a .band-blue .idx li{border-color:rgba(255,255,255,.28)}
+.edition-a .band-blue .idx a{color:#fff;gap:14px;justify-content:flex-start;text-align:left}
+.edition-a .band-blue .idx a>span{flex:1}
+.edition-a .band-blue .idx a:hover,.edition-a .band-blue .idx a:focus-visible{background:rgba(255,255,255,.1);color:#fff}
+.edition-a .band-blue .idx a:focus-visible{outline:3px solid #ffd877;outline-offset:-3px}
+.edition-a .band-blue .idx a>svg:last-child{color:#ffd877}
+.edition-a .ico5{width:36px;height:36px;flex:none;color:#ffd877}
+.edition-a .band-tint{background:#eef2fa}
+.edition-a .band-tint .orgs a{background:#fff}
+
+/* ===== B 版：句型搜尋＋即時答案卡（B1） ===== */
+.edition-b .sbig{position:relative}
+.edition-b .sbig .ask{flex:none;font-weight:700;font-size:18px;color:var(--blue);white-space:nowrap}
+.edition-b .qres{position:absolute;left:0;right:0;top:calc(100% + 10px);z-index:30;background:#fff;border-radius:20px;box-shadow:0 24px 60px -18px rgba(34,34,34,.35);border:1px solid #ece7df;padding:10px;max-height:440px;overflow:auto}
+.edition-b .qres .top{display:block;border-radius:14px;background:var(--blue);color:#fff;padding:16px 18px;margin-bottom:8px}
+.edition-b .qres .top small{display:block;font-size:15px;opacity:.9;margin-bottom:4px}
+.edition-b .qres .top b{font-size:19px;line-height:1.45}
+.edition-b .qres .opt{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:52px;padding:8px 14px;border-radius:12px;font-size:17px;color:var(--ink);cursor:pointer}
+.edition-b .qres .opt small{flex:none;font-size:15px;color:#6a6259}
+.edition-b .qres [aria-selected=true]{outline:3px solid var(--coral);outline-offset:-3px}
+.edition-b .qres .opt[aria-selected=true]{background:#fbefe9}
+.edition-b .qres .none{padding:14px;font-size:17px;color:#5b544c}
+.edition-b .hero{overflow-x:clip;overflow-y:visible}
+.edition-b .hero .hl{position:relative;z-index:5}
+
+/* ===== B 版：同心圓環品牌圖形＋圓形照片（B1）＋柔和球體（B3） ===== */
+@media (min-width:761px){
+  .edition-b .pics{display:block;position:relative;width:100%;max-width:520px;height:auto;aspect-ratio:1;margin:0 auto}
+  .edition-b .pics .rings{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:22;z-index:0}
+  .edition-b .pics .rings circle:nth-child(1){stroke:rgba(180,83,42,.12)}
+  .edition-b .pics .rings circle:nth-child(2){stroke:rgba(240,138,108,.22)}
+  .edition-b .pics .rings circle:nth-child(3){stroke:rgba(180,83,42,.2)}
+  .edition-b .pics .ph{position:absolute;margin:0!important;border-radius:50%!important;aspect-ratio:1;z-index:2}
+  .edition-b .pics .p2{width:54%;height:auto;left:23%;top:23%}
+  .edition-b .pics .p1{width:32%;height:auto;left:2%;top:4%}
+  .edition-b .pics .p3{width:30%;height:auto;right:2%;top:66%}
+  .edition-b .pics .p1 img{object-position:30% 30%}
+  .edition-b .g1{left:auto;right:0;top:6%;z-index:4}
+  .edition-b .g2{left:0;right:auto;bottom:8%;top:auto;z-index:4}
+}
+.edition-b .orb{position:absolute;border-radius:50%;z-index:1;pointer-events:none;
+  background:radial-gradient(circle at 32% 28%,#fff 0,#fff 8%,#f4efe9 30%,#dcd3c8 70%,#c9beb1 100%);
+  box-shadow:0 18px 30px -12px rgba(60,48,36,.35)}
+.edition-b .orb.o1{width:74px;height:74px;right:40px;top:6px;background:radial-gradient(circle at 32% 28%,#fff 0,#fbeee6 22%,#f0c4a4 70%,#e09a6e 100%)}
+.edition-b .orb.o2{width:46px;height:46px;left:110px;bottom:40px}
+.edition-b .orb.o3{width:110px;height:110px;right:-40px;bottom:-20px;background:radial-gradient(circle at 32% 28%,#fff 0,#fdeee8 22%,#f6b9a3 72%,#ee9a7e 100%);opacity:.9}
+@media (prefers-reduced-motion:no-preference){
+  .edition-b .orb{animation:orbFloat 7s ease-in-out infinite alternate}
+  .edition-b .orb.o2{animation-duration:5.5s}
+  .edition-b .orb.o3{animation-duration:9s}
+}
+@keyframes orbFloat{from{translate:0 0}to{translate:0 -14px}}
+@media (max-width:760px){
+  .edition-b .pics .rings{position:absolute;left:50%;top:50%;width:360px;height:360px;translate:-50% -50%;fill:none;stroke-width:18;z-index:0}
+  .edition-b .pics .rings circle:nth-child(1){stroke:rgba(180,83,42,.12)}
+  .edition-b .pics .rings circle:nth-child(2){stroke:rgba(240,138,108,.22)}
+  .edition-b .pics .rings circle:nth-child(3){stroke:rgba(180,83,42,.2)}
+  .edition-b .pics .ph{position:relative;z-index:2}
+  .edition-b .pics{overflow:visible}
+  .edition-b .hero{overflow-x:clip}
+  .edition-b .orb.o1{width:48px;height:48px;right:6px}
+  .edition-b .orb.o3{display:none}
+  .edition-b .sbig .ask{font-size:16px}
+}
+
+/* ===== B 版：人生情境問題改成對話泡泡依序浮現（B3） ===== */
+.edition-b .jpan ul{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.edition-b .jpan li{max-width:92%}
+.edition-b .jpan li:nth-child(even){align-self:flex-end}
+.edition-b .jpan li a{position:relative;display:flex;gap:12px;align-items:center;justify-content:space-between;background:#f8f1ec;border:0!important;border-radius:20px 20px 20px 6px;padding:14px 18px;min-height:52px;line-height:1.5}
+.edition-b .jpan li:nth-child(even) a{background:#fdf0ea;border-radius:20px 20px 6px 20px}
+.edition-b .jpan li a:hover{background:#f8e2d6}
+.edition-b .jpan li:nth-child(even) a:hover{background:#fbe2d7}
+@media (prefers-reduced-motion:no-preference){
+  .edition-b .jpan:not([hidden]) li{animation:bubbleIn .45s cubic-bezier(.34,1.3,.64,1) both}
+  .edition-b .jpan:not([hidden]) li:nth-child(2){animation-delay:.18s}
+  .edition-b .jpan:not([hidden]) li:nth-child(3){animation-delay:.36s}
+  .edition-b .jpan:not([hidden]) li:nth-child(4){animation-delay:.54s}
+  .edition-b .jpan:not([hidden]) li:nth-child(5){animation-delay:.72s}
+}
+@keyframes bubbleIn{from{opacity:0;translate:0 14px;scale:.96}to{opacity:1;translate:0 0;scale:1}}
+
+/* ===== A 版：勞動統計跑馬燈（參考 A3 統計局） ===== */
+.edition-a .tickA{margin-top:56px;background:#1d3a7e;color:#fff;border-top:4px solid var(--gold)}
+.edition-a .tickA .tkw{display:flex;align-items:center;gap:16px;padding-top:6px;padding-bottom:6px}
+.edition-a .tickA .tkv{flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.edition-a .tickA .tk{display:flex;width:max-content}
+.edition-a .tickA ul{display:flex;list-style:none;margin:0;padding:0}
+.edition-a .tickA li{display:flex;align-items:baseline;gap:10px;padding:12px 34px 12px 0;margin-right:34px;border-right:1px solid rgba(255,255,255,.25);white-space:nowrap;font-size:17px}
+.edition-a .tickA .k{font-weight:700}
+.edition-a .tickA .v{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.edition-a .tickA .dl{font-size:15px;font-weight:700;padding:2px 8px;background:rgba(255,255,255,.12)}
+.edition-a .tickA .dl.up{color:#ffd877}
+.edition-a .tickA .dl.dn{color:#bfe3ff}
+.edition-a .tickA .pd{font-size:15px;color:#d7def0}
+.edition-a .tickA .tkp{flex:none;min-height:52px;min-width:72px;padding:0 16px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);font-size:15px;font-weight:700;cursor:pointer}
+.edition-a .tickA .tkp:focus-visible{outline:3px solid #ffd877;outline-offset:2px}
+.edition-a .tickA .tks{display:block;max-width:var(--maxw,1240px);margin:0 auto;padding:0 24px 8px;font-size:15px;color:#d7def0}
+@media (prefers-reduced-motion:no-preference){
+  .edition-a .tickA .tk{animation:tickA 38s linear infinite}
+  .edition-a .tickA:hover .tk,.edition-a .tickA:focus-within .tk,.edition-a .tickA.paused .tk{animation-play-state:paused}
+}
+@keyframes tickA{from{translate:0 0}to{translate:-50% 0}}
+@media (prefers-reduced-motion:reduce){
+  .edition-a .tickA .tk ul[aria-hidden]{display:none}
+  .edition-a .tickA .tkv{overflow-x:auto}
+  .edition-a .tickA .tkp{display:none}
+}

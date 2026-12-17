@@ -1,0 +1,5 @@
+/* Claude q51：新聞卡其中一張用直式懶人包圖，模糊放大同圖墊底（示意新聞稿附懶人包） */
+.infog51{position:relative!important;overflow:hidden!important;isolation:isolate;background:#f6f1e6!important}
+.infog51::before{content:"";position:absolute;inset:-24px;z-index:-1;background:var(--ig) center/cover no-repeat;filter:blur(16px) saturate(1.1);opacity:.75;transform:scale(1.1)}
+.infog51::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.25)}
+.infog51 img{object-fit:contain!important;object-position:center!important;background:none!important;filter:drop-shadow(0 8px 18px rgba(0,0,0,.25))}

@@ -1,0 +1,4 @@
+/* Claude q49：A 業務專區維持原版型（Penny：現況較好），左欄拉寬讓長主題不換行；箭頭單色深藍細線 */
+.edition-a .bpan ul.idx a svg{background:none!important;color:#1f3a7e!important;width:26px!important;height:26px!important;padding:4px!important;transition:translate .2s}
+.edition-a .bpan ul.idx a:hover svg{translate:4px 0;color:#b07d00!important}
+@media(min-width:1101px){.edition-a .bizA{grid-template-columns:350px minmax(0,1fr)!important}.edition-a .bizA [role=tablist][aria-orientation=vertical] [role=tab]{white-space:nowrap}}

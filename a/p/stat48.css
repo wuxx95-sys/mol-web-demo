@@ -1,0 +1,21 @@
+/* Claude q48 測試：A 勞動統計三方案 */
+[data-st48="1"] #stat .statA .main{background:radial-gradient(600px 300px at 80% 0%,rgba(255,216,119,.18),transparent 60%),linear-gradient(160deg,#141d36,#1f2c52)!important;border-top:0!important;color:#fff!important}
+[data-st48="1"] #stat .statA .main figcaption .k{color:#ffd877!important}[data-st48="1"] #stat .statA .main figcaption b{color:#fff!important}[data-st48="1"] #stat .statA .main figcaption .d{color:rgba(255,255,255,.75)!important}
+[data-st48="1"] #stat .statA .sm .sp{height:72px}
+[data-st48="3"] #stat .statA .main{border-top:0!important}
+[data-st48="3"] #stat .statA .fig{height:320px}
+[data-st48="2"] #stat .statA{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important}
+[data-st48="2"] #stat .statA .side{display:contents!important}
+[data-st48="2"] #stat .statA .main{grid-row:span 2;grid-column:span 1;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:28px 0 0!important;background:linear-gradient(160deg,#141d36,#1f2c52)!important;border-top:0!important;color:#fff!important}
+[data-st48="2"] #stat .statA .main figcaption{flex-direction:column;align-items:flex-start!important;padding:0 28px;gap:6px!important}
+[data-st48="2"] #stat .statA .main figcaption .k{color:#ffd877!important;font-size:18px}[data-st48="2"] #stat .statA .main figcaption b{color:#fff!important;font-size:64px!important}[data-st48="2"] #stat .statA .main figcaption .d{color:rgba(255,255,255,.75)!important}
+[data-st48="2"] #stat .statA .main .fig{flex:none;height:150px;margin:auto 0 0}
+[data-st48="2"] #stat .statA .sm{display:flex!important;flex-direction:column;align-items:stretch;padding:22px 0 0!important;overflow:hidden;position:relative}
+[data-st48="2"] #stat .statA .sm>div:first-child{padding:0 22px}
+[data-st48="2"] #stat .statA .sm .sp{height:70px;margin-top:10px}
+[data-st48="2"] #stat .statA .sm b{font-size:2.1rem!important}
+[data-st48="2"] #stat .statA .sm:nth-child(3){grid-column:2/4}
+[data-st48="2"] .dl48{display:inline-flex;align-items:center;align-self:flex-start;margin-top:6px;padding:2px 12px;border-radius:999px;font-size:15px;font-weight:700;background:#eef2fb;color:#1f3a7e}
+[data-st48="2"] .dl48.up{background:#fff3d6;color:#8a5a00}
+[data-st48="2"] .main .dl48{background:rgba(255,255,255,.14);color:#fff}
+[data-st48] #stat .statA .fig,[data-st48] #stat .statA .sp{background:none!important}[data-st48] #stat .statA .fig::before,[data-st48] #stat .statA .fig::after{display:none!important}

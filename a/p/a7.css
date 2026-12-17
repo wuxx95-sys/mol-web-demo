@@ -1,0 +1,128 @@
+/* Claude q3：A 版視覺改造（12/8 Penny：看不出設計）
+   方向：藍金編輯風——首屏左宣導、右錯落人物照＋浮起數據卡；各區英文大字淡出底紋；業務專區深藍側欄；FAQ 卡片化 */
+
+/* ---------- 首屏 ---------- */
+.edition-a .hero{position:relative;overflow:hidden;background:
+  radial-gradient(60% 70% at 88% 18%,rgba(230,168,23,.16),transparent 60%),
+  radial-gradient(50% 60% at 8% 90%,rgba(43,76,155,.12),transparent 65%),
+  linear-gradient(180deg,#eef3fc 0%,#f7f9fe 60%,#fff 100%)!important;padding-top:34px}
+.edition-a .hero .wm7{position:absolute;left:50%;top:-6px;translate:-50% 0;white-space:nowrap;font:300 clamp(70px,9.4vw,150px)/1 "Avenir Next","Helvetica Neue",Arial,sans-serif;letter-spacing:.02em;color:#2b4c9b;opacity:.13;padding-top:.06em;
+  -webkit-mask-image:linear-gradient(180deg,#000 30%,rgba(0,0,0,.35) 65%,transparent 100%);mask-image:linear-gradient(180deg,#000 30%,rgba(0,0,0,.35) 65%,transparent 100%);pointer-events:none;z-index:0}
+.edition-a .hero .wrap{position:relative;z-index:1}
+.edition-a .heroGrid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:36px;align-items:stretch;padding-top:58px}
+.edition-a .heroMain{min-width:0;position:relative}
+.edition-a .heroMain::before{content:"";position:absolute;left:-14px;top:-14px;width:46%;height:70%;border-radius:28px;background:linear-gradient(135deg,#e6a817,#f3c957);opacity:.9;z-index:-1;rotate:-2deg}
+.edition-a .heroMain .car{border-radius:24px!important;overflow:hidden;box-shadow:0 30px 60px -28px rgba(20,45,110,.55)}
+.edition-a .heroMain .car img{display:block}
+.edition-a .heroSide{position:relative;min-height:330px}
+.edition-a .heroSide .stack{position:absolute;inset:0 0 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
+.edition-a .heroSide figure{margin:0;border-radius:999px 999px 24px 24px;overflow:hidden;background:#dfe7f7;box-shadow:0 20px 40px -24px rgba(20,45,110,.5)}
+.edition-a .heroSide figure img{width:100%;height:100%;object-fit:cover;display:block}
+.edition-a .heroSide .s1{height:250px;margin-top:40px}
+.edition-a .heroSide .s2{height:310px}
+.edition-a .heroSide .s3{height:240px;margin-top:70px}
+.edition-a .heroSide .kpi{position:absolute;display:flex;flex-direction:column;gap:2px;padding:14px 20px;border-radius:20px;text-decoration:none;color:#1c1f3a;
+  background:rgba(255,255,255,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.9);box-shadow:0 18px 40px -18px rgba(20,45,110,.45);z-index:3;transition:translate .25s}
+.edition-a .heroSide .kpi:hover{translate:0 -4px}
+.edition-a .heroSide .kpi .k{font-size:15px;font-weight:700;color:#2b4c9b}
+.edition-a .heroSide .kpi b{font-size:34px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
+.edition-a .heroSide .kpi b small{font-size:17px;margin-left:2px}
+.edition-a .heroSide .kpi .d{font-size:15px;color:#5a6075}
+.edition-a .heroSide .kpi1{left:-34px;bottom:-6px}
+.edition-a .heroSide .kpi2{right:-10px;top:-30px;background:linear-gradient(135deg,rgba(43,76,155,.92),rgba(31,58,126,.92));color:#fff;border-color:rgba(255,255,255,.25)}
+.edition-a .heroSide .kpi2 .k{color:#ffd877}.edition-a .heroSide .kpi2 .d{color:#dbe4f7}
+.edition-a .hero .find{margin-top:28px!important}
+/* 輪播控制鍵移到宣導圖右下角，標題膠囊獨占一列 */
+.edition-a .heroMain .car{position:relative}
+.edition-a .heroMain .hbar{position:static}
+.edition-a .heroMain .hbar .ctl{position:absolute;right:14px;top:14px;z-index:4;display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.75);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:6px;border-radius:999px;box-shadow:0 10px 24px -14px rgba(20,45,110,.6)}
+.edition-a .heroMain .hbar .ctl .prog{display:none}
+.edition-a .heroMain .hbar .ctl .pause{min-height:44px;padding:0 16px}
+.edition-a .heroMain .hbar .ctl .round{width:44px!important;height:44px!important;min-width:44px!important;max-width:44px!important}
+@media (min-width:761px){.edition-a .heroMain .hbar .chips{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}}
+.edition-a .heroMain .hbar .dot{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+
+/* ---------- 各區英文大字淡出底紋 ---------- */
+.edition-a section[data-wm]{position:relative;overflow-x:clip}
+.edition-a section[data-wm]::before{content:attr(data-wm);position:absolute;right:max(24px,calc(50% - 640px));top:18px;font:300 clamp(64px,8vw,128px)/1 "Avenir Next","Helvetica Neue",Arial,sans-serif;letter-spacing:.04em;color:#2b4c9b;opacity:.10;padding-top:.06em;
+  -webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 95%);mask-image:linear-gradient(180deg,#000 30%,transparent 95%);pointer-events:none;z-index:0}
+.edition-a section.band-blue[data-wm]::before{color:#fff;opacity:.12}
+.edition-a section[data-wm]>.wrap{position:relative;z-index:1}
+.edition-a .news.timeline-ready[data-wm]::before{display:none}
+
+/* ---------- 新聞卡：真照片 ---------- */
+.edition-a .card .photo7,.edition-a .card .pic.photo7{position:relative;overflow:hidden;background:#dfe7f7}
+.edition-a .card .photo7 img{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;opacity:1!important;transition:scale .5s}
+.edition-a .card:hover .photo7 img{scale:1.05}
+.edition-a .card .photo7::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(0deg,rgba(15,30,70,.45),transparent);pointer-events:none}
+.edition-a .card .photo7 .cat{z-index:2}
+
+/* ---------- 統計：深藍面板 ---------- */
+.edition-a #stat{background:linear-gradient(180deg,#fff 0,#fff 120px,#f2f5fc 120px)!important}
+.edition-a #stat .statA .main{background:linear-gradient(160deg,#1f3a7e,#2b4c9b 70%);color:#fff;border-radius:24px!important;box-shadow:0 30px 60px -30px rgba(20,45,110,.7);border:0!important}
+.edition-a #stat .statA .main *{color:inherit}
+.edition-a #stat .statA .main figcaption .k{color:#ffd877}
+.edition-a #stat .statA .main figcaption .d{color:#dbe4f7}
+.edition-a #stat .statA .main svg text{fill:#c9d5f1!important}
+.edition-a #stat .statA .main svg line{stroke:rgba(255,255,255,.15)!important}
+.edition-a #stat .statA .main svg polygon{fill:rgba(255,216,119,.16)!important}
+.edition-a #stat .statA .main svg polyline{stroke:#ffd877!important;stroke-dashoffset:0!important}
+.edition-a #stat .statA .main svg circle{fill:#1f3a7e!important;stroke:#ffd877!important}
+.edition-a #stat .statA .main svg rect{fill:#ffd877!important}
+.edition-a #stat .statA .main svg rect+text{fill:#1c1f3a!important}
+.edition-a #stat .statA .side .sm{border-radius:20px!important;border:0!important;background:#fff;box-shadow:0 14px 30px -18px rgba(20,45,110,.35)}
+.edition-a #stat .mini{border-radius:20px;background:#fff;box-shadow:0 14px 30px -20px rgba(20,45,110,.3);overflow:hidden}
+
+/* ---------- 業務專區：深藍側欄頁籤 ---------- */
+.edition-a .bizA{border-radius:24px!important;overflow:hidden;box-shadow:0 26px 50px -30px rgba(20,45,110,.45);border:0!important}
+.edition-a .bizA [role=tablist][aria-orientation=vertical]{background:linear-gradient(180deg,#1f3a7e,#2b4c9b);padding:14px!important;gap:4px}
+.edition-a .bizA [role=tablist][aria-orientation=vertical] [role=tab]{color:#e6ecf9!important;background:transparent!important;border:0!important;border-radius:14px!important}
+.edition-a .bizA [role=tablist][aria-orientation=vertical] [role=tab]:hover{background:rgba(255,255,255,.1)!important}
+.edition-a .bizA [role=tablist][aria-orientation=vertical] [role=tab][aria-selected=true]{background:#ffd877!important;color:#1c1f3a!important;box-shadow:0 10px 20px -12px rgba(0,0,0,.5)}
+.edition-a .bizA [role=tablist][aria-orientation=vertical] [role=tab][aria-selected=true]::before,.edition-a .bizA [role=tablist][aria-orientation=vertical] [role=tab][aria-selected=true]::after{display:none}
+.edition-a .bizA [role=tabpanel] a:not(.btn){border-radius:14px!important}
+
+/* ---------- 常見問答：卡片 ---------- */
+.edition-a #faq{background:linear-gradient(180deg,#f2f5fc,#fff)!important}
+.edition-a #faq details,.edition-a #faq .qa,.edition-a #faq li{border-radius:16px}
+
+/* ---------- 手機 ---------- */
+@media (max-width:1100px){
+  .edition-a .heroGrid{grid-template-columns:1fr;padding-top:40px}
+  .edition-a .heroSide{min-height:0;display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+  .edition-a .heroSide .stack{display:none}
+  .edition-a .heroSide .kpi{position:static;flex:1 1 140px}
+}
+@media (max-width:760px){
+  .edition-a .hero .wm7{font-size:54px;top:6px}
+  .edition-a .heroGrid{padding-top:30px}
+  .edition-a .heroMain::before{left:-6px;top:-8px}
+  .edition-a .heroMain .hbar .ctl{position:static;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:10px 0 0;justify-content:flex-end}
+  .edition-a .heroMain .hbar{background:transparent!important;box-shadow:none!important;padding:0!important}
+  .edition-a .heroSide .kpi b{font-size:28px}
+  .edition-a section[data-wm]::before{font-size:52px;right:16px}
+}
+
+/* Claude q4：首屏拉開層次——控制鍵回到下方、數據卡不再壓到照片 */
+@media (min-width:1101px){
+  .edition-a .heroGrid{grid-template-columns:minmax(0,1fr) 360px;gap:56px;align-items:start;padding-top:70px;padding-bottom:8px}
+  .edition-a .heroMain::before{left:-12px;top:-12px;width:36%;height:56%;rotate:-1.5deg}
+  .edition-a .heroMain .hbar{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;margin-top:14px;padding:14px 16px!important;border-radius:20px!important}
+  .edition-a .heroMain .hbar .chips{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  .edition-a .heroMain .hbar .dot{padding:9px 16px}
+  .edition-a .heroMain .hbar .ctl{position:static!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:0!important}
+  .edition-a .heroSide{min-height:0;display:flex;flex-direction:column;gap:16px}
+  .edition-a .heroSide .stack{position:relative;inset:auto;height:auto}
+  .edition-a .heroSide .s1{height:220px;margin-top:28px}
+  .edition-a .heroSide .s2{height:250px;margin-top:0}
+  .edition-a .heroSide .s3{height:210px;margin-top:44px}
+  .edition-a .heroSide .kpi{position:static;flex:1}
+  .edition-a .heroSide .kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .edition-a .hero .find{margin-top:40px!important}
+}
+@media (max-width:1100px){.edition-a .heroSide .kpis{display:flex;gap:12px;width:100%}.edition-a .heroSide .kpis .kpi{flex:1 1 140px}}
+/* Claude q4：新聞一般輪播時卡片間距 */
+.edition-a .news [role=tabpanel] .track{gap:24px;padding:8px 4px 24px}
+.edition-a .news [role=tabpanel] .track>article{border-radius:20px;overflow:hidden}
+.edition-a .heroMain .hbar .dot{background:#eef2fb!important}
+.edition-a .heroMain .hbar .dot[aria-current="true"]{background:var(--blue)!important;color:#fff!important}

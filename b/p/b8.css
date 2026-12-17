@@ -1,0 +1,118 @@
+/* Claude q7：B 版業務專區改照片拼貼（不同大小），所屬機關改深色帶，與 A 版區隔 */
+.edition-b #biz{background:#fff!important;padding-bottom:0!important}
+.edition-b .bizrow,.edition-b .bizrow.drag-strip{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:190px;gap:16px;overflow:visible!important;padding:4px 0 8px!important;scroll-snap-type:none}
+.edition-b .bizrow>a{position:relative;flex:none!important;width:auto!important;min-height:0!important;display:flex!important;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:10px;padding:22px 24px!important;border:0!important;border-radius:26px!important;overflow:hidden;color:#fff!important;font-size:19px!important;font-weight:800;line-height:1.4;text-shadow:0 2px 10px rgba(0,0,0,.35);
+  background:linear-gradient(180deg,rgba(42,34,48,0) 35%,rgba(42,34,48,.78) 100%),var(--ph) center/cover no-repeat,#b4532a!important;box-shadow:0 22px 40px -28px rgba(42,34,48,.7)}
+.edition-b .bizrow>a:nth-child(1){grid-column:span 2;grid-row:span 2;font-size:26px!important;--ph:url(img_new/bs_policy.jpg)}
+.edition-b .bizrow>a:nth-child(2){--ph:url(img_new/bs_relation.jpg)}
+.edition-b .bizrow>a:nth-child(3){--ph:url(img_new/bs_equal.jpg)}
+.edition-b .bizrow>a:nth-child(4){--ph:url(img_new/bs_insure.jpg)}
+.edition-b .bizrow>a:nth-child(5){--ph:url(img_new/bs_welfare.jpg)}
+.edition-b .bizrow>a:nth-child(6){grid-column:span 2;--ph:url(img_new/bs_safety.jpg)}
+.edition-b .bizrow>a:nth-child(7){--ph:url(img_new/bs_employ.jpg)}
+.edition-b .bizrow>a:nth-child(8){--ph:url(img_new/bs_other.jpg)}
+.edition-b .bizrow>a .biz-icon{position:absolute;top:18px;left:20px;width:48px!important;height:48px!important;padding:12px;border-radius:50%!important;background:rgba(255,255,255,.92)!important;color:#b4532a!important;box-shadow:0 8px 18px -8px rgba(0,0,0,.4)}
+.edition-b .bizrow>a::after{content:"";position:absolute;right:20px;bottom:22px;width:40px;height:40px;border-radius:50%;background:#f2c46d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a2230' stroke-width='2.4'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/18px no-repeat;transition:translate .3s}
+.edition-b .bizrow>a{padding-right:76px!important}
+.edition-b .bizrow>a:hover::after{translate:4px 0}
+.edition-b .bizrow>a:hover{transform:translateY(-4px)}
+/* 所屬機關：深墨色圓角帶，橫排、細分隔線、圓形圖示 */
+.edition-b #biz .wrap>h2.sec{margin:64px 0 0!important;padding:40px 40px 0;background:#2a2230;color:#fff;border-radius:32px 32px 0 0}
+.edition-b #biz .orgs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:0!important;background:#2a2230;border-radius:0 0 32px 32px;padding:24px 24px 36px;margin-bottom:72px;}
+.edition-b #biz .orgs a{background:transparent!important;border:0!important;border-left:1px solid rgba(255,255,255,.14)!important;border-radius:0!important;box-shadow:none!important;padding:12px 22px!important;color:#fff!important;align-items:flex-start}
+.edition-b #biz .orgs a:first-child{border-left:0!important}
+.edition-b #biz .orgs a b{color:#fff!important}
+.edition-b #biz .orgs a .oen{color:#cbbfc6!important}
+.edition-b #biz .orgs a .go{color:#f2c46d!important}
+.edition-b #biz .orgs a .ic{width:56px!important;height:56px!important;border-radius:50%!important;background:rgba(242,196,109,.16)!important;color:#f2c46d!important;border:1px solid rgba(242,196,109,.4)}
+.edition-b #biz .orgs a:hover{background:rgba(255,255,255,.05)!important;transform:none!important}
+@media (max-width:760px){
+  .edition-b .bizrow,.edition-b .bizrow.drag-strip{grid-template-columns:1fr 1fr;grid-auto-rows:160px;gap:12px}
+  .edition-b .bizrow>a{font-size:17px!important;padding:16px 56px 16px 16px!important;border-radius:20px!important}
+  .edition-b .bizrow>a:nth-child(1){grid-column:span 2;grid-row:span 1;font-size:20px!important}
+  .edition-b .bizrow>a:nth-child(6),.edition-b .bizrow>a:nth-child(7),.edition-b .bizrow>a:nth-child(8){grid-column:span 2}
+  .edition-b #biz .orgs a{display:grid!important;grid-template-columns:48px 1fr;column-gap:14px;row-gap:2px;padding:14px 8px!important}
+  .edition-b #biz .orgs a .ic{grid-row:span 3;width:48px!important;height:48px!important;margin:0!important}
+  .edition-b #biz .orgs a .go{margin-top:6px!important;padding-top:0!important}
+  .edition-b .bizrow>a::after{width:32px;height:32px;right:14px;bottom:16px}
+  .edition-b .bizrow>a .biz-icon{width:40px!important;height:40px!important;padding:10px;top:12px;left:12px}
+  .edition-b #biz .wrap>h2.sec{padding:28px 20px 0;border-radius:24px 24px 0 0}
+  .edition-b #biz .orgs{grid-template-columns:1fr;padding:12px 12px 24px;border-radius:0 0 24px 24px}
+  .edition-b #biz .orgs a{border-left:0!important;border-top:1px solid rgba(255,255,255,.14)!important}
+  .edition-b #biz .orgs a:first-child{border-top:0!important}
+}
+/* q8 常見問答：Q 圓標往內縮，列表左右留白 */
+.edition-b #faq summary{padding:20px 24px 20px 24px!important}
+.edition-b #faq details p{margin:0 24px 20px 72px!important}
+@media (max-width:760px){.edition-b #faq summary{padding:16px 14px!important}.edition-b #faq details p{margin:0 14px 16px!important}}
+/* q9 首屏「本週熱門」：時事主題，與下方人生階段便民服務區隔 */
+.edition-b .hero .quick .qh7{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;letter-spacing:.08em;color:#f2c46d;margin:6px 0 2px}
+.edition-b .hero .quick .qh7::before{content:"";width:8px;height:8px;border-radius:50%;background:#f2c46d;box-shadow:0 0 0 4px rgba(242,196,109,.25)}
+/* q9 透明頁首一往下捲就加深色霧面底，避免和首屏文字重疊 */
+.edition-b.over7.scr7 header.site{background:rgba(42,34,48,.88)!important;backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important}
+/* q10 首屏調亮：早晨暖陽街景；深色漸層只留左側文字區與頁首，右半邊保持照片原亮度 */
+.edition-b .hero.full7{background:#e9e2d6 url(img_new/hero_b3.jpg) center right/cover no-repeat!important}
+.edition-b .hero.full7::before{background:
+  linear-gradient(180deg,rgba(38,28,36,.62) 0,rgba(38,28,36,.42) 120px,rgba(38,28,36,.12) 190px,transparent 260px),
+  linear-gradient(90deg,rgba(52,36,42,.80) 0%,rgba(60,42,46,.66) 30%,rgba(70,48,50,.30) 46%,rgba(70,48,50,0) 58%)!important}
+.edition-b .hero.full7 .glass{background:rgba(42,30,40,.55)!important;border-color:rgba(255,255,255,.35)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.edition-b .hero.full7 .rings circle{stroke:rgba(255,255,255,.85)!important;filter:drop-shadow(0 0 3px rgba(60,40,40,.35))}
+@media (max-width:760px){
+  .edition-b .hero.full7{background-position:68% center!important}
+  .edition-b .hero.full7::before{background:linear-gradient(180deg,rgba(42,30,40,.72),rgba(52,36,42,.62))!important}
+}
+.edition-b.over7 header.site nav.main a{text-shadow:0 1px 6px rgba(30,20,28,.55)}
+/* q11 首屏漸層去灰：改深赤陶→玫瑰橘（白字對比仍 ≥4.5:1） */
+.edition-b .hero.full7::before{background:
+  linear-gradient(180deg,rgba(122,40,34,.62) 0,rgba(140,50,40,.40) 120px,rgba(160,62,48,.12) 190px,transparent 260px),
+  linear-gradient(90deg,rgba(134,46,36,.90) 0%,rgba(158,60,48,.78) 28%,rgba(190,86,66,.42) 46%,rgba(214,120,90,0) 60%)!important}
+.edition-b .hero.full7 .glass{background:rgba(150,58,44,.58)!important;border-color:rgba(255,226,210,.45)!important}
+.edition-b .hero.full7 .quick a,.edition-b .hero.full7 .hot a{background:rgba(255,236,226,.14)!important;border-color:rgba(255,226,210,.45)!important}
+.edition-b.over7.scr7 header.site{background:rgba(134,46,36,.9)!important}
+@media (max-width:760px){.edition-b .hero.full7::before{background:linear-gradient(180deg,rgba(128,42,34,.84),rgba(160,62,48,.72))!important}}
+.edition-b .hero .quick .qh7{color:#fff1d6}.edition-b .hero .quick .qh7::before{background:#ffd88a}
+/* q12 色彩審查後：首屏改「左側深赤陶面板＋右側照片原色」，去掉蓋滿全幅的粉橘濾鏡 */
+.edition-b .hero.full7::before{background:
+  linear-gradient(180deg,rgba(70,26,18,.62) 0,rgba(70,26,18,.42) 110px,rgba(70,26,18,.12) 170px,transparent 220px),
+  linear-gradient(90deg,rgba(122,46,34,.95) 0%,rgba(134,50,36,.93) 34%,rgba(150,58,40,.72) 44%,rgba(160,64,44,.18) 54%,rgba(160,64,44,0) 60%)!important}
+@media (max-width:760px){.edition-b .hero.full7::before{background:linear-gradient(180deg,rgba(122,46,34,.92),rgba(134,50,36,.86))!important}}
+/* 本週熱門／熱門關鍵字：純色半透明，不用霧化（避免色塊不均） */
+.edition-b .hero.full7 .quick a,.edition-b .hero.full7 .hot a{background:rgba(255,255,255,.12)!important;border-color:rgba(255,236,226,.5)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.edition-b .hero.full7 .quick a:hover,.edition-b .hero.full7 .hot a:hover{background:rgba(255,255,255,.22)!important}
+/* 數據卡：淺暖白霧玻璃＋赤陶數字，浮在明亮照片上不再厚重 */
+.edition-b .hero.full7 .glass{background:rgba(255,250,245,.86)!important;border:1px solid rgba(255,255,255,.9)!important;color:#2a2230!important;box-shadow:0 18px 40px -18px rgba(60,30,20,.45)!important}
+.edition-b .hero.full7 .glass span{color:#7a2e22!important}
+.edition-b .hero.full7 .glass b{color:#b4532a!important}
+.edition-b .hero.full7 .glass em,.edition-b .hero.full7 .glass small{color:#5a4a50!important}
+/* 首屏球體拿掉（壓在照片上顯髒），保留圓環 */
+.edition-b .hero.full7 .pics .orb{display:none!important}
+.edition-b.over7.scr7 header.site{background:rgba(122,46,34,.94)!important}
+/* 便民服務圖示：薄荷綠底改暖米色，選中為赤陶 */
+.edition-b .dotc{background:#fbf1e8!important;color:#b4532a!important}
+.edition-b .stn[aria-selected=true] .dotc{background:#b4532a!important;color:#fff!important}
+
+/* q13 業務專區減重：照片在上、白底標題列在下，不再用深色漸層壓字 */
+.edition-b .bizrow>a{background:#fff!important;border:1px solid #efe6dc!important;color:#2a2230!important;text-shadow:none!important;padding:0 70px 0 22px!important;justify-content:flex-end!important;box-shadow:0 14px 30px -24px rgba(60,40,30,.35)!important}
+.edition-b .bizrow>a::before{content:"";position:absolute;left:0;right:0;top:0;bottom:64px;background:#f6efe7 var(--ph) center/cover no-repeat;z-index:0}
+.edition-b .bizrow>a>.bt13{position:relative;z-index:1}
+.edition-b .bizrow>a{min-height:0}
+.edition-b .bizrow>a{display:flex!important}
+.edition-b .bizrow>a{line-height:1.35}
+.edition-b .bizrow>a{--cap:64px}
+.edition-b .bizrow>a:nth-child(1){--cap:76px}
+.edition-b .bizrow>a:nth-child(1)::before{bottom:76px}
+.edition-b .bizrow>a{padding-bottom:0!important}
+.edition-b .bizrow>a .bt13{display:flex;align-items:center;min-height:var(--cap)}
+.edition-b .bizrow>a::after{background-color:#b4532a!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.4'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E")!important;width:34px!important;height:34px!important;bottom:15px!important;right:18px!important;z-index:2}
+.edition-b .bizrow>a:nth-child(1)::after{bottom:21px!important}
+.edition-b .bizrow>a .biz-icon{z-index:2}
+/* 所屬機關：深墨大塊改暖米淺色帶 */
+.edition-b #biz .wrap>h2.sec{background:#faf3ea!important;color:#2a2230!important}
+.edition-b #biz .orgs{background:#faf3ea!important}
+.edition-b #biz .orgs a{color:#2a2230!important;border-left-color:#eadfce!important}
+.edition-b #biz .orgs a b{color:#2a2230!important}
+.edition-b #biz .orgs a .oen{color:#6b5f66!important}
+.edition-b #biz .orgs a .go{color:#b4532a!important}
+.edition-b #biz .orgs a .ic{background:#fff!important;color:#b4532a!important;border:1px solid #efd9c8!important}
+.edition-b #biz .orgs a:hover{background:rgba(180,83,42,.05)!important}
+@media (max-width:760px){.edition-b #biz .orgs a{border-top-color:#eadfce!important}.edition-b .bizrow>a{padding:0 56px 0 16px!important}.edition-b .bizrow>a::before{bottom:56px}.edition-b .bizrow>a{--cap:56px}.edition-b .bizrow>a:nth-child(1)::before{bottom:56px}.edition-b .bizrow>a:nth-child(1){--cap:56px}.edition-b .bizrow>a::after{bottom:11px!important;right:12px!important}}

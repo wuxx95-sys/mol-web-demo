@@ -1,0 +1,120 @@
+/* Claude q6：A 版版面節奏重整（12/9 Penny 截圖）＋降低純藍面積 */
+
+/* 首屏：搜尋卡完整露出 */
+.edition-a .hero{padding-bottom:64px!important}
+.edition-a .hero .find{position:relative;z-index:2}
+
+/* 統計：改回白底卡片，藍只留在線條與數字，暖金做重點 */
+.edition-a #stat{background:linear-gradient(180deg,#fff,#fbf8f1)!important}
+.edition-a #stat .statA .main{background:#fff!important;color:var(--ink)!important;box-shadow:0 26px 50px -32px rgba(28,31,58,.35)!important;border-top:6px solid #e6a817!important}
+.edition-a #stat .statA .main figcaption .k{color:#a26f00!important}
+.edition-a #stat .statA .main figcaption b{color:var(--blue)!important}
+.edition-a #stat .statA .main figcaption .d{color:var(--muted)!important}
+.edition-a #stat .statA .main svg text{fill:#6b7086!important}
+.edition-a #stat .statA .main svg line{stroke:#e3e6ef!important}
+.edition-a #stat .statA .main svg polygon{fill:rgba(230,168,23,.14)!important}
+.edition-a #stat .statA .main svg polyline{stroke:var(--blue)!important}
+.edition-a #stat .statA .main svg circle{fill:#fff!important;stroke:#e6a817!important}
+.edition-a #stat .statA .main svg rect{fill:#e6a817!important}
+
+/* 業務專區：淺暖色側欄＋面板撐滿（主題橫幅＋大方塊連結） */
+.edition-a .bizA{grid-template-columns:300px minmax(0,1fr)!important;background:#fff}
+.edition-a .bizA [role=tablist][aria-orientation=vertical]{background:linear-gradient(180deg,#fbf6ea,#f6efe0)!important;padding:16px!important}
+.edition-a .bizA [role=tablist][aria-orientation=vertical] [role=tab]{color:var(--ink)!important;min-height:58px;margin:3px 0!important;padding:10px 18px;text-align:left}
+.edition-a .bizA [role=tablist][aria-orientation=vertical] [role=tab]:hover{background:rgba(230,168,23,.14)!important}
+.edition-a .bizA [role=tablist][aria-orientation=vertical] [role=tab][aria-selected=true]{background:#1f3a7e!important;color:#fff!important;box-shadow:0 12px 24px -14px rgba(31,58,126,.8)}
+.edition-a .bpan>div[role=tabpanel]:not([hidden]){display:flex!important;flex-direction:column;gap:18px;padding:28px!important;min-height:100%;position:relative}
+.edition-a .bpan{display:flex;flex-direction:column}
+.edition-a .bpan>div[role=tabpanel]{flex:1}
+.edition-a .bpan h3{position:relative;margin:0!important;padding:30px 150px 30px 30px;border-radius:20px;font-size:26px!important;color:#1c1f3a;
+  background:radial-gradient(120% 140% at 100% 0%,rgba(230,168,23,.35),transparent 55%),linear-gradient(120deg,#fff8e6,#fdf1d6)}
+.edition-a .bpan .biz-ill{position:absolute!important;top:34px;right:48px;width:96px!important;height:96px!important;border-radius:50%!important;border:0!important;background:#fff!important;color:#1f3a7e!important;box-shadow:0 14px 28px -16px rgba(162,111,0,.6);display:grid!important;place-items:center;margin:0!important;padding:22px}
+.edition-a .bpan .biz-ill svg{width:100%;height:100%}
+.edition-a .bpan ul.idx{flex:1;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(84px,1fr);gap:14px!important;margin:0!important;border:0!important}
+.edition-a .bpan ul.idx li{border:0!important;margin:0!important}
+.edition-a .bpan ul.idx a{height:100%;display:flex!important;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px!important;border-radius:16px!important;border:1px solid #e9edf6!important;background:#f7f9fe;font-weight:700;font-size:18px;color:var(--ink);transition:background .2s,translate .2s,box-shadow .2s}
+.edition-a .bpan ul.idx a:hover{background:#fff;translate:0 -3px;box-shadow:0 16px 30px -20px rgba(28,31,58,.4)}
+.edition-a .bpan ul.idx a svg{flex:none;width:34px;height:34px;padding:8px;border-radius:50%;background:#e6a817;color:#1c1f3a}
+.edition-a .bpan>div>.btn{align-self:flex-start}
+
+/* 所屬機關：卡片間距、拿掉多餘左線 */
+.edition-a .orgs{gap:16px!important;border:0!important}
+.edition-a .orgs a{border:1px solid #e9edf6!important;border-left-width:1px!important;border-radius:18px!important;box-shadow:0 14px 30px -24px rgba(28,31,58,.35)!important}
+.edition-a .band-tint .colhd,.edition-a .orgs{border-left:0!important}
+
+/* 各區標題左側直線拿掉，節奏統一 */
+.edition-a .colhd::before{display:none!important}
+.edition-a .colhd{border-left:0!important;padding-left:0!important}
+
+
+@media (max-width:760px){
+  .edition-a .bizA{grid-template-columns:1fr!important}
+  .edition-a .bpan h3{padding:22px 110px 22px 20px;font-size:22px!important}
+  .edition-a .bpan .biz-ill{width:72px!important;height:72px!important;top:20px;right:20px;padding:16px}
+  .edition-a .bpan ul.idx{grid-template-columns:1fr!important}
+}
+/* q6b 去藍：大面積改深墨藏青（取自標誌）＋暖金，統計跑馬燈改米色 */
+.edition-a .band-blue{background:radial-gradient(900px 420px at 88% 0,rgba(230,168,23,.22),transparent 60%),linear-gradient(135deg,#1a2544,#141d36)!important}
+.edition-a footer.site{background:#141d36!important}
+.edition-a .tickA{background:#fbf6ea;color:#1c1f3a;border-top:4px solid #e6a817;border-bottom:1px solid #eadfc4}
+.edition-a .tickA li{border-right-color:#e3d6b6}
+.edition-a .tickA .dl{background:#fff}
+.edition-a .tickA .dl.up{color:#8a5a00}.edition-a .tickA .dl.dn{color:#1f3a7e}
+.edition-a .tickA .pd,.edition-a .tickA .tks{color:#5a5f78}
+.edition-a .tickA .tkp{color:#1c1f3a;border-color:#1c1f3a}
+.edition-a .tickA .tkp:focus-visible{outline-color:#1f3a7e}
+/* q6c 業務專區：主題橫幅隨面板撐高（標題置左下、圖示右上），連結方塊固定高度不再拉長 */
+.edition-a .bizA [role=tablist][aria-orientation=vertical] [role=tab]{min-height:52px}
+.edition-a .bpan h3{flex:1 1 auto;width:auto!important;max-width:none!important;align-self:stretch;display:flex!important;align-items:flex-end;min-height:150px;padding:28px 170px 28px 32px!important;font-size:30px!important;line-height:1.3;
+  background:radial-gradient(70% 120% at 100% 0%,rgba(230,168,23,.38),transparent 60%),radial-gradient(60% 90% at 0% 100%,rgba(31,58,126,.08),transparent 70%),linear-gradient(135deg,#fffaf0,#fbefd4)!important}
+.edition-a .bpan .biz-ill{top:56px;right:60px;width:112px!important;height:112px!important;padding:26px}
+.edition-a .bpan ul.idx{flex:0 0 auto;grid-auto-rows:76px}
+.edition-a .bpan>div>.btn{align-self:flex-end}
+@media (max-width:760px){
+  .edition-a .bpan h3{min-height:110px;padding:20px 110px 20px 20px!important;font-size:22px!important}
+  .edition-a .bpan .biz-ill{top:40px;right:36px;width:72px!important;height:72px!important;padding:16px}
+  .edition-a .bpan ul.idx{grid-auto-rows:auto}
+}
+/* 統計跑馬燈文字色 */
+.edition-a .tickA .k,.edition-a .tickA .v{color:#1c1f3a!important;opacity:1!important}
+/* 熱門推薦主卡：照片露出父子臉部、略提亮 */
+.edition-a .feat .fpic img{object-position:28% 45%;filter:brightness(1.06) saturate(1.05)}
+@media (min-width:761px){.edition-a .feat{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}
+/* 首屏輪播：不露出下一張的邊；暫停鍵圖示 */
+.edition-a .heroMain .track{scroll-snap-type:x mandatory}
+.edition-a .heroMain .track>a{flex:0 0 100%;min-width:100%}
+.edition-a .heroMain .car{clip-path:inset(0 round 24px)}
+.edition-a .hero .pause svg{width:18px;height:18px;flex:none}
+/* q7 熱門推薦主卡：橫式照片在上、文字在下（避免直式裁切難維護） */
+.edition-a .feat{grid-template-columns:1fr!important;grid-template-rows:auto 1fr}
+.edition-a .feat .fpic{aspect-ratio:16/9;height:auto!important}
+.edition-a .feat .fpic img{object-position:center;filter:none}
+.edition-a .feat .ftx{padding:20px 24px 22px!important;gap:10px}
+.edition-a .feat .ftx h3{font-size:22px!important;line-height:1.45}
+/* q7 業務專區主題橫幅：右側放切題照片，左側米色漸層承接標題 */
+.edition-a .bpan h3{background-color:#fffaf0!important;background-image:linear-gradient(90deg,#fffaf0 0,#fffaf0 30%,rgba(255,250,240,.88) 44%,rgba(255,250,240,0) 68%),var(--ph)!important;background-size:auto,cover!important;background-position:0 0,right 40%!important;background-repeat:no-repeat!important;min-height:190px;text-shadow:0 1px 0 rgba(255,250,240,.8)}
+.edition-a #bp0 h3{--ph:url(img_new/biz_policy.jpg)}
+.edition-a #bp1 h3{--ph:url(img_new/biz_relation.jpg)}
+.edition-a #bp2 h3{--ph:url(img_new/biz_equal.jpg)}
+.edition-a #bp3 h3{--ph:url(img_new/biz_insure.jpg)}
+.edition-a #bp4 h3{--ph:url(img_new/biz_welfare.jpg)}
+.edition-a #bp5 h3{--ph:url(img_new/biz_safety.jpg)}
+.edition-a #bp6 h3{--ph:url(img_new/biz_employ.jpg)}
+.edition-a #bp7 h3{--ph:url(img_new/biz_other.jpg)}
+.edition-a .bpan .biz-ill{width:84px!important;height:84px!important;padding:20px;top:44px;right:44px;box-shadow:0 14px 30px -12px rgba(0,0,0,.45)}
+@media (max-width:760px){.edition-a .bpan h3{min-height:140px;background-image:linear-gradient(90deg,#fffaf0 0,rgba(255,250,240,.9) 45%,rgba(255,250,240,.1) 85%),var(--ph)!important}}
+@media (max-width:760px){
+  .edition-a .bpan h3{min-height:170px;padding:84px 20px 20px!important;font-size:22px!important}
+  .edition-a .bpan .biz-ill{top:32px!important;right:32px!important;width:56px!important;height:56px!important;padding:14px!important}
+}
+/* q8 首屏宣導：疊放淡入（取代左右捲動） */
+.edition-a .hero .track.fade7{display:grid!important;overflow:hidden!important;scroll-snap-type:none!important;scroll-behavior:auto!important}
+.edition-a .hero .track.fade7>a{grid-area:1/1;min-width:0!important;width:100%!important;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s}
+.edition-a .hero .track.fade7>a.on7{opacity:1;visibility:visible;transition:opacity .7s ease,visibility 0s}
+@media (prefers-reduced-motion:reduce){.edition-a .hero .track.fade7>a{transition:none}}
+/* q10 常見問答：Q 圓標內縮 */
+.edition-a #faq summary{padding:16px 24px!important}
+.edition-a #faq summary:hover{padding-left:24px!important}
+.edition-a #faq details p{margin:0 24px 20px 72px!important}
+@media (max-width:760px){.edition-a #faq summary,.edition-a #faq summary:hover{padding:14px 14px!important}.edition-a #faq details p{margin:0 14px 16px!important}}
+.edition-a #faq summary{align-items:center}

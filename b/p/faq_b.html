@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>常見問答－勞動部全球資訊網（B 版內頁提案）</title>
+<link rel="stylesheet" href="common.css">
+<style>
+/* VOICE 民眾任務導向：先問「您要辦什麼」
+   IDEA 首屏是搜尋與人生情境，政策與新聞緊接在後
+   PICTURE 圓角直條照片高低錯落＋霧玻璃數據卡，背後英文大字淡出
+   COLOUR 淡紫藍底、勞動部藍主色、薰衣草紫與暖金點綴
+   LAYOUT 左搜尋右照片→情境卡→雙欄宣導輪播→新聞 bento→數據長條→問答 */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 500px at 85% 10%,#efe6f8,transparent 60%),radial-gradient(700px 500px at 0% 100%,#e4eefb,transparent 60%),#f7f8fc;padding:56px 0 72px}
+.giant{position:absolute;right:-2vw;top:30px;font:200 clamp(5rem,12vw,11rem)/.9 "Avenir Next","Helvetica Neue",sans-serif;letter-spacing:-.04em;background:linear-gradient(180deg,rgba(43,76,155,.5),rgba(43,76,155,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;transform:rotate(-6deg);transform-origin:right top;pointer-events:none;white-space:nowrap}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
+.hl h1{font-size:clamp(2.2rem,4vw,3.125rem);font-weight:900;letter-spacing:.04em;margin-bottom:28px}
+.sbig{display:flex;align-items:center;gap:12px;background:#fff;border-radius:999px;padding:8px 8px 8px 24px;box-shadow:0 20px 50px -24px rgba(43,76,155,.5);border:1.5px solid #dfe4f2}
+.sbig svg{width:26px;height:26px;color:var(--blue);flex:none}
+.sbig input{flex:1;border:0;font-family:inherit;font-size:1.125rem;min-height:52px;background:none;outline:none}
+.sbig:focus-within{outline:3px solid var(--gold);outline-offset:3px}
+.hot{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;margin:18px 0 26px;font-size:.9375rem;color:var(--muted)}
+.hot a{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:4px 14px;font-weight:700}
+.quick{display:flex;flex-direction:column;gap:10px}
+.quick a{display:flex;align-items:center;justify-content:space-between;min-height:58px;padding:0 22px;border-radius:16px;background:rgba(255,255,255,.6);backdrop-filter:blur(20px);border:1px solid #fff;font-weight:700;color:var(--ink)}
+.quick a::after{content:"→";color:var(--lav);font-weight:700}
+.quick a:hover{background:#fff}
+.pics{position:relative;height:500px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.pics .ph{border-radius:999px;overflow:hidden;box-shadow:var(--sh)}
+.pics .ph img{width:100%;height:100%;object-fit:cover}
+.p1 img{object-position:28% 30%}
+.p1{height:360px;margin-top:110px}.p2{height:420px;margin-top:20px}.p3{height:340px;margin-top:150px}
+.glass{position:absolute;background:rgba(255,255,255,.4);backdrop-filter:blur(24px) saturate(1.4);border:1px solid rgba(255,255,255,.75);border-radius:22px;box-shadow:0 24px 50px -20px rgba(28,31,58,.35);padding:14px 20px;display:flex;flex-direction:column;line-height:1.3}
+.glass span{font-weight:700;color:var(--ink);font-size:.9375rem}.glass em{font-style:normal;font-size:.9375rem;color:var(--muted)}
+.glass b{font:600 2.1rem/1.1 "PingFang TC","Noto Sans TC",sans-serif;color:var(--blue)}.glass b small{font-size:1rem;margin-left:2px}
+.g1{left:-28px;top:20px}.g2{right:-10px;bottom:-6px}
+.sechd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sechd .en{font:200 clamp(2.5rem,5vw,4rem)/1 "PingFang TC","Noto Sans TC",sans-serif;letter-spacing:-.02em;color:var(--lav);display:block;margin-bottom:6px}
+.life{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.life a{display:flex;flex-direction:column;gap:16px;padding:24px;border-radius:22px;font-weight:700;color:var(--ink);min-height:170px;font-size:1.125rem;line-height:1.5;transition:transform .25s,box-shadow .25s}
+.life a:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.life .ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.75)}
+.life .ic svg{width:28px;height:28px}
+.life .c1{background:var(--lav-50)}.life .c1 .ic{color:var(--lav)}
+.life .c2{background:var(--blue-50)}.life .c2 .ic{color:var(--blue)}
+.life .c3{background:var(--peach)}.life .c3 .ic{color:#b5531d}
+.life .c4{background:var(--teal-50)}.life .c4 .ic{color:var(--teal)}
+.promo{background:linear-gradient(180deg,#fff,var(--bg))}
+.promo .track{gap:20px}
+.promo .track>a{flex:0 0 calc((100% - 20px)/2);aspect-ratio:4/1;border-radius:20px;overflow:hidden;box-shadow:var(--sh)}
+.promo .track img{width:100%;height:100%;object-fit:cover}
+.round{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);flex:none}
+.round svg{width:22px;height:22px}
+.pause{display:inline-flex;align-items:center;gap:6px;min-height:52px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font-family:inherit;font-weight:700;font-size:1rem;cursor:pointer;color:var(--ink);flex:none}
+.pause svg{width:18px;height:18px}
+[role=tablist]{display:flex;gap:6px;background:var(--bg);padding:6px;border-radius:999px;flex-wrap:wrap}
+[role=tab]{min-height:52px;padding:0 24px;border:0;border-radius:999px;background:none;font-family:inherit;font-weight:700;font-size:1.0625rem;color:var(--muted);cursor:pointer}
+[role=tab][aria-selected=true]{background:var(--lav);color:#fff}
+.t-news{background:var(--blue-50);color:var(--blue)}.t-cl{background:var(--peach);color:#9a3d12}
+.nbento{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px}
+.fcard{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#fff;border:1px solid var(--line);height:100%}
+.fcard .pic{aspect-ratio:16/8.4}.fcard .pic img{width:100%;height:100%;object-fit:cover}
+.fcard .def img{width:34%;object-fit:contain;height:auto}
+.fcard .tx{padding:22px 26px 26px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.fcard h3{font-size:1.375rem;font-weight:800}
+.fcard time,.card time{color:var(--muted);font-size:.9375rem}
+.side{display:flex;flex-direction:column;gap:10px}
+.side .dot{display:flex;gap:14px;align-items:center;text-align:left;padding:10px;border-radius:18px;border:1px solid transparent;background:none;font-family:inherit;font-weight:700;font-size:1rem;color:var(--ink);cursor:pointer}
+.side .dot>img,.side .mini{width:120px;aspect-ratio:16/10;border-radius:12px;object-fit:cover;flex:none}
+.side .mini img{width:56%}
+.side .dot>span:last-child{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.side .dot time{display:block;font-weight:400;color:var(--muted);font-size:.9375rem}
+.side .dot[aria-current=true]{background:var(--lav-50);border-color:#dccbec}
+.side .ctl{margin-top:auto;padding-top:8px}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.card .pic{aspect-ratio:16/9}
+.card .pic.def img{width:34%}
+.card .tx{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;flex:1}
+.card h3{font-size:1.125rem}
+.card time{margin-top:auto}
+.board{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+.board li{display:flex;gap:16px;padding:18px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+.board time{flex:none;font-weight:700;color:var(--lav);font-size:.9375rem}
+.board small{display:block;color:var(--muted);font-size:.9375rem}
+.stat{background:linear-gradient(180deg,var(--bg),#f2eef8)}
+.sbento{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:18px}
+.sbento>div{background:rgba(255,255,255,.75);border:1px solid #fff;border-radius:22px;padding:24px}
+.big{grid-row:span 1;display:flex;flex-direction:column;gap:22px}
+.bar .lb{display:flex;justify-content:space-between;font-weight:700;color:var(--ink)}
+.bar .lb em{font-style:normal;font-weight:400;color:var(--muted);font-size:.9375rem}
+.trk{position:relative;height:12px;border-radius:12px;background:#e6e3f0;margin:14px 0 8px}
+.trk i{position:absolute;inset:0 auto 0 0;border-radius:12px;background:linear-gradient(90deg,#9bb0e6,var(--blue))}
+.trk b{position:absolute;top:50%;transform:translate(-50%,-50%);background:#fff;border:2px solid var(--blue);color:var(--blue);border-radius:999px;padding:0 10px;font:600 .9375rem/1.7 "PingFang TC","Noto Sans TC",sans-serif;white-space:nowrap}
+.trk i[style*="3.35"]+b{transform:translate(-10%,-50%)}
+.sm{display:flex;flex-direction:column;gap:6px}
+.sm span{font-weight:700;color:var(--ink);min-height:3.2em}
+.sm b{font:600 clamp(1.9rem,2.6vw,2.5rem)/1.1 "PingFang TC","Noto Sans TC",sans-serif;color:var(--lav)}
+.sm b small{font:700 1rem "Noto Sans TC";color:var(--body);margin-left:4px}
+.sm em{font-style:normal;color:var(--muted);font-size:.9375rem;margin-top:auto}
+.fq{display:grid;grid-template-columns:280px minmax(0,1fr);gap:36px;align-items:start}
+.faqcats{display:flex;flex-direction:column;gap:8px;position:sticky;top:150px}
+.faqcats button{min-height:52px;padding:0 20px;border-radius:14px;border:0;background:var(--bg);text-align:left;font-family:inherit;font-weight:700;font-size:1.0625rem;color:var(--body);cursor:pointer}
+.faqcats button[aria-pressed=true]{background:var(--lav);color:#fff}
+.faqcount{margin:0 0 6px;font-weight:700;color:var(--lav)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;gap:14px;padding:18px 4px;font-weight:700;color:var(--ink)}
+summary::before{content:"Q";flex:none;width:34px;height:34px;border-radius:50%;background:var(--lav-50);color:var(--lav);display:grid;place-items:center;font:600 1rem "PingFang TC","Noto Sans TC",sans-serif}
+details p{margin:0 0 18px 48px}
+.bizrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.bizrow a{display:flex;align-items:center;min-height:76px;padding:0 22px;border-radius:18px;background:#fff;border:1px solid var(--line);font-weight:700;color:var(--ink)}
+.bizrow a:hover{border-color:var(--lav)}
+.org{display:flex;flex-wrap:wrap;gap:12px}
+.org a{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:999px;border:1px solid var(--line);font-weight:700;background:#fff}
+@media(max-width:1100px){.hgrid{grid-template-columns:1fr}.pics{height:380px;max-width:640px}.p1{height:280px;margin-top:80px}.p2{height:340px}.p3{height:260px;margin-top:110px}.life,.bizrow{grid-template-columns:repeat(2,minmax(0,1fr))}.nbento{grid-template-columns:1fr}.sbento{grid-template-columns:repeat(3,minmax(0,1fr))}.big{grid-column:1/-1}}
+@media(max-width:700px){
+  .hero{padding:28px 0 40px}.giant{font-size:4rem;top:auto;bottom:40px;right:-4vw;opacity:.7}
+  .hl h1{margin-bottom:18px}
+  .sbig{padding-left:16px}.sbig .btn{padding:0 18px}
+  .pics{height:260px;gap:10px}.p1{height:200px;margin-top:50px}.p2{height:240px;margin-top:0}.p3{height:190px;margin-top:70px}
+  .glass{padding:10px 14px}.glass b{font-size:1.5rem}.g1{left:0;top:0}.g2{right:0;bottom:-14px}
+  .quick a:nth-child(n+3){display:none}
+  .life{grid-template-columns:1fr 1fr;gap:12px}.life a{padding:18px;min-height:150px;font-size:1rem}
+  .promo .track>a{flex-basis:100%}
+  .side .dot{display:none}.side .ctl{padding:0}
+  .cgrid,.board{grid-template-columns:1fr}
+  .sbento{grid-template-columns:1fr}.sm span{min-height:0}
+  .fq{grid-template-columns:1fr}.faqcats{position:static;flex-direction:row;flex-wrap:wrap}.faqcats button{border-radius:999px}
+  details p{margin-left:0}
+  .bizrow{grid-template-columns:1fr}
+  [role=tab]{padding:0 16px}
+}
+
+/* ===== B 版風格：溫暖、柔和、生活感（青綠×珊瑚） ===== */
+:root{--blue:#24676d;--blue-2:#4a2d63;--blue-50:#f1edf5;--lav:#8b5bb5;--lav-50:#f1eaf8;--coral:#e0664f;--bg:#faf6f0;--r:24px}
+body{background:#fffdf9}
+.btn{border-radius:999px}
+.hero{background:radial-gradient(900px 520px at 88% 8%,#fde3d8,transparent 60%),radial-gradient(760px 520px at 0% 100%,#dff0ec,transparent 60%),#fbf7f1}
+.giant{background:linear-gradient(180deg,rgba(139,91,181,.45),rgba(139,91,181,0) 85%);-webkit-background-clip:text;background-clip:text}
+.glass b{color:var(--blue)}
+.quick a::after{color:var(--coral)}
+.sechd{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;margin-bottom:36px}
+.cthd{display:flex;flex-direction:column;align-items:center;gap:10px}
+.cthd h2.sec{font-weight:700;letter-spacing:.06em}
+.seal{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f1eaf8,#fdebe6);color:var(--blue);box-shadow:0 12px 26px -14px rgba(139,91,181,.6)}
+.seal svg{width:32px;height:32px}
+.wave{width:80px;height:10px;color:var(--coral)}
+.sechd .btn.ghost{min-height:44px}
+/* 人生歷程 */
+.journey{position:relative;margin:10px 0 26px}
+.jpath{position:absolute;left:4%;right:4%;top:26px;width:92%;height:90px;color:var(--coral);opacity:.7}
+.journey [role=tablist]{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;background:none;padding:0;border-radius:0}
+.stn{display:flex!important;flex-direction:column;align-items:center;gap:12px;min-height:0!important;padding:0!important;background:none!important;color:var(--ink)!important}
+.stn:nth-child(even){margin-top:46px}
+.dotc{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid #f3e3d8;color:var(--blue);box-shadow:0 16px 34px -20px rgba(28,31,58,.4);transition:transform .25s,background .25s}
+.dotc svg{width:46px;height:46px}
+.sl{font-weight:700;font-size:1.125rem;padding:4px 16px;border-radius:999px}
+.stn[aria-selected=true] .dotc{background:var(--blue);color:#fff;border-color:var(--blue);transform:scale(1.06)}
+.stn[aria-selected=true] .sl{background:var(--lav-50);color:var(--lav)}
+.stn:hover .dotc{transform:translateY(-4px)}
+.jpan{display:grid;grid-template-columns:260px minmax(0,1fr);gap:30px;align-items:center;background:#fff;border-radius:28px;padding:26px;box-shadow:0 24px 50px -32px rgba(28,31,58,.45);border:1px solid #f3ebe2}
+.jpic{aspect-ratio:1;border-radius:24px;overflow:hidden}
+.jpic img{width:100%;height:100%;object-fit:cover}
+.jpic.ill{display:grid;place-items:center;background:linear-gradient(135deg,#fbeee6,#fde3d8);color:var(--blue)}
+.jpic.ill svg{width:46%;height:46%}
+.jpan h3{font-size:1.5rem;margin-bottom:12px}
+.jpan ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.jpan a{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:60px;padding:10px 20px;border-radius:18px;background:var(--bg);font-weight:700;color:var(--ink)}
+.jpan a span{color:var(--coral);font-weight:700}
+.jpan a:hover{background:var(--blue-50)}
+.recB{display:flex;align-items:center;gap:14px;margin-top:30px;flex-wrap:wrap}
+.recB h3{font-size:1.125rem;flex:none}
+.pills{display:flex;gap:10px;overflow-x:auto;scrollbar-width:thin;flex:1;padding:4px 2px 8px}
+.pills a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;border:1px solid #efe4da;font-size:.9375rem;font-weight:700;color:var(--ink)}
+.pills a:hover{border-color:var(--blue);color:var(--blue)}
+.mlink{font-weight:700;color:var(--blue);flex:none}
+/* 新聞 */
+[role=tab][aria-selected=true]{background:var(--blue);color:#fff}
+.side .dot[aria-current=true]{background:var(--lav-50);border-color:#f6cfc2}
+.fcard,.card{border-radius:26px;border-color:#f1e8df}
+.def{background:linear-gradient(135deg,#fbeee6,#fdf1ea)}.def.c2{background:linear-gradient(135deg,#fde3d8,#fdf1ea)}
+.t-news{background:var(--blue-50);color:var(--blue)}
+.promo{background:linear-gradient(180deg,#fffdf9,var(--bg))}
+.promo .track>a{border-radius:26px}
+/* 勞動統計 */
+.stat{background:linear-gradient(180deg,var(--bg),#f2f8f6)}
+.dash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.dc{background:rgba(255,255,255,.75);backdrop-filter:blur(20px);border:1px solid #fff;border-radius:26px;padding:22px 24px;box-shadow:0 20px 44px -34px rgba(28,31,58,.5);--c:#2f86c9;--c2:#e0664f;--ink:#1c1f3a}
+.dc h3{font-size:1.0625rem}
+.dh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.d{color:var(--muted);font-size:.9375rem}
+.donut{grid-row:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.dn{position:relative;width:100%;max-width:230px;aspect-ratio:1}
+.dn>div{position:absolute;inset:0}
+.dn b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2px;font:600 2.4rem/1 "PingFang TC","Noto Sans TC",sans-serif;color:var(--blue)}
+.dn b small{font-size:1rem}
+.wide{grid-column:span 3}.mid{grid-column:span 2}
+.ch{height:210px;margin-top:6px}
+.mid .ch{height:180px}
+.nums{display:grid;grid-template-columns:1fr;gap:10px;padding:18px 20px}
+.nums div{display:flex;flex-direction:column}
+.nums span{font-size:.9375rem;font-weight:700;color:var(--body)}
+.nums b{font:600 1.5rem/1.2 "PingFang TC","Noto Sans TC",sans-serif;color:var(--lav)}.nums b small{font-size:.9375rem;margin-left:3px;color:var(--body)}
+.faqcats button[aria-pressed=true]{background:var(--blue)}
+summary::before{background:var(--lav-50);color:var(--lav)}
+.bizrow a{border-radius:22px;border-color:#f1e8df;min-height:84px}
+.bizrow a:nth-child(4n+1){background:var(--blue-50)}.bizrow a:nth-child(4n+2){background:#fdf1ea}.bizrow a:nth-child(4n+3){background:#fff7e3}.bizrow a:nth-child(4n){background:#f4f1fa}
+.orgs a{border-radius:24px}
+footer.site{background:var(--blue)}
+@media(max-width:1100px){.journey [role=tablist]{gap:4px}.dotc{width:84px;height:84px}.dash{grid-template-columns:1fr 1fr}.donut{grid-row:auto}.wide,.mid{grid-column:1/-1}}
+@media(max-width:700px){
+  .jpath{display:none}
+  .journey [role=tablist]{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:14px;padding-bottom:6px}
+  .stn{flex:none;width:92px}.stn:nth-child(even){margin-top:0}.dotc{width:72px;height:72px}.dotc svg{width:34px;height:34px}.sl{font-size:1rem;padding:2px 10px}
+  .jpan{grid-template-columns:1fr;padding:18px;border-radius:22px}.jpic{aspect-ratio:16/9}.jpan ul{grid-template-columns:1fr}
+  .recB{flex-direction:column;align-items:flex-start}.pills{width:100%}
+  .dash{grid-template-columns:1fr}
+}
+
+/* 第二輪：任務導向、錯落照片與真正霧玻璃 */
+.hero{min-height:610px;padding:72px 0 86px;background:linear-gradient(120deg,rgba(139,91,181,.17),transparent 38%),linear-gradient(310deg,rgba(240,138,108,.22),transparent 44%),#faf6f0}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:58% 42% 64% 36%/45% 54% 46% 55%;filter:blur(2px);pointer-events:none}
+.hero::before{width:620px;height:190px;right:-80px;top:60px;background:linear-gradient(110deg,rgba(139,91,181,.06),rgba(139,91,181,.26),rgba(255,255,255,.1));transform:rotate(-14deg)}
+.hero::after{width:540px;height:170px;left:18%;bottom:-60px;background:linear-gradient(110deg,rgba(240,138,108,.04),rgba(240,138,108,.22),rgba(255,255,255,.12));transform:rotate(8deg)}
+.giant{right:-1vw;top:76px;font:300 clamp(7rem,12vw,11rem)/.82 "Avenir Next","Helvetica Neue",sans-serif;letter-spacing:-.065em;transform:none;opacity:.58;z-index:0;mask-image:linear-gradient(#000 38%,transparent 100%)}
+.hgrid{grid-template-columns:minmax(510px,.95fr) minmax(0,1.25fr);gap:34px;z-index:2}.hl{position:relative;z-index:4}
+.hl h1{font-size:50px;line-height:1.15;letter-spacing:-.035em;white-space:nowrap;margin-bottom:30px}
+.pics{height:500px;gap:18px;z-index:2;transform:translateX(18px)}
+.pics .ph{border-radius:999px;border:6px solid rgba(255,255,255,.75);box-shadow:0 22px 54px -28px rgba(48,73,68,.42)}
+.p1{height:330px;margin-top:150px}.p2{height:470px;margin-top:0}.p3{height:360px;margin-top:96px}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.5),rgba(255,255,255,.25));backdrop-filter:blur(28px) saturate(145%);border:1px solid rgba(255,255,255,.78);box-shadow:0 26px 58px -26px rgba(40,66,61,.42),inset 1px 1px 0 rgba(255,255,255,.92);z-index:5;padding:18px 22px}
+.g1{left:15%;top:-34px}.g2{left:-30px;right:auto;bottom:-18px}
+#life{position:relative;padding-top:70px;background:linear-gradient(150deg,rgba(139,91,181,.08),transparent 35%),linear-gradient(20deg,rgba(240,138,108,.09),transparent 36%),#fffdf9}
+#life::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-70px;height:150px;background:linear-gradient(105deg,transparent 7%,rgba(139,91,181,.12) 30%,rgba(240,138,108,.13) 64%,transparent 90%);border-radius:50% 40% 55% 45%;transform:rotate(-2deg);pointer-events:none}
+.dotc{width:84px;height:84px;border:4px solid rgba(255,255,255,.92);box-shadow:0 18px 36px -22px rgba(28,31,58,.45),0 0 0 1px rgba(139,91,181,.12)}
+.stn:nth-child(1) .dotc{background:#dff1ed;color:#276c64}.stn:nth-child(2) .dotc{background:#f7c1b0;color:#823722}.stn:nth-child(3) .dotc{background:#f6df9a;color:#72520b}.stn:nth-child(4) .dotc{background:#cce8f5;color:#205e78}.stn:nth-child(5) .dotc{background:#dfd3ef;color:#5c3e7b}
+.stn[aria-selected=true] .dotc{background:var(--blue);color:#fff;border-color:#fff;animation:station-pop .45s cubic-bezier(.2,.9,.2,1.3);box-shadow:0 18px 38px -18px rgba(139,91,181,.55),0 0 0 12px rgba(139,91,181,.1)}
+@keyframes station-pop{50%{transform:translateY(-10px) scale(1.12)}}
+.jpan{grid-template-columns:minmax(310px,.8fr) minmax(0,1.2fr);gap:38px;padding:32px;background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(255,255,255,.3));backdrop-filter:blur(28px) saturate(140%);border:1px solid rgba(255,255,255,.86);box-shadow:0 30px 70px -38px rgba(74,52,44,.42),inset 1px 1px 0 #fff}
+.jpic{aspect-ratio:16/11;border-radius:26px}.jpic img{object-fit:cover}
+.promo{position:relative;padding-top:78px;background:#faf6f0}.promo::before{content:"";position:absolute;width:68%;height:90px;left:14%;top:-26px;background:linear-gradient(100deg,transparent,rgba(139,91,181,.12),rgba(240,138,108,.18),transparent);border-radius:50%;transform:rotate(-4deg)}
+.promo .track{padding:20px;gap:24px;background:linear-gradient(145deg,rgba(255,255,255,.55),rgba(255,255,255,.28));backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.78);border-radius:34px;box-shadow:0 26px 58px -38px rgba(74,52,44,.5)}
+.promo .track>a{border:6px solid rgba(255,255,255,.7);box-shadow:0 18px 38px -28px rgba(28,31,58,.5)}
+.seal{width:68px;height:68px;background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(139,91,181,.16));backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.9);box-shadow:0 18px 38px -22px rgba(139,91,181,.45)}
+.nbento{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch}.fcard .pic{aspect-ratio:auto;height:310px;background:#f4f4f1}.fcard .pic img{object-fit:contain}
+.side .dot{min-height:70px}.side .dot>img,.side .mini{width:104px;aspect-ratio:16/9}
+.dc{background:linear-gradient(145deg,rgba(255,255,255,.68),rgba(255,255,255,.3));backdrop-filter:blur(26px) saturate(140%);border:1px solid rgba(255,255,255,.88);box-shadow:0 24px 54px -34px rgba(74,52,44,.48),inset 1px 1px 0 #fff}
+.dn b{font-size:2.8rem}.ch{height:250px}.mid .ch{height:215px}.nums{gap:14px}.nums div{padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.56)}
+.faqcats{padding:14px;border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.68),rgba(255,255,255,.32));backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.86);box-shadow:0 22px 46px -34px rgba(74,52,44,.45)}.faqcats button{border-radius:18px}
+.bizrow{gap:18px}.bizrow a{min-height:120px;border-radius:28px;padding:66px 24px 24px;position:relative;background:linear-gradient(145deg,rgba(255,255,255,.68),rgba(255,255,255,.32));backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.86);box-shadow:0 22px 46px -34px rgba(74,52,44,.45)}
+.biz-icon{position:absolute;left:22px;top:18px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#dff1ed;color:#276c64}.biz-icon svg{width:24px;height:24px}.bizrow a:nth-child(2n) .biz-icon{background:#fde3d8;color:#9a3d12}.bizrow a:nth-child(3n) .biz-icon{background:#fff0bd;color:#745000}.bizrow a:nth-child(4n) .biz-icon{background:#e6dcf2;color:#5c3e7b}
+@media(max-width:700px){
+  .hero{min-height:0;padding:34px 0 48px}.hgrid{display:block}.hl h1{font-size:34px;white-space:nowrap;letter-spacing:-.045em}.giant{font-size:68px;top:auto;bottom:70px;right:-20px}
+  .pics{height:300px;margin-top:34px;transform:none}.p1{height:220px;margin-top:66px}.p2{height:280px}.p3{height:210px;margin-top:80px}.g1{left:24%;top:-18px}.g2{left:0;bottom:-16px}.glass{padding:12px 14px}
+  #life{padding-top:50px}.jpan{grid-template-columns:1fr;padding:18px}.jpic{aspect-ratio:16/10}.promo{padding-top:54px}.promo .track{padding:12px;border-radius:24px}.fcard .pic{height:220px}.dn b{font-size:2.2rem}.bizrow a{min-height:100px}
+}
+html.mobile .hl h1{font-size:34px;white-space:nowrap;letter-spacing:-.045em}
+html.mobile .pics{height:300px;margin-top:34px;transform:none}
+html.mobile .jpan{grid-template-columns:1fr;padding:18px}
+
+/* Claude q1: 新聞區平板以下改單欄 */
+@media(max-width:1100px){.nbento{grid-template-columns:1fr}}
+#life{overflow-x:clip}
+</style>
+<link rel="stylesheet" href="b-marketplace.css">
+<link rel="stylesheet" href="motion4.css">
+<link rel="stylesheet" href="ref5.css">
+<link rel="stylesheet" href="fix6.css"><link rel="stylesheet" href="pbar7.css"><link rel="stylesheet" href="b7.css"><link rel="stylesheet" href="b8.css">
+<link rel="stylesheet" href="q13_teal.css">
+<style>/* Claude B2 手繪插畫 */.edition-b .jpic.b2{background:#f7f1e6}.edition-b .jpic.b2 img{object-fit:cover;object-position:center}</style>
+<link rel="stylesheet" href="q18.css"><link rel="stylesheet" href="faqp.css">
+<link rel="stylesheet" href="faqp_b2_teal.css">
+<link rel="stylesheet" href="teal52.css">
+<link rel="stylesheet" href="mega.css"></head>
+<body data-faq="faq_b.html" class="edition-b">
+<a class="skip" href="#C">按 Enter 到主內容區</a>
+<div class="pbar"><div class="wrap"><b>凌網提案｜中文首頁 B 版：民眾任務導向</b><a href="index.html">提案說明</a><a href="a.html">A 版</a><a href="b.html">B 版</a><a href="c.html">C 版</a><a href="en_a.html">英文 A</a><a href="en_b.html">英文 B</a><button type="button" data-mobile>手機預覽</button></div></div>
+<div class="util"><div class="wrap">
+  <a class="acc" href="#U" id="U" accesskey="U" title="上方功能區塊">:::</a>
+  <a href="#">政府資訊公開</a><a href="faq_b.html" aria-current="page">常見問答</a><a href="#">RSS</a><a href="#">勞動法令</a><a href="en_b.html" lang="en">English</a><a href="#">民意信箱</a><a href="#">網站導覽</a>
+  <div class="fs" role="group" aria-label="字級">字級<button type="button" data-fs="fs-s" aria-label="小字級">小</button><button type="button" data-fs="" aria-label="標準字級">中</button><button type="button" data-fs="fs-l" aria-label="大字級">大</button></div>
+</div></div>
+<header class="site"><div class="wrap hd">
+  <a class="logo" href="b.html"><img src="logo.webp" alt="勞動部 Ministry of Labor 回首頁" width="400" height="118"></a>
+  <nav class="main" aria-label="主選單"><ul>
+    <li><a href="#">本部簡介</a></li><li><a href="b.html#C">新聞公告</a></li><li><a href="b.html#biz">業務專區</a></li><li><a href="#">便民服務</a></li><li><a href="#">政府資訊公開</a></li><li><a href="b.html#stat">勞動統計專網</a></li><li><a href="#">相關連結</a></li>
+  </ul></nav>
+  <a class="icobtn" href="b.html#q" aria-label="站內搜尋"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+  <a class="icobtn" href="#" aria-label="文字客服"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></a>
+  <button class="icobtn burger" type="button" aria-label="開啟選單" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+
+
+<main id="C">
+<section class="faqp" aria-labelledby="fph1"><div class="wrap">
+  <nav class="crumb" aria-label="導覽路徑"><a href="b.html">首頁</a><span aria-hidden="true">/</span><a href="#">便民服務</a><span aria-hidden="true">/</span><span aria-current="page">常見問答</span></nav>
+  <h1 id="fph1">常見問答</h1>
+  <p class="lead">選擇主題、次分類或業務單位，也可以輸入關鍵字，快速找到您要的解答。</p>
+  <div id="faqp"></div>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <a class="acc" href="#Z" id="Z" accesskey="Z" title="下方功能區塊" style="color:#fff">:::</a>
+  <div class="fgrid">
+    <div><h3>本部簡介</h3><ul><li><a href="#">正副首長介紹</a></li><li><a href="#">職掌及組織</a></li><li><a href="#">聯絡資訊</a></li></ul></div>
+    <div><h3>新聞公告</h3><ul><li><a href="#">新聞稿</a></li><li><a href="#">即時新聞澄清</a></li><li><a href="#">公布欄</a></li></ul></div>
+    <div><h3>便民服務</h3><ul><li><a href="#">線上服務系統</a></li><li><a href="#">行政救濟/申訴專區</a></li><li><a href="#">常見問答</a></li></ul></div>
+    <div><h3>政府資訊公開</h3><ul><li><a href="#">預算、決算書及會計月報</a></li><li><a href="#">研究報告與出版品</a></li><li><a href="#">開放資料</a></li></ul></div>
+    <div><h3>聯絡我們</h3><ul><li>總機 (02)8995-6866</li><li>勞工諮詢申訴專線 1955</li><li>104472 臺北市中山區<span style="white-space:nowrap">松江路207號</span></li></ul></div>
+    <div><h3>社群與訂閱</h3><div class="soc">
+<a href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.2V10H7v4h3v7h4v-7h3l1-4h-4V8.6c0-.4.2-.6.6-.6z"/></svg>Facebook</a>
+<a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"/></svg>Instagram</a>
+<a href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>YouTube</a>
+<a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>電子報</a>
+</div></div>
+  </div>
+  <div class="fbot">
+    <a class="lg" href="b.html"><img src="logo.webp" alt="勞動部" width="400" height="118"></a>
+    <a href="#" class="aab"><img src="aa_badge.webp" alt="通過AA優先等級無障礙網頁檢測" width="196" height="70"></a>
+    <div class="links"><a href="#">隱私權政策及網站安全政策</a><a href="#">政府網站資料開放宣告</a><a href="#">Cookie 設定</a></div>
+  </div>
+</div></footer>
+
+<div class="mprev" role="dialog" aria-label="手機版預覽"><button class="btn x" type="button">關閉預覽</button><div class="ph"><iframe title="手機版預覽" src="about:blank"></iframe></div></div>
+<script src="common.js"></script>
+<script src="motion4.js"></script>
+<script src="ref5.js"></script>
+<script src="fix6.js"></script><script src="img7.js"></script><script src="pbar7.js"></script><script src="q7.js"></script><script src="b7.js"></script>
+<script src="q18.js"></script><script src="faqdata.js"></script><script src="faqp.js"></script>
+<script src="mega.js"></script></body>
+</html>

@@ -1,0 +1,86 @@
+/* Claude q27→q112：A/B 主選單 mega menu */
+.edition-a{--navy:#141d36;--gold:#e6a817;--gold-50:#fdf4dc;--mg-ink:#141d36;--mg-acc:#e6a817;--mg-soft:#fdf4dc;--mg-ic:#a87500;--mg-hov:#eef3fb;--mg-hovt:#1f4e9c}
+.edition-b{--mg-ink:#22404a;--mg-acc:#2f7f86;--mg-soft:#e4f2f2;--mg-ic:#2f7f86;--mg-hov:#e9f4f4;--mg-hovt:#1f6a70}
+header.site nav.main li{position:static!important}
+header.site nav.main .mega ul{display:block;gap:0;flex-direction:initial}
+header.site nav.main .mega a{display:block;min-height:0;padding:0;white-space:normal;font-size:16px;font-weight:500;color:#3f4357;background:none}
+header.site nav.main .mega a:hover{background:none}
+header.site nav.main>ul>li>a[aria-expanded=true]{box-shadow:inset 0 -3px 0 var(--mg-acc)}
+
+header.site nav.main .mega{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid rgba(20,29,54,.08);box-shadow:0 30px 60px -30px rgba(20,29,54,.45);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s;z-index:150;max-height:calc(100vh - 150px);overflow:auto;text-align:left}
+header.site nav.main .mega.on{opacity:1;visibility:visible;transform:none}
+header.site nav.main .mega>.wrap{padding-top:26px;padding-bottom:26px;display:grid;grid-template-columns:220px 1fr;gap:34px;align-items:start}
+header.site nav.main .mega.mega-svc>.wrap{display:block}
+header.site nav.main .mega a{min-height:0;text-decoration:none}
+header.site nav.main .mega .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+header.site nav.main .mega .ext{font-size:.8em;opacity:.6;margin-left:2px}
+/* 左側區塊名 */
+header.site nav.main .mega .mg-intro{border-right:1px solid rgba(20,29,54,.1);padding-right:26px;min-height:100%}
+header.site nav.main .mega .mg-intro b{display:block;font-size:26px;font-weight:800;color:var(--mg-ink);letter-spacing:.02em;padding-bottom:12px;margin-bottom:14px;border-bottom:3px solid var(--mg-acc);width:max-content}
+header.site nav.main .mega .mg-go{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:16px;color:var(--mg-hovt);padding:8px 16px;border-radius:999px;background:var(--mg-soft)}
+header.site nav.main .mega .mg-go:hover{background:var(--mg-acc);color:#fff}
+/* 卡片 */
+header.site nav.main .mega .mg-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+header.site nav.main .mega .mg-card{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;border:1px solid rgba(20,29,54,.1);font-weight:700;font-size:16px;color:var(--mg-ink);line-height:1.4;transition:.15s;height:100%;box-sizing:border-box}
+header.site nav.main .mega .mg-card:hover{border-color:var(--mg-acc);background:var(--mg-hov);color:var(--mg-hovt)}
+header.site nav.main .mega .mg-card i,header.site nav.main .mega h3 i{flex:none;width:38px;height:38px;border-radius:11px;background:var(--mg-soft);color:var(--mg-ic);display:inline-flex;align-items:center;justify-content:center}
+header.site nav.main .mega .mg-card i svg,header.site nav.main .mega h3 i svg{width:22px;height:22px}
+header.site nav.main .mega .mg-sub{list-style:none;margin:6px 0 0;padding:0 0 0 16px}
+header.site nav.main .mega .mg-sub a,header.site nav.main .mega .mg-g li a,header.site nav.main .mega .mg-flat a,header.site nav.main .mega .mega-svc li a,header.site nav.main .mega .cols li a{display:block;padding:6px 10px;margin:0 -10px;border-radius:9px;font-size:16px;line-height:1.45;color:#3f4357;font-weight:500}
+header.site nav.main .mega .mg-sub a:hover,header.site nav.main .mega .mg-g li a:hover,header.site nav.main .mega .mg-flat a:hover,header.site nav.main .mega .cols li a:hover{background:var(--mg-hov);color:var(--mg-hovt)}
+header.site nav.main .mega .mg-cards>li{display:flex;flex-direction:column}
+header.site nav.main .mega .mg-cards>li>.mg-card{height:auto}
+/* 分組欄 */
+header.site nav.main .mega .mg-groups{display:grid;grid-template-columns:repeat(var(--mgc),1fr);gap:22px 26px}
+header.site nav.main .mega .mg-g h3{margin:0 0 6px;padding-bottom:8px;border-bottom:2px solid var(--mg-soft);font-size:16px;line-height:1.4}
+header.site nav.main .mega .mg-g h3 a{color:var(--mg-ink);font-weight:800}
+header.site nav.main .mega .mg-g h3 a:hover{color:var(--mg-hovt)}
+header.site nav.main .mega .mg-g ul{list-style:none;margin:0;padding:0}
+header.site nav.main .mega .mg-more{display:inline-block;margin-top:4px;font-size:15px;font-weight:700;color:var(--mg-hovt)}
+header.site nav.main .mega .mg-more:hover{text-decoration:underline}
+/* 平面清單（政府資訊公開） */
+header.site nav.main .mega .mg-flat{list-style:none;margin:0;padding:0;columns:4;column-gap:26px}
+header.site nav.main .mega .mg-flat li{break-inside:avoid}
+header.site nav.main .mega .mg-flat a{border-left:2px solid var(--mg-soft);border-radius:0 9px 9px 0;margin:0 0 2px;padding-left:12px}
+/* 新聞公告 */
+header.site nav.main .mega .mg-news .mg-cards{grid-template-columns:repeat(5,1fr)}
+header.site nav.main .mega .mg-row{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(20,29,54,.1)}
+header.site nav.main .mega .mg-row b{display:block;font-size:16px;color:var(--mg-ink);margin-bottom:10px}
+header.site nav.main .mega .mg-cats{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+header.site nav.main .mega .mg-cats b{width:100%;margin-bottom:2px}
+header.site nav.main .mega .mg-cats a{padding:6px 14px;border-radius:999px;border:1px solid rgba(20,29,54,.14);font-size:15px;font-weight:600;color:#3f4357}
+header.site nav.main .mega .mg-cats a:hover{border-color:var(--mg-acc);background:var(--mg-hov);color:var(--mg-hovt)}
+header.site nav.main .mega .mg-latest ul{list-style:none;margin:0;padding:0}
+header.site nav.main .mega .mg-latest a{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:7px 10px;margin:0 -10px;border-radius:9px;font-size:16px;line-height:1.45;color:#3f4357}
+header.site nav.main .mega .mg-latest a span{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+header.site nav.main .mega .mg-latest time{color:var(--mg-ic);font-weight:700;font-variant-numeric:tabular-nums;font-size:15px}
+header.site nav.main .mega .mg-latest a:hover{background:var(--mg-hov);color:var(--mg-hovt)}
+/* 便民服務（人生階段） */
+header.site nav.main .mega .cols{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+header.site nav.main .mega .cols h3{font-size:16px;color:var(--mg-ink);display:flex;align-items:center;gap:8px;padding-bottom:10px;margin:0 0 8px;border-bottom:2px solid var(--mg-acc)}
+header.site nav.main .mega .cols ul{list-style:none;margin:0;padding:0}
+header.site nav.main .mega .tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(20,29,54,.1)}
+header.site nav.main .mega .tools b{color:var(--mg-ink);margin-right:6px}
+header.site nav.main .mega .tools a{padding:6px 16px;border-radius:999px;background:#f3f5f9;font-weight:700;font-size:16px;color:var(--mg-ink)}
+header.site nav.main .mega .tools a:hover{background:var(--mg-hov);color:var(--mg-hovt)}
+/* B：大圓角浮起面板；頁首在大圖上透明時，展開選單改實色 */
+.edition-b header.site nav.main .mega{left:16px;right:16px;top:calc(100% + 6px);border-radius:22px;border:0;box-shadow:0 30px 70px -28px rgba(20,40,50,.5)}
+.edition-b.mega-on header.site{background:rgba(255,255,255,.97)!important;backdrop-filter:blur(14px)!important}
+.edition-b.mega-on header.site nav.main>ul>li>a{color:#22404a!important}
+.edition-b.mega-on header.site .icobtn{color:#22404a!important;border-color:rgba(34,64,74,.2)!important;background:#fff!important}
+.edition-b.mega-on header.site .logo img{filter:none!important}
+.edition-b.mega-on .util{background:rgba(255,255,255,.97)!important;color:#3f4357!important}
+.edition-b.mega-on .util a{color:#3f4357!important}
+@media (max-width:1100px) {header.site nav.main .mega{display:none!important}}
+@media (prefers-reduced-motion:reduce) {header.site nav.main .mega{transition:none;transform:none}}
+header.site nav.main .mega .mg-news .mg-card{padding:12px 12px;gap:10px;font-size:16px}
+header.site nav.main .mega .mg-news .mg-card i{width:34px;height:34px}
+header.site nav.main .mega .mg-news .mg-cards{gap:10px}
+/* B 頁首在大圖上時 nav a 為白字＋陰影，面板內要蓋回 */
+.edition-b header.site nav.main .mega a{text-shadow:none!important;color:#3f4357!important}
+.edition-b header.site nav.main .mega .mg-card,.edition-b header.site nav.main .mega h3 a,.edition-b header.site nav.main .mega .tools a{color:var(--mg-ink)!important}
+.edition-b header.site nav.main .mega .mg-go,.edition-b header.site nav.main .mega .mg-more{color:var(--mg-hovt)!important}
+.edition-b header.site nav.main .mega a:hover{color:var(--mg-hovt)!important}
+.edition-b header.site nav.main .mega .mg-go:hover{color:#fff!important}
+.edition-b.mega-on header.site nav.main>ul>li>a{text-shadow:none!important}
+.edition-b.mega-on .util button:not([aria-pressed=true]),.edition-b.mega-on .util span{color:#3f4357!important;border-color:rgba(34,64,74,.2)!important}

@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>勞動部首頁 A 版</title>
+<link rel="stylesheet" href="common.css">
+<style>
+/* VOICE 部會新聞台：政策與新聞先行
+   IDEA 首屏就是政策宣導輪播，第二屏是圖文化新聞
+   PICTURE 勞動部現行宣導 banner＋新聞卡片（有圖用圖、無圖用預設圖）
+   COLOUR 白底、勞動部藍主色、青綠與暖金點綴
+   LAYOUT 寬幅輪播→浮起的搜尋霧玻璃卡→新聞三欄輪播→數據帶→業務→問答 */
+.hero{padding:26px 0 0;background:linear-gradient(180deg,var(--blue-50) 0,#fff 78%)}
+.hero .car{border-radius:26px;overflow:hidden;box-shadow:var(--sh);background:#fff}
+.hero .track>a{aspect-ratio:4/1;display:block}
+.hero .track img{width:100%;height:100%;object-fit:cover}
+.hbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:16px 4px 0}
+.chips{display:flex;gap:10px;flex-wrap:wrap;flex:1}
+.dot{min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font-family:inherit;font-weight:700;font-size:1rem;color:var(--body);cursor:pointer}
+.dot[aria-current=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.round{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);flex:none}
+.round svg{width:22px;height:22px}
+.pause{display:inline-flex;align-items:center;gap:6px;min-height:52px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font-family:inherit;font-weight:700;font-size:1rem;cursor:pointer;color:var(--ink)}
+.pause svg{width:18px;height:18px}
+.find{position:relative;margin-top:30px;background:rgba(255,255,255,.55);backdrop-filter:blur(26px);border:1px solid rgba(255,255,255,.8);border-radius:24px;box-shadow:0 24px 60px -30px rgba(43,76,155,.45);padding:22px 26px;display:grid;grid-template-columns:auto 1fr;gap:12px 22px;align-items:center}
+.find::before{content:"";position:absolute;z-index:-1;width:260px;height:260px;right:6%;top:-90px;border-radius:50%;background:radial-gradient(circle,rgba(230,168,23,.35),transparent 70%)}
+.find label{font-weight:800;color:var(--ink);font-size:1.25rem}
+.sbox{display:flex;gap:10px}
+.sbox input{flex:1;min-height:56px;border-radius:999px;border:1.5px solid #cfd5e6;padding:0 24px;font-family:inherit;font-size:1.0625rem;background:#fff}
+.hot{grid-column:2;display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;font-size:.9375rem;color:var(--muted)}
+.hot a{background:var(--gold-50);color:#7a5400;border-radius:999px;padding:4px 14px;font-weight:700}
+.sechd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.sechd .en{font:200 clamp(2.5rem,5vw,4rem)/1 "PingFang TC","Noto Sans TC",sans-serif;letter-spacing:-.02em;color:var(--blue);display:block;margin-bottom:6px}
+[role=tablist]{display:flex;gap:6px;background:var(--bg);padding:6px;border-radius:999px;flex-wrap:wrap}
+[role=tab]{min-height:52px;padding:0 24px;border:0;border-radius:999px;background:none;font-family:inherit;font-weight:700;font-size:1.0625rem;color:var(--muted);cursor:pointer}
+[role=tab][aria-selected=true]{background:#fff;color:var(--blue);box-shadow:0 6px 16px -10px rgba(28,31,58,.4)}
+.news .track{gap:24px;padding:6px 2px 18px}
+.news .track>article{flex:0 0 calc((100% - 48px)/3)}
+.card{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;height:100%;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.card .pic{aspect-ratio:16/9}
+.card .pic img{width:100%;height:100%;object-fit:cover}
+.card .pic.def img{width:40%;height:auto;object-fit:contain}
+.card .tx{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:1.125rem;font-weight:700;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card time{margin-top:auto;color:var(--muted);font-size:.9375rem;font-variant-numeric:tabular-nums}
+.t-news{background:var(--blue-50);color:var(--blue)}.t-cl{background:var(--peach);color:#9a3d12}
+.nctl{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.board{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+.board li{display:flex;gap:16px;padding:18px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+.board time{flex:none;font-weight:700;color:var(--teal);font-variant-numeric:tabular-nums;font-size:.9375rem}
+.board small{display:block;color:var(--muted);font-size:.9375rem}
+.rec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.rec a{display:flex;gap:16px;align-items:center;padding:20px;border-radius:var(--r);background:#fff;border:1px solid var(--line);font-weight:700;color:var(--ink);min-height:104px;line-height:1.5}
+.rec a:hover{border-color:var(--blue);background:var(--blue-50)}
+.rec .lbl{text-wrap:balance}
+.ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;flex:none}
+.ic svg{width:28px;height:28px}
+.i1{background:var(--blue-50);color:var(--blue)}.i2{background:var(--gold-50);color:#a26f00}.i3{background:var(--teal-50);color:var(--teal)}.i4{background:var(--lav-50);color:var(--lav)}
+.stat{background:linear-gradient(180deg,var(--teal-50),#f3f8fb)}
+.sgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.sgrid div{background:rgba(255,255,255,.7);border:1px solid #fff;border-radius:var(--r);padding:22px 20px;display:flex;flex-direction:column;gap:6px}
+.sgrid h3{font-size:1rem;font-weight:700;color:var(--body);min-height:3.2em}
+.sgrid b{font:600 clamp(1.9rem,2.6vw,2.4rem)/1.1 "PingFang TC","Noto Sans TC",sans-serif;color:var(--teal)}
+.sgrid b small{font:700 1rem "Noto Sans TC";margin-left:4px;color:var(--body)}
+.sgrid span{font-size:.9375rem;color:var(--muted)}
+.biz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.biz article{border-radius:var(--r);padding:26px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.biz h3{font-size:1.25rem;display:flex;gap:14px;align-items:center}
+.biz ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.biz li a{display:inline-flex;padding:6px 14px;border-radius:999px;background:var(--bg);font-size:.9375rem}
+.faq{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.faqcats{display:flex;flex-wrap:wrap;gap:10px}
+.faqcats button{min-height:52px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-family:inherit;font-weight:700;font-size:1rem;color:var(--body);cursor:pointer}
+.faqcats button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.faqcount{font-weight:700;color:var(--teal)}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;list-style:none;display:flex;gap:14px;align-items:flex-start;padding:16px 4px;font-weight:700;color:var(--ink);font-size:1.0625rem}
+summary::before{content:"Q";flex:none;width:34px;height:34px;border-radius:50%;background:var(--teal-50);color:var(--teal);display:grid;place-items:center;font:600 1rem "PingFang TC","Noto Sans TC",sans-serif}
+details p{margin:0 0 18px 48px}
+.org{display:flex;flex-wrap:wrap;gap:12px}
+.org a{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:999px;border:1px solid var(--line);font-weight:700;background:#fff}
+.soc{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:1100px){.sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.rec{grid-template-columns:repeat(2,minmax(0,1fr))}.biz{grid-template-columns:repeat(2,minmax(0,1fr))}.news .track>article{flex-basis:calc((100% - 24px)/2)}}
+@media(max-width:700px){
+  .hero{padding-top:14px}.hero .car{border-radius:18px}
+  .find{grid-template-columns:1fr;padding:18px}.hot{grid-column:1}
+  .sbox .btn{padding:0 18px}
+  .news .track>article{flex-basis:84%}
+  .board{grid-template-columns:1fr}
+  .sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sgrid h3{min-height:0}
+  .rec,.biz{grid-template-columns:1fr}
+  .chips{display:none}
+  [role=tab]{padding:0 16px}
+  details p{margin-left:0}
+}
+
+/* ===== A 版風格：穩重、俐落、新聞版面 ===== */
+:root{--r:8px;--bg:#f4f6fa;--sh:none}
+body{background:#fff}
+.btn,.pause,.dot,[role=tab],.faqcats button,.org a,.round{border-radius:8px!important}
+.btn.solid{background:var(--blue)}
+.hero{background:#fff;padding-top:24px}
+.hero .car{border-radius:8px;box-shadow:none;border:1px solid var(--line)}
+.find{background:#fff;backdrop-filter:none;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:8px;box-shadow:0 10px 30px -24px rgba(28,31,58,.5)}
+.find::before{display:none}
+.sbox input{border-radius:8px}
+.hot a{border-radius:6px;background:var(--gold-50)}
+.colhd{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:28px}
+.colhd h2.sec{display:flex;align-items:center;gap:14px;font-weight:900;font-size:clamp(1.75rem,2.6vw,2.125rem)}
+.colhd h2.sec::before{content:"";width:8px;height:1.1em;background:var(--blue);border-radius:2px}
+.colhd .rule{flex:1;height:2px;background:linear-gradient(90deg,var(--ink) 0 64px,var(--line) 64px);min-width:40px}
+.mlink{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--blue);min-height:44px}
+.mlink:hover{text-decoration:underline}
+[role=tablist]{background:none;padding:0;border:1px solid var(--line);border-radius:8px;gap:0;overflow:hidden}
+[role=tab]{border-radius:0!important;border-right:1px solid var(--line)!important}
+[role=tab]:last-child{border-right:0!important}
+[role=tab][aria-selected=true]{background:var(--blue);color:#fff;box-shadow:none}
+.card{border-radius:8px}.card:hover{transform:none;box-shadow:none;border-color:var(--blue)}
+.card:hover h3{color:var(--blue)}
+.t-news{background:var(--blue);color:#fff}.t-cl{background:#fff3d6;color:#7a5400}
+.tag{border-radius:4px}
+.def{background:linear-gradient(135deg,#eef2fb,#f8f9fc)}.def::before{border-radius:0;background:repeating-linear-gradient(45deg,rgba(43,76,155,.06) 0 2px,transparent 2px 12px);width:100%;height:100%;inset:0;right:0;top:0}
+.def.c2{background:linear-gradient(135deg,#fff7e3,#fdf1d0)}.def.c3{background:linear-gradient(135deg,#eef2fb,#e8f0fa)}
+/* 熱門推薦 */
+.recA{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px;align-items:stretch}
+.feat{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.feat:hover{border-color:var(--blue)}
+.fpic img{width:100%;height:100%;object-fit:cover}
+.ftx{padding:26px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.ftx h3{font-size:1.375rem;font-weight:900}
+.ftx .mlink{margin-top:auto}
+.tA{background:var(--gold);color:var(--ink)}
+.idx{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-content:start}
+.idx li{border-bottom:1px solid var(--line)}
+.idx li:nth-child(-n+2){border-top:2px solid var(--ink)}
+.idx a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;padding:10px 2px;font-weight:700;color:var(--ink)}
+.idx a span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.idx svg{width:18px;height:18px;flex:none;color:var(--blue)}
+.idx a:hover{color:var(--blue)}
+/* 業務專區 */
+.bizA{display:grid;grid-template-columns:320px minmax(0,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.bizA [role=tablist]{flex-direction:column;border:0;border-right:1px solid var(--line);border-radius:0;background:var(--bg)}
+.bizA [role=tab]{text-align:left;border-right:0!important;border-bottom:1px solid var(--line)!important;min-height:60px;padding:0 22px;color:var(--ink);position:relative}
+.bizA [role=tab][aria-selected=true]{background:#fff;color:var(--blue)}
+.bizA [role=tab][aria-selected=true]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--blue)}
+.bpan>div{padding:30px 34px;display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.bpan h3{font-size:1.5rem;font-weight:900}
+.bpan .idx{width:100%}
+/* 勞動統計 */
+.stat{background:var(--bg)}
+.statA{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px}
+.statA .main{margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px 24px 12px;--c:#2b4c9b;--c2:#e6a817;--ink:#1c1f3a}
+.statA figcaption{display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap}
+.k{font-weight:700;color:var(--ink)}
+.statA b{font:600 2.6rem/1 "PingFang TC","Noto Sans TC",sans-serif;color:var(--blue)}.statA b small{font-size:1.1rem;margin-left:2px}
+.d{color:var(--muted);font-size:.9375rem}
+.statA .fig{height:300px;margin-top:10px}
+.statA .side{display:grid;gap:14px}
+.statA .sm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px;--c:#2b4c9b;--c2:#e6a817}
+.statA .sm>div:first-child{display:flex;flex-direction:column}
+.statA .sm b{font-size:1.75rem}
+.statA .sp{height:64px}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0 10px;border-top:2px solid var(--ink)}
+.mini div{padding:14px 4px;border-bottom:1px solid var(--line)}
+.mini dt{font-size:.9375rem;color:var(--muted)}.mini dd{margin:0;font:600 1.375rem "PingFang TC","Noto Sans TC",sans-serif;color:var(--ink)}
+/* 其他 */
+.faqcats button[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+summary::before{border-radius:6px;background:var(--blue);color:#fff}
+.faqcount{color:var(--blue)}
+.orgs a{border-radius:8px}.orgs a:hover{transform:none}
+footer.site{background:var(--blue)}
+@media(max-width:1100px){.recA,.statA{grid-template-columns:1fr}.bizA{grid-template-columns:240px minmax(0,1fr)}}
+@media(max-width:700px){
+  .feat{grid-template-columns:1fr}.fpic{aspect-ratio:16/9}.idx{grid-template-columns:1fr}.idx li:nth-child(2){border-top:0}
+  .bizA{grid-template-columns:1fr}.bizA [role=tablist]{flex-direction:row;overflow-x:auto;flex-wrap:nowrap;border-right:0;border-bottom:1px solid var(--line)}
+  .bizA [role=tab]{flex:none;border-bottom:0!important;border-right:1px solid var(--line)!important}
+  .bizA [role=tab][aria-selected=true]::before{width:auto;height:4px;right:0;top:auto;bottom:0}
+  .bpan>div{padding:22px}
+  .statA .fig{height:240px}.mini{grid-template-columns:1fr 1fr}
+  .colhd .rule{display:none}.colhd{justify-content:space-between}
+}
+
+/* 第二輪：報紙頭版視覺 */
+.hero{position:relative;padding:34px 0 0;background:linear-gradient(#e6a817,#e6a817) 0 22px/100% 5px no-repeat,linear-gradient(180deg,#2b4c9b 22px,#2b4c9b 400px,#fff 400px)}
+.hero .wrap{position:relative}
+.hero .car{position:relative;width:94%;margin:0 auto;border:6px solid #fff;border-radius:8px;box-shadow:0 0 0 1px rgba(43,76,155,.22)}
+.hbar{width:94%;margin:0 auto;padding:0;background:#fff;border:1px solid var(--line);border-top:0}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.chips .dot{position:relative;border:0!important;border-right:1px solid var(--line)!important;border-radius:0!important;min-height:68px;padding:10px 18px;text-align:left;background:#fff!important;color:var(--ink)!important}
+.chips .dot:last-child{border-right:0!important}
+.chips .dot[aria-current=true]{color:var(--blue)!important}
+.chips .dot[aria-current=true]::after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:5px;background:var(--gold)}
+.hbar>.ctl{padding:8px 12px;border-left:1px solid var(--line)}
+.hbar .prog{display:none}
+.find{width:86%;margin:-1px auto 0;transform:translateY(24px);z-index:3;border-top:1px solid var(--line);border-left:12px solid var(--blue);padding:24px 28px;box-shadow:none}
+.hero+.band{margin-top:24px}
+.band{border-top:4px double #cfd6e5}
+.band:nth-of-type(even){background:#f6f8fc}
+.news .card .pic.def{background:linear-gradient(145deg,#173a86,#4668b4)}
+.news .card .pic.def.c2{background:linear-gradient(145deg,#315779,#5c7e9e)}
+.news .card .pic.def.c3{background:linear-gradient(145deg,#244a92,#6382bc)}
+.news .card .pic.def::before{background:repeating-linear-gradient(135deg,rgba(255,255,255,.09) 0 2px,transparent 2px 12px)}
+.news .card .pic.def img{width:62%;opacity:.16;filter:grayscale(1) brightness(2.6);transform:rotate(-8deg) scale(1.25)}
+.news .card time{display:flex;align-items:baseline;gap:3px;color:var(--blue);font-weight:700;border-top:1px solid var(--line);padding-top:10px;letter-spacing:.02em}
+.news .card time .day{font:900 2rem/1 "PingFang TC","Noto Sans TC",sans-serif;color:var(--blue);order:2}
+.news .card time .ym{font-size:15px;order:1}
+.ftx{background:var(--blue);color:#fff}.ftx h3,.ftx .mlink{color:#fff}.ftx .tag{background:var(--gold)}
+.idx{counter-reset:recommend}
+.idx li{counter-increment:recommend}.idx li:nth-child(-n+2){border-top:1px solid var(--line)}
+.idx a{justify-content:flex-start;padding:10px 0}.idx a::before{content:'';width:10px;height:10px;flex:none;background:var(--gold);margin-right:4px}.idx a svg{margin-left:auto}
+.statA{grid-template-columns:minmax(0,2.05fr) minmax(0,.95fr)}
+.statA .fig{height:390px;background:repeating-linear-gradient(0deg,transparent 0 70px,rgba(43,76,155,.055) 70px 71px)}
+.statA .sm{border-top:5px solid var(--gold)}
+.mini dd{font-size:1.75rem;color:var(--blue);font-weight:900}
+.bpan>div{position:relative;min-height:410px;padding-right:170px}
+.biz-ill{position:absolute;right:34px;bottom:34px;width:108px;height:108px;display:grid;place-items:center;background:#eef2fb;border:2px solid #d9e1f4;color:var(--blue)}
+.biz-ill svg{width:70px;height:70px}.biz-ill:nth-of-type(even){background:#fff7df;color:#8b6000}
+.faqcats button{display:inline-flex;align-items:center;gap:10px}.faqcats button::before{content:"";width:20px;height:20px;border:2px solid currentColor;border-radius:4px;box-shadow:inset 0 0 0 4px #fff}
+.faqcats button:has(.faq-cat-icon)::before{display:none}.faq-cat-icon{width:26px;height:26px;display:grid;place-items:center;background:#eef2fb;color:var(--blue);border-radius:4px}.faq-cat-icon svg{width:17px;height:17px}
+summary{transition:background-color .2s,padding .2s}summary:hover{background:#eaf0fb;padding-left:12px}summary::before{border-radius:2px;width:38px;height:38px}
+.orgs .ic{border-radius:8px}
+@media(max-width:700px){
+  .hero{padding-top:24px;background:linear-gradient(#e6a817,#e6a817) 0 14px/100% 4px no-repeat,linear-gradient(180deg,#2b4c9b 14px,#2b4c9b 150px,#fff 150px)}
+  .hero .car,.hbar{width:100%}.hero .car{border-width:3px}.hbar>.ctl{margin-left:auto;border:0}
+  .find{width:auto;margin:0 10px;transform:translateY(16px);border-left-width:8px}.hero+.band{margin-top:16px}
+  .statA{grid-template-columns:1fr}.statA .fig{height:280px}.bpan>div{min-height:0;padding-right:22px;padding-bottom:120px}.biz-ill{width:82px;height:82px;right:auto;left:50%;bottom:18px;transform:translateX(-50%)}.biz-ill svg{width:54px;height:54px}
+}
+html.mobile .hero{padding-top:24px;background:linear-gradient(#e6a817,#e6a817) 0 14px/100% 4px no-repeat,linear-gradient(180deg,#2b4c9b 14px,#2b4c9b 150px,#fff 150px)}
+html.mobile .hero .car,html.mobile .hbar{width:100%}
+html.mobile .find{width:auto;margin:0 10px;transform:translateY(16px);border-left-width:8px}
+html.mobile .bpan>div{min-height:0;padding-right:22px;padding-bottom:120px}
+html.mobile .biz-ill{width:82px;height:82px;right:auto;left:50%;bottom:18px;transform:translateX(-50%)}
+
+/* Claude q1: 輪播索引長標題平均折行；手機改橫向捲動 */
+@media(max-width:760px){.chips{display:none!important}}
+.chips .dot{text-wrap:balance}
+</style>
+<link rel="stylesheet" href="a-carbon.css">
+<link rel="stylesheet" href="motion4.css">
+<link rel="stylesheet" href="ref5.css">
+<link rel="stylesheet" href="fix6.css"><link rel="stylesheet" href="pbar7.css"><link rel="stylesheet" href="a7.css"><link rel="stylesheet" href="a8.css">
+<link rel="stylesheet" href="q18.css"><link rel="stylesheet" href="mega.css"><link rel="stylesheet" href="q24.css">
+<link rel="stylesheet" href="biz49.css"><link rel="stylesheet" href="stat48.css"><link rel="stylesheet" href="orglogo.css"><link rel="stylesheet" href="infog.css">
+<link rel="stylesheet" href="bz118.css"><link rel="stylesheet" href="bz119.css"><style>
+/* 業務專區照片直條、所屬機關標誌環（2026-12-15） */
+.bzx{display:flex;gap:12px;height:430px}
+.sx{position:relative;flex:1;min-width:0;border-radius:16px;overflow:hidden;background:#1c2540;transition:flex .8s cubic-bezier(.3,.8,.2,1),box-shadow .6s;box-shadow:0 14px 30px -18px rgba(28,31,58,.45)}
+.sx.on{flex:5.2;box-shadow:0 24px 48px -22px rgba(28,31,58,.55)}
+.sxi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;transition:filter .8s,transform 1.2s}
+.sx:not(.on) .sxi{filter:saturate(.55) brightness(.78)}
+.sx:not(.on):hover .sxi{filter:saturate(.85) brightness(.9);transform:scale(1.04)}
+.sx::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(15,23,48,.5) 0,rgba(15,23,48,0) 32%,rgba(15,23,48,0) 50%,rgba(15,23,48,.62) 100%)}
+.sxh{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:center;padding:0 0 22px;border:0;background:none;color:#fff;font:700 1.0625rem/1.35 inherit;font-family:inherit;cursor:pointer;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.sxh span{writing-mode:vertical-rl;white-space:nowrap;letter-spacing:.06em}
+.sxh:focus-visible{outline:3px solid var(--gold);outline-offset:-6px;border-radius:16px}
+.sx.on .sxh{inset:0 0 auto 0;justify-content:flex-start;align-items:flex-start;padding:30px 32px 0;cursor:default;font-size:1.5rem;font-weight:900;text-align:left}
+.sx.on .sxh span{text-wrap:balance;max-width:100%}
+.sx.on .sxh span{writing-mode:horizontal-tb;white-space:normal;letter-spacing:.02em}
+.sx.on .sxh span::before{content:"";display:block;width:2.2em;height:4px;border-radius:4px;background:var(--gold);margin-bottom:.45em}
+.sxp{position:absolute;z-index:3;left:28px;bottom:28px;width:min(420px,calc(100% - 56px));padding:14px 22px 18px;border-radius:14px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 18px 40px -20px rgba(15,23,48,.5)}
+.sx.on .sxp{animation:sxin .55s .3s both}
+@keyframes sxin{from{opacity:0;transform:translateY(14px)}}
+.sxp ul{list-style:none;margin:0;padding:0}
+.sxp li a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;border-bottom:1px solid var(--line);color:var(--ink);font-weight:600;text-decoration:none}
+.sxp li a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sxp li a svg{width:18px;height:18px;flex:none;color:var(--blue)}
+.sxp li a:hover{color:var(--blue)}
+.sxm{display:inline-flex;align-items:center;gap:6px;min-height:46px;margin-top:6px;color:#8a5f06;font-weight:700;text-decoration:none}
+.sxm:hover{text-decoration:underline}
+.orx{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:40px;align-items:center}
+.orl{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.orl a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 16px;padding:11px 6px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;transition:background .3s,padding .3s}
+.orl b{font-size:1.125rem}
+.orl .oen{grid-column:1;color:var(--muted);font-size:.9375rem}
+.orl .go{grid-row:1/3;grid-column:2;color:var(--blue);font-size:1.25rem}
+.orl a:hover,.orl a.hl{background:#fff;padding-left:16px;color:var(--blue)}
+.orr{position:relative;width:430px;height:430px}
+.orr::before{content:"";position:absolute;inset:56px;border-radius:50%;background:radial-gradient(circle,#fff 0 60%,var(--blue-50) 61% 100%);box-shadow:inset 0 0 0 1px #dfe6f6}
+.orr::after{content:"";position:absolute;inset:20px;border-radius:50%;border:1px dashed #c9d4ee;pointer-events:none}
+.orm{position:absolute;left:50%;top:50%;width:160px;max-width:none;translate:-50% -50%}
+.orn{position:absolute;left:50%;top:50%;width:0;height:0;display:block;transform:rotate(calc(var(--a)*72deg - 90deg)) translateX(158px) rotate(calc(var(--a)*-72deg + 90deg));text-decoration:none}
+.orn img{position:absolute;max-width:none;height:auto;aspect-ratio:1;object-fit:contain;left:-46px;top:-46px;width:92px;height:92px;border-radius:50%;background:#fff;padding:10px;box-shadow:0 14px 30px -14px rgba(15,23,48,.35);transition:transform .35s,box-shadow .35s}
+.orn b{position:absolute;left:0;top:52px;translate:-50% 0;width:150px;text-align:center;font-size:.9375rem;line-height:1.35;color:var(--ink);transition:color .3s}
+.orn:hover img,.orn.hl img,.orn:focus-visible img{transform:scale(1.1);box-shadow:0 0 0 4px var(--gold),0 18px 34px -14px rgba(15,23,48,.45)}
+.orn:hover b,.orn.hl b{color:var(--blue)}
+@media(min-width:701px){.orn b{display:none}}
+@media(max-width:1100px){.bzx{height:420px}.orx{grid-template-columns:1fr}.orr{margin:0 auto}}
+@media(max-width:700px){
+  .bzx{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:4px 16px 18px;scrollbar-width:none}
+  .bzx::-webkit-scrollbar{display:none}
+  .sx,.sx.on{flex:0 0 84%;scroll-snap-align:center;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line)}
+  .sx::after{display:none}
+  .sxi,.sx:not(.on) .sxi{position:relative;height:150px;filter:none}
+  .sxh,.sx.on .sxh{position:absolute;inset:0 0 auto 0;height:150px;padding:0 18px 14px;align-items:flex-end;justify-content:flex-start;font-size:1.25rem;font-weight:900;cursor:default;background:linear-gradient(transparent 30%,rgba(15,23,48,.7))}
+  .sxh span,.sx.on .sxh span{writing-mode:horizontal-tb;white-space:normal}
+  .sx.on .sxh span::before{display:none}
+  .sxp,.sxp[hidden]{display:block;position:static;width:auto;padding:4px 18px 12px;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;animation:none!important}
+  .orl{display:none}
+  .orr{width:330px;height:360px;margin:0 auto}
+  .orr::before{inset:52px 47px 82px}.orr::after{inset:24px 19px 54px}
+  .orm{width:110px;top:calc(50% - 15px)}
+  .orn{top:calc(50% - 15px);transform:rotate(calc(var(--a)*72deg - 90deg)) translateX(126px) rotate(calc(var(--a)*-72deg + 90deg))}
+  .orn img{left:-34px;top:-34px;width:68px;height:68px;padding:7px}
+  .orn b{top:38px;width:124px;font-size:.9375rem;text-wrap:balance}
+}
+@media(prefers-reduced-motion:reduce){.sx,.sxi{transition:none}.sx.on .sxp{animation:none}}
+
+</style>
+</head>
+<body class="edition-a" data-st48="1" data-bz118="3">
+<a class="skip" href="#C">按 Enter 到主內容區</a>
+<div class="pbar"><div class="wrap"><b>凌網提案｜中文首頁 A 版：政策與新聞先行</b><a href="index.html">提案說明</a><a href="a.html" aria-current="page">A 版</a><a href="b.html">B 版</a><a href="c.html">C 版</a><a href="en_a.html">英文 A</a><a href="en_b.html">英文 B</a><button type="button" data-mobile>手機預覽</button><button type="button" class="ck-reset">重看 Cookie 橫幅</button></div></div>
+
+<div class="util"><div class="wrap">
+  <a class="acc" href="#U" id="U" accesskey="U" title="上方功能區塊">:::</a>
+  <a href="#">政府資訊公開</a><a href="faq_a.html">常見問答</a><a href="#">RSS</a><a href="#">勞動法令</a><a href="en_a.html" lang="en">English</a><a href="#">民意信箱</a><a href="#">網站導覽</a>
+  <div class="fs" role="group" aria-label="字級">字級<button type="button" data-fs="fs-s" aria-label="小字級">小</button><button type="button" data-fs="" aria-label="標準字級">中</button><button type="button" data-fs="fs-l" aria-label="大字級">大</button></div>
+</div></div>
+<header class="site"><div class="wrap hd">
+  <a class="logo" href="a.html"><img src="logo.webp" alt="勞動部 Ministry of Labor 回首頁" width="400" height="118"></a>
+  <nav class="main" aria-label="主選單"><ul>
+    <li><a href="#">本部簡介</a></li><li><a href="#C">新聞公告</a></li><li><a href="#biz">業務專區</a></li><li><a href="#">便民服務</a></li><li><a href="#">政府資訊公開</a></li><li><a href="#stat">勞動統計專網</a></li><li><a href="#">相關連結</a></li>
+  </ul></nav>
+  <a class="icobtn" href="#q" aria-label="站內搜尋"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+  <a class="icobtn" href="#" aria-label="文字客服"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></a>
+  <button class="icobtn burger" type="button" aria-label="開啟選單" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+
+<main>
+<section class="hero" aria-label="政策宣導">
+  <div class="wrap">
+    <div class="car">
+      <div class="track" tabindex="0" aria-label="政策宣導輪播，可用左右鍵切換">
+        <a href="#"><img src="b_parent.webp" alt="友善育兒職場新制，2027年元旦上路：產假、陪產假、育兒假、育兒留停"></a>
+        <a href="#"><img src="b_delivery.webp" alt="外送專法7/21正式上路，外送員權益不再是抽抽樂" loading="lazy"></a>
+        <a href="#"><img src="b_bully.webp" alt="職場霸凌防治專區：常見Q&A、法規指引、懶人包" loading="lazy"></a>
+        <a href="#"><img src="b_childcare.webp" alt="強化企業托育，友善家庭職場政府來幫忙" loading="lazy"></a>
+      </div>
+    </div>
+    <div class="car-ctl hbar">
+      <div class="chips"><button class="dot" type="button">友善育兒職場新制</button><button class="dot" type="button">外送員勞動權益保障專區</button><button class="dot" type="button">職場霸凌防治專區</button><button class="dot" type="button">強化企業托育</button></div>
+      <div class="ctl"><div class="prog" aria-hidden="true"><i></i></div><button class="pause" type="button" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg><span>停止播放</span></button><button class="round prev" type="button" aria-label="上一則"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><button class="round next" type="button" aria-label="下一則"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div>
+    <form class="find" role="search" onsubmit="event.preventDefault()">
+      <label for="q">站內搜尋</label>
+      <div class="sbox"><input id="q" type="search" placeholder="請輸入關鍵字"><button class="btn solid" type="submit">查詢</button></div>
+      <div class="hot">熱門關鍵字<a href="#">勞工申訴</a><a href="#">年金</a><a href="#">勞動檢查</a><a href="#">勞動基準法修法</a></div>
+    </form>
+  </div>
+</section>
+
+<section class="band news" id="C" aria-labelledby="h-news">
+  <div class="wrap">
+    <a class="acc" href="#C" accesskey="C" title="中央內容區塊">:::</a>
+    <div class="colhd"><h2 class="sec" id="h-news"><span class="eyebrow" aria-hidden="true">NEWS</span>新聞公告</h2><span class="rule" aria-hidden="true"></span>
+      <div role="tablist" aria-label="新聞公告分類">
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="true">新聞稿</button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">即時新聞澄清</button>
+        <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">公布欄</button>
+      </div>
+    </div>
+    <div role="tabpanel" id="p1" aria-labelledby="t1">
+      <div class="car" data-auto="off">
+        <div class="track" tabindex="0" aria-label="新聞稿">
+          <article><a class="card" href="#"><div class="pic"><img src="n_parent.webp" alt=""></div><div class="tx"><span class="tag t-news" style="align-self:flex-start">新聞稿</span><h3>為推行育兒友善職場新制，勞動部預告《性別平等工作法》及《就業保險法》相關子法修正草案。</h3><time datetime="2026-12-04">2026-12-04</time></div></a></article>
+          <article><a class="card" href="#"><div class="pic def"><img src="logo.webp" alt=""><span class="tag t-news cat">新聞稿</span></div><div class="tx"><span class="tag t-news" style="align-self:flex-start">新聞稿</span><h3>勞動部第23屆金展獎表揚33家績優單位　首設就業支持組深化職場共融</h3><time datetime="2026-12-01">2026-12-01</time></div></a></article>
+          <article><a class="card" href="#"><div class="pic def c3"><img src="logo.webp" alt=""></div><div class="tx"><span class="tag t-news" style="align-self:flex-start">新聞稿</span><h3>補助加碼！辦訓更彈性！勞動部修正「企業人力資源提升計畫」及「小型企業人力提升計畫」</h3><time datetime="2026-12-01">2026-12-01</time></div></a></article>
+          <article><a class="card" href="#"><div class="pic def"><img src="logo.webp" alt=""></div><div class="tx"><span class="tag t-news" style="align-self:flex-start">新聞稿</span><h3>技術士技能檢定收費標準自116年1月1日起酌調 政府編列1億元吸收漲幅兼顧檢定品質與考生權益</h3><time datetime="2026-11-30">2026-11-30</time></div></a></article>
+        </div>
+        <div class="nctl"><span class="note">新聞稿未附照片時自動帶入預設圖（示意）</span><div class="ctl"><button class="round prev" type="button" aria-label="上一篇"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><button class="round next" type="button" aria-label="下一篇"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button><a class="btn" href="news_a.html">更多新聞稿</a></div></div>
+      </div>
+    </div>
+    <div role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+      <div class="car" data-auto="off">
+        <div class="track" tabindex="0" aria-label="即時新聞澄清">
+          <article><a class="card" href="#"><div class="pic def c2"><img src="logo.webp" alt=""></div><div class="tx"><span class="tag t-cl" style="align-self:flex-start">即時新聞澄清</span><h3>【澄清稿】有關媒體報導「台積電工地8年釀19死　竟獲勞動部頒發金安獎」，職安署特予回應說明</h3><time datetime="2026-11-25">2026-11-25</time></div></a></article>
+          <article><a class="card" href="#"><div class="pic def c2"><img src="logo.webp" alt=""></div><div class="tx"><span class="tag t-cl" style="align-self:flex-start">即時新聞澄清</span><h3>【聲明】有關網路流傳「移工懷孕產子勞動部補助5.4萬，台灣人一項都沒有」此為嚴重錯誤資訊，勞動部回應如下：</h3><time datetime="2026-11-18">2026-11-18</time></div></a></article>
+          <article><a class="card" href="#"><div class="pic def c2"><img src="logo.webp" alt=""></div><div class="tx"><span class="tag t-cl" style="align-self:flex-start">即時新聞澄清</span><h3>【聲明】有關媒體提問，移工懷孕，14周「產假」薪資雇主怎麼負擔？勞動部回應說明</h3><time datetime="2026-11-18">2026-11-18</time></div></a></article>
+          <article><a class="card" href="#"><div class="pic def c2"><img src="logo.webp" alt=""></div><div class="tx"><span class="tag t-cl" style="align-self:flex-start">即時新聞澄清</span><h3>【聲明】 有關網路流傳影片提到「外勞十年就領勞退」，此為錯誤訊息，勞動部(11/3)說明如下</h3><time datetime="2026-11-03">2026-11-03</time></div></a></article>
+        </div>
+        <div class="nctl"><span class="note">澄清稿以專屬預設圖區隔（示意）</span><div class="ctl"><button class="round prev" type="button" aria-label="上一篇"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><button class="round next" type="button" aria-label="下一篇"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button><a class="btn" href="news_a.html?type=clar">更多即時新聞澄清</a></div></div>
+      </div>
+    </div>
+    <div role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+      <ul class="board">
+        <li><time datetime="2026-11-27">2026-11-27</time><a href="#">勞保局115年11月核付之勞保年金，已於115年11月27日匯入申請人帳戶。<small>勞工保險局</small></a></li>
+        <li><time datetime="2026-11-23">2026-11-23</time><a href="#">勞保局公布欠繳保險費及不得預收保險費之職業工會名單，提醒勞工注意自身權益<small>勞工保險局</small></a></li>
+        <li><time datetime="2026-11-17">2026-11-17</time><a href="#">職業工會、漁會適用之116年勞工保險、勞工職業災害保險費分擔金額表，可至勞保局全球資訊網下載囉!<small>勞工保險局</small></a></li>
+        <li><time datetime="2026-10-16">2026-10-16</time><a href="#">連續11年調升最低工資(行政院新聞傳播處)<small>資訊處</small></a></li>
+      </ul>
+      <div class="more"><a class="btn" href="news_a.html?type=board">更多公布欄</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-blue" aria-labelledby="h-rec">
+  <div class="wrap">
+    <div class="colhd"><h2 class="sec" id="h-rec"><span class="eyebrow" aria-hidden="true">FEATURED</span>熱門推薦</h2><span class="rule" aria-hidden="true"></span><a class="mlink" href="#">更多熱門推薦 <span aria-hidden="true">→</span></a></div>
+    <div class="recA">
+      <a class="feat" href="#"><div class="fpic"><img src="img_new/f_family.jpg" alt="" loading="lazy"></div><div class="ftx"><span class="tag tA">熱門推薦</span><h3>「台灣人口對策新戰略—家庭支持篇」婚假新制</h3><span class="mlink">了解更多 <span aria-hidden="true">→</span></span></div></a>
+      <ul class="idx"><li><a href="#"><span>勞保紓困貸款</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>勞工保險老年給付及勞工退休金月退休金整合試算</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>職災勞工重返職場協助</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>最新勞動領域議題趨勢分析及勞動政策，請看《台灣勞工季刊》!</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>性騷擾防治專區</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>移工留才久用服務中心 專人服務 安心聘僱</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>職安衛數位學習平台，方便雇主勞工朋友隨時上網學習。</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>職場永續健康與安全SDGs</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li></ul><div class="svc18"><span class="svl">服務專區</span><a class="svx" href="#"><span class="svi" style="--im:url(img_b2/svc_birth.jpg)"></span>生育福利站<span aria-hidden="true">→</span></a><a class="svx" href="#"><span class="svi" style="--im:url(img_b2/svc_layoff.jpg)"></span>資遣解僱權益小百科<span aria-hidden="true">→</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band stat" id="stat" aria-labelledby="h-stat">
+  <div class="wrap">
+    <div class="colhd"><h2 class="sec" id="h-stat"><span class="eyebrow" aria-hidden="true">STATISTICS</span>勞動統計</h2><span class="rule" aria-hidden="true"></span><a class="mlink" href="#">前往勞動統計專網 <span aria-hidden="true">→</span></a></div>
+    <div class="statA">
+      <figure class="main">
+        <figcaption><span class="k">失業率</span><b>3.35<small>%</small></b><span class="d">115年10月，較上月減 0.01 個百分點</span></figcaption>
+        <div class="fig" data-chart="line" data-d="2" data-v="[3.36,3.33,3.30,3.29,3.32,3.34,3.30,3.27,3.34,3.39,3.41,3.36,3.35]" aria-label="失業率近13個月走勢，114年10月3.36%至115年10月3.35%"></div>
+      </figure>
+      <div class="side">
+        <div class="sm"><div><span class="k">勞參率</span><b>59.63<small>%</small></b><span class="d">115年10月</span></div><div class="sp" data-chart="spark" data-d="2" data-v="[59.54,59.57,59.59,59.61,59.59,59.57,59.52,59.50,59.56,59.66,59.69,59.59,59.63]" aria-label="勞參率近13個月走勢"></div></div>
+        <div class="sm"><div><span class="k">減少工時實施人數</span><b>2,620<small>人</small></b><span class="d">115年11月底</span></div><div class="sp" data-chart="spark" data-l='["114/11","12","115/1","2","3","4","5","6","7","8","9","10","11"]' data-v="[9153,7371,5675,3770,3687,3632,3760,2897,3026,2360,2621,2806,2620]" aria-label="勞雇雙方協商減少工時實施人數近13個月走勢"></div></div>
+        <div class="sm"><div><span class="k">受僱員工薪資</span><b>60,297<small>元</small></b><span class="d">115年9月</span></div><div class="sp" data-chart="spark" data-l='["114/9","10","11","12","115/1","2","3","4","5","6","7","8","9"]' data-v="[57520,57263,58163,62459,73831,99821,57681,57448,62787,60381,71471,65879,60297]" aria-label="受僱員工平均薪資近13個月走勢"></div></div>
+      </div>
+    </div>
+    <dl class="mini"><div><dt>求供倍數(新登記)</dt><dd>1.39 倍</dd></div><div><dt>失業給付初次認定核付件數</dt><dd>8,492 件</dd></div><div><dt>大量解僱案件數</dt><dd>53 件</dd></div><div><dt>資料期別</dt><dd>115年10月</dd></div></dl>
+    <p class="note">資料來源：勞動部勞動統計專網（2026-12-07 擷取）　示意</p>
+  </div>
+</section>
+
+<section class="band" id="biz" aria-labelledby="h-biz">
+  <div class="wrap">
+    <div class="colhd"><h2 class="sec" id="h-biz"><span class="eyebrow" aria-hidden="true">SERVICES</span>業務專區</h2><span class="rule" aria-hidden="true"></span><a class="mlink" href="#">更多業務專區 <span aria-hidden="true">→</span></a></div>
+    <i class="bizA" hidden style="display:none"></i><div class="bzx"><div class="sx on"><img class="sxi" src="img_new/acc_policy.webp" alt=""><button type="button" class="sxh" id="bt0" aria-expanded="true" aria-controls="bp0"><span>勞動政策、國際事務</span></button><div class="sxp" id="bp0" role="region" aria-labelledby="bt0"><ul><li><a href="#"><span>施政計畫與績效</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>國際勞動事務</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>勞動政策</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li></ul><a class="sxm" href="#">前往勞動政策、國際事務 <span aria-hidden="true">→</span></a></div></div><div class="sx"><img class="sxi" src="img_new/acc_relation.webp" alt=""><button type="button" class="sxh" id="bt1" aria-expanded="false" aria-controls="bp1"><span>勞動關係</span></button><div class="sxp" id="bp1" role="region" aria-labelledby="bt1" hidden><ul><li><a href="#"><span>因應國際情勢可能受影響之勞工重要勞動權益</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>工會組織</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>團體協約</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>勞動契約</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>被資遣(解僱)，我的權益要注意什麼?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li></ul><a class="sxm" href="#">前往勞動關係 <span aria-hidden="true">→</span></a></div></div><div class="sx"><img class="sxi" src="img_new/acc_equal.webp" alt=""><button type="button" class="sxh" id="bt2" aria-expanded="false" aria-controls="bp2"><span>勞動條件、就業平等</span></button><div class="sxp" id="bp2" role="region" aria-labelledby="bt2" hidden><ul><li><a href="#"><span>建構友善生養職場</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>勞動基準法適用</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>工資</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>工時(休息、休假、請假)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li></ul><a class="sxm" href="#">前往勞動條件、就業平等 <span aria-hidden="true">→</span></a></div></div><div class="sx"><img class="sxi" src="img_new/acc_insure.webp" alt=""><button type="button" class="sxh" id="bt3" aria-expanded="false" aria-controls="bp3"><span>勞動保險</span></button><div class="sxp" id="bp3" role="region" aria-labelledby="bt3" hidden><ul><li><a href="#"><span>115年就業保險修正新規定</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>勞工保險普通事故保險</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>就業保險</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>勞工職業災害保險</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>勞工保險監理</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li></ul><a class="sxm" href="#">前往勞動保險 <span aria-hidden="true">→</span></a></div></div><div class="sx"><img class="sxi" src="img_new/acc_welfare.webp" alt=""><button type="button" class="sxh" id="bt4" aria-expanded="false" aria-controls="bp4"><span>勞動福祉、退休</span></button><div class="sxp" id="bp4" role="region" aria-labelledby="bt4" hidden><ul><li><a href="#"><span>勞退舊制</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>勞退新制</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>資遣費</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>職工福利</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>工作與生活平衡及員工協助方案</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li></ul><a class="sxm" href="#">前往勞動福祉、退休 <span aria-hidden="true">→</span></a></div></div><div class="sx"><img class="sxi" src="img_new/acc_safety.webp" alt=""><button type="button" class="sxh" id="bt5" aria-expanded="false" aria-controls="bp5"><span>職業安全衛生及勞動檢查</span></button><div class="sxp" id="bp5" role="region" aria-labelledby="bt5" hidden><ul><li><a href="#"><span>職業安全</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>職業衛生</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>職災保護</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>勞動檢查</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li></ul><a class="sxm" href="#">前往職業安全衛生及勞動檢查 <span aria-hidden="true">→</span></a></div></div><div class="sx"><img class="sxi" src="img_new/acc_employ.webp" alt=""><button type="button" class="sxh" id="bt6" aria-expanded="false" aria-controls="bp6"><span>就業服務、職業訓練、外國人才事務</span></button><div class="sxp" id="bp6" role="region" aria-labelledby="bt6" hidden><ul><li><a href="#"><span>重要業務</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>因應國際情勢辦理企業交流座談會</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li></ul><a class="sxm" href="#">前往就業服務、職業訓練、外國人才事務 <span aria-hidden="true">→</span></a></div></div><div class="sx"><img class="sxi" src="img_new/acc_other.webp" alt=""><button type="button" class="sxh" id="bt7" aria-expanded="false" aria-controls="bp7"><span>其他重要專區</span></button><div class="sxp" id="bp7" role="region" aria-labelledby="bt7" hidden><ul><li><a href="#"><span>強迫勞動防制專區</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>外送員勞動權益保障專區</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>罹癌勞工職場友善資訊專區</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>身心障礙者職場合理調整專區</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#"><span>勞動部歷年災害救(協)助事項</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li></ul><a class="sxm" href="#">前往其他重要專區 <span aria-hidden="true">→</span></a></div></div></div>
+  </div>
+</section>
+
+<section class="band" id="faq" style="background:var(--bg)" aria-labelledby="h-faq">
+  <div class="wrap faq">
+    <div class="colhd"><h2 class="sec" id="h-faq"><span class="eyebrow" aria-hidden="true">FAQ</span>常見問答</h2><span class="rule" aria-hidden="true"></span><span class="faqcount" aria-live="polite">全部：共 6 則</span></div>
+    <div class="faqcats" data-for="faqlist" role="group" aria-label="常見問答分類">
+      <button type="button" data-c="全部" aria-pressed="true">全部</button><button type="button" data-c="勞動基準法適用" aria-pressed="false">勞動基準法適用</button><button type="button" data-c="工資" aria-pressed="false">工資</button><button type="button" data-c="工時" aria-pressed="false">工時(休息、休假、請假)</button><button type="button" data-c="工作規則" aria-pressed="false">工作規則</button>
+    </div>
+    <div id="faqlist">
+      <details data-c="勞動基準法適用"><summary>私立各級學校編制外之工作者適用勞動基準法，所稱「編制外」如何定義？</summary><p>所稱編制外之工作者，指未納入各學校主管機關核定或備查之組織規程之員額編制表內者，自103年8月1日起適用勞動基準法。</p></details>
+      <details data-c="工資"><summary>勞工如未依程序申請加班，而自行加班者，雇主是否仍應給付加班費？</summary><p>勞工於工作場所超過正常工作時間自動提供勞務，雇主如未為反對之意思或防止之措施者，其提供勞務之時間仍應屬工作時間，並依勞動基準法計給延時工資。</p></details>
+      <details data-c="工資"><summary>勞工離職如未依規定預告雇主或未完成交接工作，雇主可否不給付工資？</summary><p>工資應依勞動契約約定之金額、給付之日期定期給付，終止契約時應即結清工資給付勞工，雇主不得以無端之理由拒絕給付。</p></details>
+      <details data-c="工時"><summary>工作年資如何計算？特別休假有幾天？</summary><p>勞工工作年資以服務同一事業單位為限，並自受僱當日起算；特別休假依勞動基準法第38條規定，6個月以上1年未滿者3日，1年以上2年未滿者7日，依年資遞增至30日為止。</p></details>
+      <details data-c="工時"><summary>勞動基準法有哪些假別雇主須給假給薪？</summary><p>勞動基準法第36條、第37條及第38條分別定有例假、休假及特別休假規定，前開假別工資應由雇主照給。</p></details>
+      <details data-c="工作規則"><summary>工作規則應如何報核？</summary><p>雇主僱用勞工人數30人以上者，應訂立工作規則，並於30日內報請各地方勞工行政主管機關核備後，於事業場所內公告並印發各勞工。</p></details>
+    </div>
+    <div class="more" style="margin:0"><a class="btn" href="faq_a.html">更多常見問答</a></div>
+  </div>
+</section>
+
+<section class="band band-tint" aria-labelledby="h-org">
+  <div class="wrap">
+    <div class="colhd"><h2 class="sec" id="h-org"><span class="eyebrow" aria-hidden="true">AGENCIES</span>勞動部所屬機關</h2><span class="rule" aria-hidden="true"></span></div>
+    <div class="orx"><ul class="orl"><li><a href="#" data-o="wda"><b>勞動力發展署</b><span class="oen">Workforce Development Agency</span><span class="go" aria-hidden="true">↗</span></a></li><li><a href="#" data-o="osha"><b>職業安全衛生署</b><span class="oen">Occupational Safety and Health Administration</span><span class="go" aria-hidden="true">↗</span></a></li><li><a href="#" data-o="bli"><b>勞工保險局</b><span class="oen">Bureau of Labor Insurance</span><span class="go" aria-hidden="true">↗</span></a></li><li><a href="#" data-o="blf"><b>勞動基金運用局</b><span class="oen">Bureau of Labor Funds</span><span class="go" aria-hidden="true">↗</span></a></li><li><a href="#" data-o="ilosh"><b>勞動及職業安全衛生研究所</b><span class="oen">Institute of Labor, Occupational Safety and Health</span><span class="go" aria-hidden="true">↗</span></a></li></ul><div class="orr"><img class="orm" src="img_new/ring_mol.webp" alt="勞動部"><a href="#" class="orn" style="--a:0" data-o="wda" aria-label="勞動力發展署（另開網站）"><img src="img_new/ring_wda.webp" alt=""><b aria-hidden="true">勞動力發展署</b></a><a href="#" class="orn" style="--a:1" data-o="osha" aria-label="職業安全衛生署（另開網站）"><img src="img_new/ring_osha.webp" alt=""><b aria-hidden="true">職業安全衛生署</b></a><a href="#" class="orn" style="--a:2" data-o="bli" aria-label="勞工保險局（另開網站）"><img src="img_new/ring_bli.svg" alt=""><b aria-hidden="true">勞工保險局</b></a><a href="#" class="orn" style="--a:3" data-o="blf" aria-label="勞動基金運用局（另開網站）"><img src="img_new/ring_blf.webp" alt=""><b aria-hidden="true">勞動基金運用局</b></a><a href="#" class="orn" style="--a:4" data-o="ilosh" aria-label="勞動及職業安全衛生研究所（另開網站）"><img src="img_new/ring_ilosh.webp" alt=""><b aria-hidden="true">勞動及職業安全衛生研究所</b></a></div></div>
+  </div>
+</section>
+
+<section class="lstrip" id="sites18" aria-label="主題網站與外部連結">
+  <div class="wrap lsw">
+    <div class="lst" role="tablist" aria-label="連結類別"><button type="button" role="tab" id="stt0" aria-controls="stp0" aria-selected="true">主題網站</button><button type="button" role="tab" id="stt1" aria-controls="stp1" aria-selected="false">外部連結</button></div>
+    <div class="lsv">
+      <div class="stp" role="tabpanel" id="stp0" aria-labelledby="stt0"><div class="lktrack"><a class="lk" href="#"><span class="lkd" aria-hidden="true"></span>勞工福利資訊網<span aria-hidden="true">↗</span></a><a class="lk" href="#"><span class="lkd" aria-hidden="true"></span>企業托兒與哺(集)乳室資訊網<span aria-hidden="true">↗</span></a><a class="lk" href="#"><span class="lkd" aria-hidden="true"></span>失業勞工在學子女生活扶助金線上申請系統<span aria-hidden="true">↗</span></a><a class="lk" href="#"><span class="lkd" aria-hidden="true"></span>勞動統計查詢網<span aria-hidden="true">↗</span></a></div></div>
+      <div class="stp" role="tabpanel" id="stp1" aria-labelledby="stt1" hidden><div class="lktrack"><a class="lk" href="#"><span class="lkd" aria-hidden="true"></span>交通安全入口網<span aria-hidden="true">↗</span></a><a class="lk" href="#"><span class="lkd" aria-hidden="true"></span>內政部警政署165全民防騙網<span aria-hidden="true">↗</span></a><a class="lk" href="#"><span class="lkd" aria-hidden="true"></span>數位發展部開放文件格式（ODF）應用工具<span aria-hidden="true">↗</span></a><a class="lk" href="#"><span class="lkd" aria-hidden="true"></span>全國法規資料庫<span aria-hidden="true">↗</span></a></div></div>
+    </div>
+    <div class="lsc"><button type="button" class="lprev" aria-label="上一個"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="lpause" aria-label="暫停輪播"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg></button><button type="button" class="lnext" aria-label="下一個"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><a class="lmore" href="#">更多<span aria-hidden="true">→</span></a></div>
+  </div>
+</section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <a class="acc" href="#Z" id="Z" accesskey="Z" title="下方功能區塊" style="color:#fff">:::</a>
+  <div class="fgrid">
+    <div><h3>本部簡介</h3><ul><li><a href="#">正副首長介紹</a></li><li><a href="#">職掌及組織</a></li><li><a href="#">聯絡資訊</a></li></ul></div>
+    <div><h3>新聞公告</h3><ul><li><a href="#">新聞稿</a></li><li><a href="#">即時新聞澄清</a></li><li><a href="#">公布欄</a></li></ul></div>
+    <div><h3>便民服務</h3><ul><li><a href="#">線上服務系統</a></li><li><a href="#">行政救濟/申訴專區</a></li><li><a href="#">常見問答</a></li></ul></div>
+    <div><h3>政府資訊公開</h3><ul><li><a href="#">預算、決算書及會計月報</a></li><li><a href="#">研究報告與出版品</a></li><li><a href="#">開放資料</a></li></ul></div>
+    <div><h3>聯絡我們</h3><ul><li>總機 (02)8995-6866</li><li>勞工諮詢申訴專線 1955</li><li>104472 臺北市中山區<span style="white-space:nowrap">松江路207號</span></li></ul></div>
+    <div><h3>社群與訂閱</h3><div class="soc">
+<a href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.2V10H7v4h3v7h4v-7h3l1-4h-4V8.6c0-.4.2-.6.6-.6z"/></svg>Facebook</a>
+<a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"/></svg>Instagram</a>
+<a href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>YouTube</a>
+<a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>電子報</a>
+</div></div>
+  </div>
+  <div class="fbot">
+    <a class="lg" href="a.html"><img src="logo.webp" alt="勞動部" width="400" height="118"></a>
+    <a href="#" class="aab"><img src="aa_badge.webp" alt="通過AA優先等級無障礙網頁檢測" width="196" height="70"></a>
+    <div class="links"><a href="#">隱私權政策及網站安全政策</a><a href="#">政府網站資料開放宣告</a><a href="#" class="ck-open">Cookie 設定</a></div>
+  </div>
+</div></footer>
+
+<div class="ck" role="region" aria-label="Cookie 使用告知">
+  <p><span style="display:block;font-weight:800;color:var(--ink);font-size:1.25rem">本網站使用 Cookie</span>本網站使用必要性 Cookie 維持基本運作；流量統計、站內搜尋、自動翻譯、AI 輔助與第三方嵌入等非必要 Cookie，須經您同意才會啟用，並可隨時變更或撤回。詳見<a href="#" style="color:var(--blue);text-decoration:underline">隱私權政策</a>。</p>
+  <div class="acts"><button class="btn ghost" id="ck-set" type="button">自訂設定</button><button class="btn" id="ck-min" type="button">拒絕非必要</button><button class="btn solid" id="ck-all" type="button">全部接受</button></div>
+</div>
+<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="ck-h"><div class="box">
+  <h2 id="ck-h">Cookie 偏好設定</h2><p class="note" style="margin:0">非必要 Cookie 預設關閉，您可隨時從頁尾「Cookie 設定」變更或撤回；非必要 Cookie 不用於跨站追蹤或行為側寫。</p>
+  <div class="opt"><div><h3>必要性 Cookie</h3><p>維持網站基本運作，如安全性驗證、字級設定與本偏好設定的紀錄。</p><p class="note">範圍：全站｜供應者：勞動部</p></div><label class="sw"><input type="checkbox" checked disabled aria-label="必要性 Cookie，一律啟用"><span></span></label></div>
+  <div class="opt"><div><h3>流量統計</h3><p>了解網頁瀏覽量與使用路徑，作為改善網站服務的依據。</p><p class="note">範圍：本網站各頁；以去識別化方式彙整｜供應者：Google Analytics</p></div><label class="sw"><input type="checkbox" data-ck="stat" aria-label="流量統計 Cookie"><span></span></label></div><div class="opt"><div><h3>站內搜尋</h3><p>記住最近搜尋的關鍵字，提供搜尋建議。</p><p class="note">範圍：本網站搜尋功能；保存 30 天｜供應者：勞動部自建</p></div><label class="sw"><input type="checkbox" data-ck="search" aria-label="站內搜尋 Cookie"><span></span></label></div><div class="opt"><div><h3>自動翻譯</h3><p>記住您選擇的翻譯語言。</p><p class="note">範圍：使用翻譯功能的頁面｜供應者：第三方翻譯服務</p></div><label class="sw"><input type="checkbox" data-ck="trans" aria-label="自動翻譯 Cookie"><span></span></label></div><div class="opt"><div><h3>AI 輔助</h3><p>記住文字客服對話狀態，讓問答可延續。</p><p class="note">範圍：文字客服視窗；關閉瀏覽器即清除｜供應者：勞動部文字客服系統</p></div><label class="sw"><input type="checkbox" data-ck="ai" aria-label="AI 輔助 Cookie"><span></span></label></div><div class="opt"><div><h3>第三方嵌入</h3><p>播放嵌入於頁面的影音與社群貼文。</p><p class="note">範圍：含影音或社群嵌入的頁面｜供應者：YouTube、Facebook、Instagram</p></div><label class="sw"><input type="checkbox" data-ck="embed" aria-label="第三方嵌入 Cookie"><span></span></label></div>
+  <details style="border:0;margin-top:10px"><summary style="padding:10px 0">第三方供應者盤點清單</summary><p style="margin:0 0 10px">Google Analytics（流量統計）、第三方翻譯服務（自動翻譯）、YouTube、Facebook、Instagram（第三方嵌入）。各供應者的隱私權政策連結與 Cookie 保存期限列於隱私權政策頁。</p></details>
+  <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap"><button class="btn ghost" id="ck-revoke" type="button">撤回全部同意</button><button class="btn ghost" id="ck-cancel" type="button">取消</button><button class="btn solid" id="ck-save" type="button">儲存設定</button></div>
+</div></div>
+<div class="toast" role="status" aria-live="polite"></div>
+<div class="mprev" role="dialog" aria-label="手機版預覽"><button class="btn x" type="button">關閉預覽</button><div class="ph"><iframe title="手機版預覽" src="about:blank"></iframe></div></div>
+<script src="common.js"></script>
+<script src="motion4.js"></script>
+<script src="ref5.js"></script>
+<script src="fix6.js"></script><script src="img7.js"></script><script src="pbar7.js"></script><script src="q7.js"></script><script src="a7.js"></script>
+<script src="q18.js"></script><script src="mega.js"></script><script src="q24.js"></script>
+<script src="stat48.js"></script><script src="bz118.js"></script><script src="bz119.js"></script><script>
+/* 業務專區照片直條（點選展開）與所屬機關列表、標誌環連動 */
+(()=>{
+  const S=[...document.querySelectorAll('.bzx .sx')];
+  const open=x=>S.forEach(s=>{const on=s===x;s.classList.toggle('on',on);s.querySelector('.sxh').setAttribute('aria-expanded',on);s.querySelector('.sxp').hidden=!on&&!matchMedia('(max-width:700px)').matches});
+  S.forEach((s,i)=>{const b=s.querySelector('.sxh');b.addEventListener('click',()=>{if(matchMedia('(max-width:700px)').matches)return;open(s)});
+    b.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!k)return;e.preventDefault();const n=S[(i+k+S.length)%S.length];open(n);n.querySelector('.sxh').focus()})});
+  const fit=()=>{const m=matchMedia('(max-width:700px)').matches;S.forEach(s=>{s.querySelector('.sxp').hidden=m?false:!s.classList.contains('on');s.querySelector('.sxh').setAttribute('aria-expanded',m||s.classList.contains('on'))})};
+  fit();matchMedia('(max-width:700px)').addEventListener('change',fit);
+  const all=k=>document.querySelectorAll('.orx [data-o="'+k+'"]');
+  document.querySelectorAll('.orx [data-o]').forEach(a=>{const k=a.dataset.o;
+    ['mouseenter','focus'].forEach(t=>a.addEventListener(t,()=>all(k).forEach(n=>n.classList.add('hl'))));
+    ['mouseleave','blur'].forEach(t=>a.addEventListener(t,()=>all(k).forEach(n=>n.classList.remove('hl'))))});
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,451 @@
+/* B2 常見問答視覺強化；所有規則限定在 B 版內頁。 */
+.edition-b .faqp{
+  --faq-theme:#24676d;
+  --faq-theme-soft:#e3f0f1;
+  --faq-theme-rgb:36,103,109;
+  position:relative;
+  isolation:isolate;
+  overflow-x:clip;
+  padding:0 0 88px;
+  background:linear-gradient(180deg,#fffaf2 0,#faf6f0 370px,#fffdf9 100%);
+}
+.edition-b .faqp::before{
+  content:"";
+  position:absolute;
+  z-index:-2;
+  inset:0 0 auto;
+  height:286px;
+  background:
+    radial-gradient(circle at 8% 25%,rgba(224,102,79,.18) 0 7px,transparent 8px),
+    radial-gradient(circle at 46% 82%,rgba(47,134,201,.17) 0 5px,transparent 6px),
+    radial-gradient(circle at 66% 17%,rgba(224,154,18,.20) 0 8px,transparent 9px),
+    linear-gradient(112deg,#fff2e7 0%,#f7edf8 48%,#eaf6f3 100%);
+  border-bottom:1px solid rgba(255,255,255,.9);
+  box-shadow:0 22px 54px -44px rgba(36,103,109,.38);
+}
+.edition-b .faqp::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:46px;
+  left:calc(50% + 105px);
+  width:132px;
+  aspect-ratio:1;
+  border:2px solid rgba(224,102,79,.35);
+  border-radius:50%;
+  box-shadow:0 0 0 20px rgba(224,154,18,.10),0 0 0 42px rgba(47,127,134,.08);
+}
+.edition-b .faqp>.wrap{
+  position:relative;
+  padding-top:36px;
+}
+.edition-b .faqp>.wrap::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:8px;
+  right:10px;
+  width:min(43vw,470px);
+  height:270px;
+  background:url("img_b2/faq_hero.webp") center/contain no-repeat;
+  filter:drop-shadow(0 20px 24px rgba(36,103,109,.10));
+  pointer-events:none;
+}
+.edition-b .faqp .crumb,
+.edition-b .faqp h1,
+.edition-b .faqp .lead{
+  position:relative;
+  z-index:1;
+  max-width:58%;
+}
+.edition-b .faqp .crumb{
+  margin-bottom:20px;
+  color:#5b5262;
+  font-size:15px;
+  font-weight:600;
+}
+.edition-b .faqp h1{
+  margin:0 0 12px;
+  color:#1d3f43;
+  font-size:clamp(40px,4.2vw,56px);
+  line-height:1.18;
+  letter-spacing:.04em;
+}
+.edition-b .faqp h1::after{
+  content:"";
+  display:block;
+  width:80px;
+  height:8px;
+  margin-top:16px;
+  border-radius:999px;
+  background:linear-gradient(90deg,#e0664f 0 30%,#e09a12 30% 54%,#2f86c9 54% 77%,#2f7f86 77%);
+}
+.edition-b .faqp .lead{
+  margin:0;
+  color:#544858;
+  font-size:18px;
+  line-height:1.75;
+}
+.edition-b .faqp #faqp{
+  margin-top:76px;
+}
+
+/* 由選中主題提供次分類、焦點與工具列的語意色。 */
+
+/* 主題卡：每張卡保有獨立色彩，選取狀態以實心色明確區分。 */
+.edition-b .faqp .fpcats{
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  grid-auto-rows:1fr;
+  gap:16px;
+  margin-bottom:22px;
+}
+.edition-b .faqp .fpc{
+  position:relative;
+  overflow:hidden;
+  min-height:166px;
+  height:100%;
+  padding:24px 20px 20px;
+  gap:18px;
+  border:2px solid rgba(36,103,109,.10);
+  border-radius:30px;
+  background:#f6f0fa;
+  box-shadow:0 18px 34px -28px rgba(62,42,70,.38);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background-color .22s ease;
+}
+.edition-b .faqp .fpc::before{
+  content:"";
+  position:absolute;
+  top:-58px;
+  right:-48px;
+  width:140px;
+  height:140px;
+  border:22px solid rgba(47,127,134,.09);
+  border-radius:50%;
+}
+.edition-b .faqp .fpc.k1{background:#fff0eb;border-color:rgba(224,102,79,.16)}
+.edition-b .faqp .fpc.k1::before{border-color:rgba(224,102,79,.12)}
+.edition-b .faqp .fpc.k2{background:#edf6fc;border-color:rgba(47,134,201,.16)}
+.edition-b .faqp .fpc.k2::before{border-color:rgba(47,134,201,.12)}
+.edition-b .faqp .fpc.k3{background:#eaf7f4;border-color:rgba(31,154,138,.16)}
+.edition-b .faqp .fpc.k3::before{border-color:rgba(31,154,138,.12)}
+.edition-b .faqp .fpc.k4{background:#fff6df;border-color:rgba(224,154,18,.18)}
+.edition-b .faqp .fpc.k4::before{border-color:rgba(224,154,18,.14)}
+.edition-b .faqp .fpc .fpi{
+  position:relative;
+  z-index:1;
+  width:60px;
+  height:60px;
+  min-width:60px;
+  max-width:60px;
+  background:#2F7F86;
+  color:#fff;
+  box-shadow:0 12px 22px -14px rgba(36,103,109,.5);
+}
+.edition-b .faqp .fpc.k1 .fpi{background:#e0664f;color:#fff}
+.edition-b .faqp .fpc.k2 .fpi{background:#2f86c9;color:#fff}
+.edition-b .faqp .fpc.k3 .fpi{background:#1f9a8a;color:#fff}
+.edition-b .faqp .fpc.k4 .fpi{background:#e09a12;color:#fff}
+.edition-b .faqp .fpc .fpt{
+  position:relative;
+  z-index:1;
+  gap:5px;
+  width:100%;
+}
+.edition-b .faqp .fpc .fpt b{font-size:18px;line-height:1.4}
+.edition-b .faqp .fpc .fpt em{font-size:15px;line-height:1.45;white-space:normal}
+.edition-b .faqp .fpc[aria-pressed="true"]{
+  color:#fff;
+  border-color:#24676d;
+  background:#24676d;
+  box-shadow:0 0 0 4px rgba(36,103,109,.14),0 24px 36px -22px rgba(36,103,109,.65);
+  transform:translateY(-4px);
+}
+.edition-b .faqp .fpc.k1[aria-pressed="true"]{border-color:#c84f3a;background:#c84f3a;box-shadow:0 0 0 4px rgba(200,79,58,.14),0 24px 36px -22px rgba(200,79,58,.58)}
+.edition-b .faqp .fpc.k2[aria-pressed="true"]{border-color:#2779b8;background:#2779b8;box-shadow:0 0 0 4px rgba(39,121,184,.14),0 24px 36px -22px rgba(39,121,184,.58)}
+.edition-b .faqp .fpc.k3[aria-pressed="true"]{border-color:#167d70;background:#167d70;box-shadow:0 0 0 4px rgba(22,125,112,.14),0 24px 36px -22px rgba(22,125,112,.58)}
+.edition-b .faqp .fpc.k4[aria-pressed="true"]{border-color:#9a6700;background:#9a6700;box-shadow:0 0 0 4px rgba(154,103,0,.14),0 24px 36px -22px rgba(154,103,0,.54)}
+.edition-b .faqp .fpc[aria-pressed="true"]::before{border-color:rgba(255,255,255,.16)}
+.edition-b .faqp .fpc[aria-pressed="true"] .fpi{background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.edition-b .faqp .fpc[aria-pressed="true"] .fpt em{opacity:.92}
+
+/* 次分類膠囊。 */
+.edition-b .faqp .fpsubw{
+  padding:20px 22px;
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:28px;
+  background:rgba(255,255,255,.68);
+  box-shadow:0 20px 40px -34px rgba(74,52,44,.38),inset 0 1px 0 #fff;
+  backdrop-filter:blur(18px) saturate(1.2);
+  -webkit-backdrop-filter:blur(18px) saturate(1.2);
+}
+.edition-b .faqp .fpsubw .fph2{margin-bottom:14px;color:var(--faq-theme);font-size:18px}
+.edition-b .faqp .fpsubw .fpunit{font-size:15px}
+.edition-b .faqp .fpsubs{gap:10px}
+.edition-b .faqp .fpsubs button{
+  min-height:46px;
+  padding:6px 9px 6px 16px;
+  border:1px solid rgba(var(--faq-theme-rgb),.18);
+  background:var(--faq-theme-soft);
+  color:#39313c;
+  font-size:16px;
+  transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease;
+}
+.edition-b .faqp .fpsubs button span{
+  display:grid;
+  min-width:28px;
+  height:28px;
+  padding:0 6px;
+  place-items:center;
+  border-radius:999px;
+  background:rgba(var(--faq-theme-rgb),.12);
+  color:var(--faq-theme);
+  font-size:15px;
+  opacity:1;
+}
+.edition-b .faqp .fpsubs button[aria-pressed="true"]{
+  border-color:var(--faq-theme);
+  background:var(--faq-theme);
+  color:#fff;
+  box-shadow:0 10px 20px -14px rgba(var(--faq-theme-rgb),.72);
+}
+.edition-b .faqp .fpsubs button[aria-pressed="true"] span{background:rgba(255,255,255,.22);color:#fff}
+
+/* 搜尋與業務單位組成同高霧玻璃工具列。 */
+.edition-b .faqp .fptop{
+  gap:12px;
+  margin:2px 0 18px;
+  padding:12px;
+  border:1px solid rgba(255,255,255,.92);
+  border-radius:30px;
+  background:rgba(255,255,255,.62);
+  box-shadow:0 22px 46px -34px rgba(74,52,44,.45),inset 0 1px 0 #fff;
+  backdrop-filter:blur(20px) saturate(1.25);
+  -webkit-backdrop-filter:blur(20px) saturate(1.25);
+}
+.edition-b .faqp .fpmain,
+.edition-b .faqp .fptop,
+.edition-b .faqp .fptop .fpsearch,
+.edition-b .faqp .fplist,
+.edition-b .faqp .fpi1,
+.edition-b .faqp .fpi1 summary,
+.edition-b .faqp .fpqw{min-width:0;max-width:100%}
+.edition-b .faqp .fpsearch svg{left:20px;color:var(--faq-theme);opacity:.9}
+.edition-b .faqp .fpsearch input,
+.edition-b .faqp .fpunitsel{
+  min-height:58px;
+  border:1px solid rgba(var(--faq-theme-rgb),.17);
+  background:rgba(255,255,255,.88);
+  box-shadow:0 8px 20px -20px rgba(42,34,48,.5);
+}
+.edition-b .faqp .fpsearch input{padding-left:54px;font-size:17px}
+.edition-b .faqp .fpunitsel{height:58px}
+.edition-b .faqp .fpunitsel label{font-size:15px;color:var(--faq-theme);border-color:rgba(var(--faq-theme-rgb),.16)}
+.edition-b .faqp .fpunitsel select{min-height:56px;font-size:17px}
+.edition-b .faqp .fpsearch input:focus,
+.edition-b .faqp .fpunitsel:focus-within{outline:3px solid var(--faq-theme);outline-offset:2px}
+
+/* 結果工具列與聊天式問答。 */
+.edition-b .faqp .fpbar{margin-bottom:18px;padding:0 4px}
+.edition-b .faqp .fpcount{font-size:17px;color:#443a48}
+.edition-b .faqp .fpcount b{color:var(--faq-theme);font-size:18px}
+.edition-b .faqp .fpsort{gap:6px;padding:5px;background:#e8f2f2}
+.edition-b .faqp .fpsort button{min-height:44px;padding:0 18px;font-size:15px}
+.edition-b .faqp .fpsort button[aria-pressed="true"]{background:#24676d;color:#fff;box-shadow:0 8px 16px -12px rgba(36,103,109,.75)}
+.edition-b .faqp .fplist{gap:22px}
+.edition-b .faqp .fpi1{
+  overflow:visible;
+  border:0;
+  border-radius:0;
+  background:transparent;
+}
+.edition-b .faqp .fpi1 summary{
+  position:relative;
+  gap:16px;
+  min-height:76px;
+  padding:20px 24px;
+  border:1px solid rgba(36,103,109,.10);
+  border-radius:30px 30px 30px 8px;
+  background:#fff;
+  box-shadow:0 18px 34px -30px rgba(74,52,44,.48);
+  font-size:18px;
+  line-height:1.6;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.edition-b .faqp .fpi1 summary::after{
+  display:block!important;
+  content:""!important;
+  position:absolute;
+  right:24px;
+  top:28px;
+  width:10px;
+  height:10px;
+  border-right:2px solid #766b79;
+  border-bottom:2px solid #766b79;
+  transform:rotate(45deg);
+  transition:transform .2s ease;
+}
+.edition-b .faqp .fpi1[open] summary::after{transform:translateY(5px) rotate(225deg)}
+.edition-b .faqp .fpq{
+  width:40px;
+  height:40px;
+  min-width:40px;
+  margin-top:0;
+  font-size:17px;
+  box-shadow:0 9px 18px -12px currentColor;
+}
+.edition-b .faqp .fpqw{padding-right:34px;gap:10px}
+.edition-b .faqp .fpqt{color:#302735;font-weight:800}
+.edition-b .faqp .fpmeta{gap:7px 15px;color:#675c6a;font-size:15px;line-height:1.55}
+.edition-b .faqp .fptag{min-height:30px;padding:0 13px}
+.edition-b .faqp .fpans{
+  position:relative;
+  margin:14px 24px 0 70px;
+  padding:22px 24px 20px 62px;
+  border:1px solid rgba(var(--faq-theme-rgb),.10);
+  border-radius:30px 30px 8px 30px;
+  background:linear-gradient(135deg,var(--faq-theme-soft),#fffaf4);
+  box-shadow:0 16px 30px -28px rgba(var(--faq-theme-rgb),.55);
+  color:#443a48;
+  font-size:17px;
+  line-height:1.8;
+  animation:faq-b2-answer-in .25s ease-out both;
+}
+.edition-b .faqp .fpans::before{
+  content:"勞";
+  position:absolute;
+  top:20px;
+  left:18px;
+  display:grid;
+  width:34px;
+  height:34px;
+  place-items:center;
+  border-radius:50%;
+  background:var(--faq-theme);
+  color:#fff;
+  font-size:16px;
+  font-weight:800;
+  box-shadow:0 9px 18px -12px rgba(var(--faq-theme-rgb),.75);
+}
+.edition-b .faqp .fpans p{margin-bottom:10px}
+.edition-b .faqp .fpfull{min-height:44px;align-items:center;color:#24676d;font-size:17px}
+.edition-b .faqp .fpnote{margin:20px 4px 0;color:#6b6670;font-size:15px}
+.edition-b .faqp .fpempty{font-size:17px;background:#fff;border-color:rgba(var(--faq-theme-rgb),.35)}
+
+@media (hover:hover){
+  .edition-b .faqp .fpc:hover{transform:translateY(-5px);box-shadow:0 24px 38px -25px rgba(62,42,70,.44)}
+  .edition-b .faqp .fpc[aria-pressed="true"]:hover{transform:translateY(-6px)}
+  .edition-b .faqp .fpsubs button:hover{transform:translateY(-2px)}
+  .edition-b .faqp .fpi1 summary:hover{transform:translateY(-2px);border-color:rgba(var(--faq-theme-rgb),.24);box-shadow:0 22px 38px -28px rgba(74,52,44,.55)}
+}
+
+@keyframes faq-b2-answer-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+@media (max-width:1100px){
+  .edition-b .faqp>.wrap::before{right:-10px;width:420px;opacity:.86}
+  .edition-b .faqp .fpcats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .edition-b .faqp .fpc{min-height:148px}
+}
+
+@media (max-width:760px){
+  .edition-b .faqp{padding-bottom:56px;background:linear-gradient(180deg,#fffaf2 0,#faf6f0 330px,#fffdf9 100%)}
+  .edition-b .faqp::before{height:258px}
+  .edition-b .faqp::after{top:28px;left:auto;right:38px;width:92px;box-shadow:0 0 0 13px rgba(224,154,18,.09),0 0 0 29px rgba(47,127,134,.07)}
+  .edition-b .faqp>.wrap{padding-top:24px}
+  .edition-b .faqp>.wrap::before{display:none}
+  .edition-b .faqp .crumb,
+  .edition-b .faqp h1,
+  .edition-b .faqp .lead{max-width:100%}
+  .edition-b .faqp .crumb{margin-bottom:18px;padding-right:90px;flex-wrap:wrap;gap:6px 8px}
+  .edition-b .faqp h1{font-size:36px;padding-right:70px}
+  .edition-b .faqp h1::after{width:66px;height:7px;margin-top:12px}
+  .edition-b .faqp .lead{max-width:310px;font-size:17px;line-height:1.65}
+  .edition-b .faqp #faqp{margin-top:58px}
+  .edition-b .faqp .fpcats{display:grid;grid-template-columns:1fr;grid-auto-rows:1fr;gap:10px;margin:0 0 16px;padding:0;overflow:visible}
+  .edition-b .faqp .fpc{
+    width:100%;
+    min-height:98px;
+    padding:14px 16px;
+    flex-direction:row;
+    align-items:center;
+    gap:14px;
+    border-radius:24px;
+  }
+  .edition-b .faqp .fpc::before{top:-72px;right:-35px}
+  .edition-b .faqp .fpc .fpi{width:52px;height:52px;min-width:52px;max-width:52px}
+  .edition-b .faqp .fpc .fpt b{font-size:17px;white-space:normal}
+  .edition-b .faqp .fpc .fpt em{display:block;font-size:15px;white-space:nowrap}
+  .edition-b .faqp .fpc[aria-pressed="true"]{transform:none}
+  .edition-b .faqp .fpsubw{padding:17px 14px;border-radius:24px}
+  .edition-b .faqp .fpsubw .fph2{padding:0 2px}
+  .edition-b .faqp .fpsubs{flex-wrap:wrap;overflow:visible;padding-bottom:0}
+  .edition-b .faqp .fpsubs button{flex:0 1 auto;white-space:normal}
+  .edition-b .faqp .fptop{display:grid;grid-template-columns:1fr;padding:10px;border-radius:24px}
+  .edition-b .faqp .fptop .fpsearch,
+  .edition-b .faqp .fpsearch input{width:100%;min-width:0;max-width:100%}
+  .edition-b .faqp .fpunitsel{width:100%;padding-left:16px}
+  .edition-b .faqp .fpunitsel select{min-width:0;max-width:100%;width:100%;padding-left:10px}
+  .edition-b .faqp .fpbar{align-items:flex-start}
+  .edition-b .faqp .fpsort{width:100%}
+  .edition-b .faqp .fpsort button{flex:1;padding:0 10px}
+  .edition-b .faqp .fplist{gap:18px}
+  .edition-b .faqp .fpi1 summary{gap:12px;min-height:70px;padding:17px 16px;border-radius:24px 24px 24px 7px;font-size:17px}
+  .edition-b .faqp .fpi1 summary::after{right:18px;top:27px}
+  .edition-b .faqp .fpq{width:36px;height:36px;min-width:36px;font-size:16px}
+  .edition-b .faqp .fpqw{padding-right:24px}
+  .edition-b .faqp .fpmeta{gap:6px 10px}
+  .edition-b .faqp .fpans{margin:10px 0 0 18px;padding:58px 18px 18px;border-radius:24px 24px 7px 24px}
+  .edition-b .faqp .fpans::before{top:16px;left:16px}
+}
+
+@media (max-width:410px){
+  .edition-b .faqp .crumb{padding-right:54px}
+  .edition-b .faqp h1{padding-right:44px}
+  .edition-b .faqp .fpc .fpt em{letter-spacing:-.04em}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .edition-b .faqp .fpc,
+  .edition-b .faqp .fpsubs button,
+  .edition-b .faqp .fpi1 summary,
+  .edition-b .faqp .fpi1 summary::after{transition:none}
+  .edition-b .faqp .fpans{animation:none}
+}
+
+/* Claude q31：收斂版——單一主色、拿掉卡片圓環／彩虹線／散點，單位與則數各一行不折行 */
+.edition-b .faqp,
+.edition-b .faqp:has(.fpc[aria-pressed="true"]){--faq-theme:#24676d;--faq-theme-soft:#e6f2f2;--faq-theme-rgb:36,103,109}
+.edition-b .faqp .fpi1 .fpans{--faq-theme:#24676d;--faq-theme-soft:#eef6f6;--faq-theme-rgb:36,103,109}
+.edition-b .faqp::before{background:linear-gradient(112deg,#fff6ee 0%,#f0f7f6 60%,#fbf8f4 100%)}
+.edition-b .faqp::after{border-color:rgba(36,103,109,.18);box-shadow:0 0 0 20px rgba(36,103,109,.05),0 0 0 42px rgba(36,103,109,.03)}
+.edition-b .faqp h1::after{display:none}
+.edition-b .faqp .fpc::before{display:none}
+.edition-b .faqp .fpc,.edition-b .faqp .fpc.k1,.edition-b .faqp .fpc.k2,.edition-b .faqp .fpc.k3,.edition-b .faqp .fpc.k4{background:#fff;border-color:rgba(36,103,109,.12)}
+.edition-b .faqp .fpc .fpi,.edition-b .faqp .fpc.k1 .fpi,.edition-b .faqp .fpc.k2 .fpi,.edition-b .faqp .fpc.k3 .fpi,.edition-b .faqp .fpc.k4 .fpi{background:#e6f2f2;color:#24676d;box-shadow:none}
+.edition-b .faqp .fpc:hover{border-color:rgba(36,103,109,.35)}
+.edition-b .faqp .fpc[aria-pressed="true"],.edition-b .faqp .fpc.k1[aria-pressed="true"],.edition-b .faqp .fpc.k2[aria-pressed="true"],.edition-b .faqp .fpc.k3[aria-pressed="true"],.edition-b .faqp .fpc.k4[aria-pressed="true"]{color:#fff;border-color:#24676d;background:#24676d;box-shadow:0 0 0 4px rgba(36,103,109,.12),0 24px 36px -22px rgba(36,103,109,.6)}
+.edition-b .faqp .fpc[aria-pressed="true"] .fpi{background:rgba(255,255,255,.18);color:#fff}
+.edition-b .faqp .fpc .fpt em{display:flex;flex-direction:column;gap:2px;white-space:nowrap}
+.edition-b .faqp .fpc .fpt em span{white-space:nowrap}
+.edition-b .faqp .fpc .fpu1 i{display:none}
+.edition-b .faqp .fpq,.edition-b .faqp .fpi1.k1 .fpq,.edition-b .faqp .fpi1.k2 .fpq,.edition-b .faqp .fpi1.k3 .fpq,.edition-b .faqp .fpi1.k4 .fpq{background:#2F7F86;color:#fff}
+.edition-b .faqp .fptag,.edition-b .faqp .fpi1.k1 .fptag,.edition-b .faqp .fpi1.k2 .fptag,.edition-b .faqp .fpi1.k3 .fptag,.edition-b .faqp .fpi1.k4 .fptag{background:#e6f2f2;color:#24676d}
+.edition-b .faqp .fpu{color:#5b5262}
+.edition-b .faqp .fpsubs button[aria-pressed="true"]{background:#24676d;border-color:#24676d;color:#fff}
+.edition-b .faqp .fpsubs button,.edition-b .faqp .fpsubs.k1 button,.edition-b .faqp .fpsubs.k2 button,.edition-b .faqp .fpsubs.k3 button,.edition-b .faqp .fpsubs.k4 button{border-color:rgba(36,103,109,.16)}
+.edition-b .faqp .fpsubs button[aria-pressed="true"],.edition-b .faqp .fpsubs.k1 button[aria-pressed="true"],.edition-b .faqp .fpsubs.k2 button[aria-pressed="true"],.edition-b .faqp .fpsubs.k3 button[aria-pressed="true"],.edition-b .faqp .fpsubs.k4 button[aria-pressed="true"]{background:#24676d;border-color:#24676d;color:#fff}
+.edition-b .faqp .fpsubs button span{background:#e6f2f2;color:#24676d}
+.edition-b .faqp .fpsubs button:not([aria-pressed="true"]){background:#fff}
+.edition-b .faqp>.wrap::before{mix-blend-mode:multiply;filter:none;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 60% 52%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 60% 52%,#000 55%,transparent 100%)}
+.edition-b .faqp::after{left:calc(50% + 30px)}
+.edition-b .faqp>.wrap::before{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(0deg,transparent 0,#000 18%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(0deg,transparent 0,#000 18%);mask-composite:intersect}
+@media (min-width:761px){.edition-b .faqp::after{left:auto;right:calc(max(4vw,16px) + 330px);top:40px}}
+.edition-b .faqp>.wrap::before{width:min(36vw,420px);height:auto;aspect-ratio:3/2;top:4px;background-size:cover;-webkit-mask-image:radial-gradient(farthest-side at 55% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(farthest-side at 55% 50%,#000 62%,transparent 100%);-webkit-mask-composite:source-over;mask-composite:add}
+@media (min-width:761px){.edition-b .faqp::after{right:calc(max(4vw,16px) + 70px);top:30px;width:200px}}
+/* Claude q117：「全部主題」卡用暖琥珀色，和各主題卡（藍綠）區隔 */
+.edition-b .faqp .fpc[data-c="all"]{background:linear-gradient(160deg,#fff8ea,#fdecc8)!important;border-color:#f0d39a!important}
+.edition-b .faqp .fpc[data-c="all"] .fpi{background:#f6dca6!important;color:#8a5a00!important}
+.edition-b .faqp .fpc[data-c="all"] .fpt b{color:#6b4500}
+.edition-b .faqp .fpc[data-c="all"] .fpt em{color:#8a6420}
+.edition-b .faqp .fpc[data-c="all"][aria-pressed="true"]{background:linear-gradient(160deg,#c98a12,#a86a00)!important;border-color:#a86a00!important;color:#fff!important;box-shadow:0 0 0 4px rgba(201,138,18,.16),0 24px 36px -22px rgba(168,106,0,.6)!important}
+.edition-b .faqp .fpc[data-c="all"][aria-pressed="true"] .fpi{background:rgba(255,255,255,.22)!important;color:#fff!important}
+.edition-b .faqp .fpc[data-c="all"][aria-pressed="true"] .fpt b,.edition-b .faqp .fpc[data-c="all"][aria-pressed="true"] .fpt em{color:#fff}

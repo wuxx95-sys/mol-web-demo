@@ -1,0 +1,68 @@
+/* B 版首屏同心圓金點提案：僅作用於 data-rg="gd" 測試頁。 */
+body.edition-b[data-rg="gd"] .hero.full7 .pics {
+  right: 0 !important;
+  width: min(560px, 43vw) !important;
+  isolation: isolate;
+}
+
+body.edition-b[data-rg="gd"] .hero.full7 .pics .rings {
+  z-index: 0;
+  overflow: visible;
+}
+
+body.edition-b[data-rg="gd"] .hero.full7 .pics .rings circle:nth-child(-n+3) {
+  fill: none !important;
+  stroke-dasharray: none !important;
+  stroke-linecap: round;
+  animation: none !important;
+  filter: drop-shadow(0 0 2px rgba(0,54,62,.5)) !important;
+}
+
+body.edition-b[data-rg="gd"] .hero.full7 .pics .rings circle:nth-child(1) {
+  stroke: rgba(255,255,255,.56) !important;
+  stroke-width: 2.15 !important;
+}
+
+body.edition-b[data-rg="gd"] .hero.full7 .pics .rings circle:nth-child(2) {
+  stroke: rgba(255,246,224,.43) !important;
+  stroke-width: 1.75 !important;
+}
+
+body.edition-b[data-rg="gd"] .hero.full7 .pics .rings circle:nth-child(3) {
+  stroke: rgba(255,255,255,.5) !important;
+  stroke-width: 1.9 !important;
+}
+
+body.edition-b[data-rg="gd"] .hero.full7 .pics .rings circle.gd {
+  display: none !important;
+  animation: none !important;
+}
+
+body.edition-b[data-rg="gd"] .hero.full7 .pics .gd79-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+body.edition-b[data-rg="gd"] .hero.full7 .pics .glass {
+  z-index: 3;
+}
+
+@media (max-width: 1100px) {
+  body.edition-b[data-rg="gd"] .hero.full7 .pics {
+    width: 100% !important;
+  }
+  body.edition-b[data-rg="gd"] .hero.full7 .pics .gd79-canvas {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.edition-b[data-rg="gd"] .hero.full7 .pics .gd79-canvas {
+    animation: none !important;
+  }
+}

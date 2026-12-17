@@ -1,0 +1,61 @@
+/* Claude q4：B 首屏改滿版深色大圖（12/9 Penny：A、B 一開始太像） */
+.edition-b .hero.full7{position:relative;min-height:min(78vh,680px);display:flex;align-items:center;padding:96px 0 110px!important;overflow:hidden;
+  background:#2a2230 url(img_new/hero_b1.jpg) center right/cover no-repeat!important;color:#fff}
+.edition-b .hero.full7::before{content:"";position:absolute;inset:0;width:auto;height:auto;filter:none;border-radius:0;z-index:0;transform:none!important;rotate:none!important;translate:none!important;animation:none!important;
+  background:linear-gradient(180deg,rgba(30,22,34,.78) 0,rgba(30,22,34,.35) 170px,transparent 260px),linear-gradient(90deg,rgba(34,26,38,.92) 0%,rgba(40,30,44,.82) 38%,rgba(48,36,50,.45) 64%,rgba(48,36,50,.12) 100%),linear-gradient(0deg,rgba(34,26,38,.55),transparent 40%)!important}
+.edition-b .hero.full7::after{display:none}
+.edition-b .hero.full7 .hgrid{position:relative;z-index:2;display:block!important;width:100%}
+.edition-b .hero.full7 .hl{max-width:min(680px,52vw)}
+.edition-b .hero.full7 h1{color:#fff;font-size:54px!important;line-height:1.15;margin-bottom:30px;text-shadow:0 4px 24px rgba(0,0,0,.25)}
+.edition-b .hero.full7 .sbig{background:#fff;box-shadow:0 30px 60px -24px rgba(0,0,0,.55)}
+.edition-b .hero.full7 .hot{color:#f4dccd}
+.edition-b .hero.full7 .hot a{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.edition-b .hero.full7 .quick a{background:rgba(255,255,255,.12)!important;color:#fff!important;border:1px solid rgba(255,255,255,.3)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.edition-b .hero.full7 .quick a:hover{background:rgba(255,255,255,.22)!important}
+/* 同心圓環帶回來：白色細線圓環＋珊瑚虛線軌道緩慢旋轉＋柔光球，數據卡掛在圓環上 */
+.edition-b .hero.full7 .pics{position:absolute!important;right:max(-60px,calc(50% - 760px));top:50%;translate:0 -42%;width:min(600px,44vw)!important;max-width:none!important;height:auto!important;aspect-ratio:1!important;margin:0!important;display:block!important;z-index:1}
+.edition-b .hero.full7 .pics .ph{display:none!important}
+.edition-b .hero.full7 .pics .rings{position:absolute;inset:0;width:100%;height:100%;fill:none}
+.edition-b .hero.full7 .pics .rings circle{stroke-width:1.5!important}
+.edition-b .hero.full7 .pics .rings circle:nth-child(1){stroke:rgba(255,255,255,.28)!important}
+.edition-b .hero.full7 .pics .rings circle:nth-child(2){stroke:rgba(255,180,155,.75)!important;stroke-width:2.5!important;stroke-dasharray:2 14;stroke-linecap:round;transform-origin:300px 300px}
+.edition-b .hero.full7 .pics .rings circle:nth-child(3){stroke:rgba(255,255,255,.45)!important;fill:rgba(255,255,255,.04)!important}
+@media (prefers-reduced-motion:no-preference){.edition-b .hero.full7 .pics .rings circle:nth-child(2){animation:ringSpin 60s linear infinite}}
+@keyframes ringSpin{to{rotate:360deg}}
+.edition-b .hero.full7 .pics .orb{display:block!important;opacity:.85;filter:saturate(1.1)}
+.edition-b .hero.full7 .pics .orb.o1{width:48px;height:48px;right:auto;left:70px;top:90px}
+.edition-b .hero.full7 .pics .orb.o2{width:40px;height:40px;left:auto;right:120px;bottom:70px;background:radial-gradient(circle at 32% 28%,#fff 0,#ffe3d8 25%,#f39c80 100%)}
+.edition-b .hero.full7 .pics .orb.o3{width:64px;height:64px;right:auto;left:150px;bottom:auto;top:230px}
+.edition-b .hero.full7 .glass{position:absolute!important;translate:none!important;transform:none!important;display:flex;flex-direction:column;gap:2px;padding:16px 22px;min-width:150px;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 20px 40px -20px rgba(0,0,0,.6);border-radius:20px}
+.edition-b .hero.full7 .glass.g1{left:40px;top:auto;bottom:120px;right:auto}
+.edition-b .hero.full7 .glass.g2{right:60px;left:auto;top:40px;bottom:auto}
+.edition-b .hero.full7 .glass span{font-size:15px;color:#ffd9cc;font-weight:700}
+.edition-b .hero.full7 .glass b{font-size:34px;line-height:1.1;color:#fff}
+.edition-b .hero.full7 .glass b small{font-size:17px}
+.edition-b .hero.full7 .glass em{font-style:normal;font-size:15px;color:#f4dccd}
+
+/* 頁首透明疊在大圖上（捲過首屏後變回白底） */
+.edition-b .util,.edition-b header.site{transition:background .3s,color .3s,border-color .3s}
+.edition-b.over7 .util{position:relative;z-index:101;background:transparent;border-bottom-color:rgba(255,255,255,.18)}
+.edition-b.over7 .util a,.edition-b.over7 .util .fs{color:rgba(255,255,255,.85)}
+.edition-b.over7 .util .fs button{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.35)}
+.edition-b.over7 .util .fs button[aria-pressed=true]{background:#fff;color:#2a2230}
+.edition-b.over7 header.site{background:transparent!important;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none!important}
+.edition-b.over7 header.site nav.main a{color:#fff}
+.edition-b.over7 header.site nav.main a:hover{color:#ffd9cc}
+.edition-b.over7 header.site .icobtn{color:#fff;border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.08)}
+.edition-b.over7 header.site .logo img{filter:brightness(0) invert(1)}
+.edition-b .hero.full7{margin-top:calc(var(--hd7,0px) * -1);padding-top:calc(var(--hd7,0px) + 80px)!important}
+@media (max-width:1100px){
+  .edition-b .hero.full7 .pics{position:relative!important;right:auto;top:auto;translate:none;width:100%!important;height:auto!important;aspect-ratio:auto!important;display:flex!important;gap:12px;margin-top:28px!important}
+  .edition-b .hero.full7 .pics .rings,.edition-b .hero.full7 .pics .orb{display:none!important}
+  .edition-b .hero.full7 .glass{position:static!important;flex:1}
+}
+@media (max-width:760px){
+  .edition-b .hero.full7{min-height:0;padding:calc(var(--hd7,0px) + 32px) 0 40px!important;background-position:70% center!important}
+  .edition-b .hero.full7::before{background:linear-gradient(180deg,rgba(34,26,38,.88),rgba(40,30,44,.78))!important}
+  .edition-b .hero.full7 h1{font-size:34px!important}
+  .edition-b .hero.full7 .glass{min-width:0;flex:1}
+}
+
+@media (max-width:1100px){.edition-b .hero.full7 .hl{max-width:none}}

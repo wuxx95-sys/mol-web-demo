@@ -1,0 +1,23 @@
+/* Claude q5：提案切換列改成右下角浮動膠囊，不占頁首一整條（12/9 Penny） */
+.pbar{position:fixed!important;top:auto!important;left:auto!important;right:18px;bottom:18px;z-index:400;background:rgba(28,31,58,.88)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;box-shadow:0 16px 36px -12px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18)}
+.pbar .wrap{max-width:none!important;width:auto!important;min-height:0!important;padding:6px!important;gap:6px!important;flex-wrap:nowrap!important}
+.pbar b{display:none}
+.pbar a,.pbar button{padding:6px 14px!important;white-space:nowrap;font-size:15px}
+.pbar a[aria-current]{background:#fff!important;color:#1c1f3a!important}
+header.site{top:0!important}
+@media (max-width:760px){
+  .pbar{position:fixed!important;right:10px;left:10px;bottom:10px;border-radius:20px}
+  .pbar .wrap{flex-wrap:wrap!important;justify-content:center}
+}
+body:has(.ck.on) .pbar{bottom:calc(var(--ckh,170px) + 14px)}
+/* q6：膠囊只留 提案說明／A／B，手機預覽與 Cookie 收進「⋯」 */
+.pbar:not(.more) [data-mobile],.pbar:not(.more) .ck-reset{display:none!important}
+.pbar .more7{min-width:40px;font-size:18px!important;line-height:1;padding:6px 12px!important;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;cursor:pointer}
+.pbar.more .more7{background:rgba(255,255,255,.18)}
+/* 切換膠囊：往下捲時收起，往上捲或停在頂端／底部時出現 */
+.pbar{transition:translate .35s ease,opacity .35s}
+.pbar.hide7{translate:0 140%;opacity:0}
+footer.site{padding-bottom:96px!important}
+
+/* Claude q44：提案切換膠囊移到左下角（桌機） */
+@media (min-width:761px){.pbar{right:auto!important;left:18px!important}}

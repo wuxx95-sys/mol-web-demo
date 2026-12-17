@@ -1,0 +1,11 @@
+/* Claude q51：所屬機關卡片改用各機關標誌（取自各機關官網 logo） */
+html body .orgs a .ic,html body #biz .orgs a:nth-of-type(n) .ic{width:64px!important;height:64px!important;min-width:64px;flex:none;border-radius:50%!important;border:1px solid #e6eaf3!important;background-color:#fff!important;background-position:center!important;background-size:84%!important;background-repeat:no-repeat!important;box-shadow:0 8px 18px -12px rgba(28,31,58,.45)!important;padding:0!important}
+html body .orgs a .ic>*{display:none!important}
+html body .orgs a:nth-of-type(1) .ic,html body #biz .orgs a:nth-of-type(1) .ic{background-image:url(org_logo/wda_mark.png)!important}
+html body .orgs a:nth-of-type(2) .ic,html body #biz .orgs a:nth-of-type(2) .ic{background-image:url(org_logo/osha_mark.png)!important}
+html body .orgs a:nth-of-type(3) .ic,html body #biz .orgs a:nth-of-type(3) .ic{background-image:url(org_logo/bli_mark.svg)!important;background-size:88%!important}
+html body .orgs a:nth-of-type(4) .ic,html body #biz .orgs a:nth-of-type(4) .ic{background-image:url(org_logo/blf_mark.png)!important}
+html body .orgs a:nth-of-type(5) .ic,html body #biz .orgs a:nth-of-type(5) .ic{background-image:url(org_logo/ilosh_mark.png)!important}
+@media(max-width:760px){html body .orgs a .ic,html body #biz .orgs a:nth-of-type(n) .ic{width:48px!important;height:48px!important;min-width:48px}}
+/* Claude q56：勞安所標誌本身是圓球，原圖四邊被切，改用圓形裁好的 ilosh_mark_c.png 縮小置中 */
+html body .orgs a:nth-of-type(5) .ic,html body #biz .orgs a:nth-of-type(5) .ic{background-image:url(org_logo/ilosh_mark_c.png)!important;background-size:80%!important}

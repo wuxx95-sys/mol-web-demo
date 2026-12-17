@@ -1,0 +1,136 @@
+/* 第六輪修正（Penny 12/8 回饋）：小螢幕釘住區塊被蓋、選單折行、A 版去方正化 */
+
+/* ---------- 共用：主選單不可折行 ---------- */
+nav.main a{white-space:nowrap}
+@media (max-width:1360px) and (min-width:1101px){
+  nav.main ul{gap:0}
+  nav.main a{padding:0 9px}
+  .edition-a header.site .logo img,.edition-b header.site .logo img{max-height:52px}
+}
+
+/* ---------- A：新聞年表在矮螢幕也要放得下 ---------- */
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){
+  .edition-a .news.timeline-ready>.wrap{top:84px;height:calc(100vh - 88px);padding-top:30px;padding-bottom:12px}
+  .edition-a .news.timeline-ready .nctl{margin-top:14px;padding-top:6px;position:relative;z-index:2}
+  .edition-a .news.timeline-ready .track::after{bottom:14px}
+  .edition-a .news.timeline-ready .colhd{margin-bottom:6px;flex:none;position:relative;z-index:5;background:transparent}
+  .edition-a .news.timeline-ready [role=tabpanel]:not([hidden]){align-items:stretch;min-height:0}
+  .edition-a .news.timeline-ready [role=tabpanel]>.car{display:flex;flex-direction:column;min-height:0}
+  .edition-a .news.timeline-ready .track{flex:1;min-height:0;align-items:stretch;padding-top:8px;padding-bottom:40px}
+  .edition-a .news.timeline-ready .card{min-height:0;display:flex;flex-direction:column}
+  .edition-a .news.timeline-ready .card .pic{height:clamp(110px,24vh,230px);aspect-ratio:auto;flex:none}
+  .edition-a .news.timeline-ready .card .pic img{height:100%}
+  .edition-a .news.timeline-ready .track>article{flex-basis:min(400px,30vw)}
+}
+
+/* ---------- B：人生旅程釘住區塊在矮螢幕也要放得下 ---------- */
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){
+  .edition-b #life.journey-sticky>.wrap{top:84px;height:calc(100vh - 88px);padding-top:22px;padding-bottom:12px}
+  .edition-b #life.journey-sticky .jpan:not([hidden]){display:grid;flex:1;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:32px;padding:18px}
+  .edition-b #life.journey-sticky .jpic{height:100%;max-height:none;min-height:0;border-radius:14px;overflow:hidden}
+  .edition-b #life.journey-sticky .jpic img{width:100%;height:100%;object-fit:cover}
+  .edition-b #life.journey-sticky .jpan h3{font-size:28px;margin-bottom:14px}
+  .edition-b #life.journey-sticky .jpan ul{gap:10px}
+}
+/* 熱門推薦與示意說明移到釘住框外（由 fix6.js 搬移） */
+.edition-b .after-journey-band{padding-top:8px!important;padding-bottom:40px!important;background:inherit}
+.edition-b .recB .pills{padding-block:6px}
+/* 只有一兩題時，泡泡放大填滿右側 */
+.edition-b .jpan li{max-width:100%}
+.edition-b .jpan li a{font-size:18px;padding:16px 20px}
+.edition-b .jpan ul:has(> li:only-child) li a,.edition-b .jpan ul:has(> li:nth-child(2):last-child) li a{font-size:20px;padding:20px 24px}
+
+/* ---------- A：去方正化（IBM 只借秩序感） ---------- */
+.edition-a{--rA:16px}
+.edition-a .hero{background:radial-gradient(1200px 420px at 85% -10%,rgba(230,168,23,.16),transparent 60%),linear-gradient(180deg,#eef2fb 0,#fff 85%)}
+.edition-a .hero .car,.edition-a .hero .slide,.edition-a .hero .track,.edition-a .hero img{border-radius:var(--rA)}
+.edition-a .hero .chips{border-radius:0 0 var(--rA) var(--rA);overflow:hidden}
+.edition-a .card,.edition-a .feat,.edition-a .bizA,.edition-a .statA .main,.edition-a .statA .sm,.edition-a .orgs a,.edition-a .board li{border-radius:var(--rA)!important;border-color:#e3e8f3!important;box-shadow:0 14px 34px -22px rgba(28,47,107,.45)!important;overflow:hidden}
+.edition-a .card:hover,.edition-a .feat:hover,.edition-a .orgs a:hover{transform:translateY(-4px)!important;box-shadow:0 24px 44px -24px rgba(28,47,107,.55)!important;background:#fff!important}
+.edition-a .card .pic,.edition-a .fpic{border-radius:0}
+.edition-a .tag,.edition-a .tA{border-radius:999px!important;padding-inline:12px}
+/* 區塊標題：藍色粗直條改成圓角色塊＋金色短底線 */
+.edition-a .colhd{border-bottom:0!important}
+.edition-a .colhd h2.sec{position:relative;padding-bottom:12px}
+.edition-a .colhd h2.sec::after{content:"";position:absolute;left:0;bottom:0;width:56px;height:5px;border-radius:5px;background:var(--gold)}
+.edition-a .eyebrow{display:inline-block;margin-bottom:8px;margin-right:12px;padding:3px 12px;border-radius:999px;background:#e8eefb;color:var(--blue)!important;letter-spacing:.18em;font-size:15px}
+.edition-a .band-blue .eyebrow{background:rgba(255,255,255,.14);color:#ffd877!important}
+/* 頁籤改成膠囊 */
+.edition-a [role=tablist]:not([aria-orientation=vertical]){gap:8px;border:0!important;background:#eef2fb;padding:6px;border-radius:999px;width:max-content;max-width:100%}
+.edition-a [role=tablist]:not([aria-orientation=vertical]) [role=tab]{border:0!important;border-radius:999px!important;min-height:48px;padding:0 20px}
+.edition-a [role=tablist]:not([aria-orientation=vertical]) [role=tab][aria-selected=true]{background:var(--blue)!important;color:#fff!important;box-shadow:0 8px 18px -10px rgba(43,76,155,.8)}
+.edition-a [role=tablist]:not([aria-orientation=vertical]) [role=tab][aria-selected=true]::after{display:none}
+/* 業務專區直列頁籤 */
+.edition-a .bizA [role=tab]{border-radius:12px!important;margin:4px 8px}
+.edition-a .bizA [role=tab][aria-selected=true]{background:var(--blue)!important;color:#fff!important}
+/* 按鈕、搜尋 */
+.edition-a .btn,.edition-a .sbig button,.edition-a .tkp,.edition-a .mlink.btn{border-radius:999px!important}
+.edition-a .search,.edition-a .scard,.edition-a .hero form{border-radius:var(--rA)}
+.edition-a .hero input[type=search]{border-radius:999px!important;border:1px solid #d5ddef!important;padding-inline:22px!important;background:#f6f8fd!important}
+.edition-a .hero form button{border-radius:999px!important}
+/* 熱門推薦藍帶：清單改成圓角白卡格 */
+.edition-a .band-blue{background:linear-gradient(135deg,#2b4c9b 0,#1f3c86 60%,#2b4c9b 100%)!important;position:relative;overflow:hidden}
+.edition-a .band-blue::before{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(230,168,23,.28),transparent 65%);pointer-events:none}
+.edition-a .band-blue .idx{border:0!important;gap:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.edition-a .band-blue .idx li{border:0!important}
+.edition-a .band-blue .idx a{border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.edition-a .band-blue .idx a:hover{background:rgba(255,255,255,.16)!important;transform:translateY(-2px)}
+/* 統計卡、FAQ、所屬機關 */
+.edition-a .faq li,.edition-a .qlist li{border-radius:12px}
+.edition-a .faqcats button{border-radius:999px!important}
+.edition-a .orgs a .ic,.edition-a .orgs a svg{border-radius:12px}
+.edition-a .tickA{border-radius:0}
+@media (max-width:760px){
+  .edition-a .band-blue .idx{grid-template-columns:1fr}
+  .edition-a [role=tablist]:not([aria-orientation=vertical]){width:100%;overflow-x:auto}
+}
+
+/* Claude fix6b：A 輪播鈕改正圓 */
+.edition-a .nctl .round{width:52px;height:52px;min-width:52px;max-width:52px;flex:none;border-radius:50%!important;display:inline-flex;align-items:center;justify-content:center;background:#fff;box-shadow:0 6px 16px rgba(15,40,100,.12)}
+.edition-a .news .colhd{border-left:0!important}
+
+/* Claude fix6c：首屏輪播控制列、熱門關鍵字、跑馬燈也去方正 */
+.edition-a .hero .hbar{border:0!important;background:#fff;border-radius:0 0 var(--rA,16px) var(--rA,16px);box-shadow:0 14px 30px rgba(15,40,100,.10);padding:10px 14px;gap:10px}
+.edition-a .hero .hbar .chips{gap:8px;border:0!important}
+.edition-a .hero .hbar .dot{border:0!important;border-radius:999px!important;background:#eef2fb;padding:10px 18px;color:var(--ink)}
+.edition-a .hero .hbar .dot[aria-current="true"],.edition-a .hero .hbar .dot.on,.edition-a .hero .hbar .dot[aria-selected="true"]{background:var(--blue);color:#fff}
+.edition-a .hero .hbar .pause{border-radius:999px!important;border:1px solid #cfd8ee!important;background:#fff}
+.edition-a .hero .round,.edition-a .tickA button{width:52px;height:52px;min-width:52px;max-width:52px;flex:none;border-radius:50%!important;display:inline-flex;align-items:center;justify-content:center;background:#fff}
+.edition-a .tickA button{width:auto;max-width:none;padding:0 18px;border-radius:999px!important;background:transparent;color:#fff}
+.edition-a .find .hot a{border-radius:999px!important;background:#eef2fb;padding:6px 14px}
+.edition-a .tickA{border-radius:var(--rA,16px);margin-left:auto;margin-right:auto;max-width:1248px;overflow:hidden;box-shadow:0 18px 40px rgba(15,40,100,.18);background:linear-gradient(120deg,#1d3a7e,#2a4fa8)}
+.edition-a .tickA .k,.edition-a .tickA .v{color:#fff!important}
+.edition-a .tickA .dl{border-radius:999px}
+@media (min-width:761px) and (prefers-reduced-motion:no-preference) and (max-height:820px){
+  .edition-a .news.timeline-ready .card .pic{height:clamp(90px,17vh,230px)}
+  .edition-a .news.timeline-ready .colhd{margin-bottom:0}
+}
+@media (max-width:1300px){.edition-a .tickA{margin-left:16px;margin-right:16px}}
+@media (max-width:760px){
+  .edition-a [role=tablist]:not([aria-orientation=vertical]){flex-wrap:nowrap!important;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;gap:4px;padding:5px}
+  .edition-a [role=tablist]:not([aria-orientation=vertical]) [role=tab]{flex:none;padding:0 14px;min-height:44px;white-space:nowrap}
+  .edition-a .colhd{flex-direction:column;align-items:flex-start;gap:12px}
+}
+/* Claude B2：矮視窗時 4–5 則問答也要放進卡片 */
+@media (min-width:761px) and (prefers-reduced-motion:no-preference) and (max-height:900px){
+  .edition-b #life.journey-sticky .jpan ul{gap:6px}
+  .edition-b #life.journey-sticky .jpan h3{font-size:24px;margin-bottom:8px}
+  .edition-b #life.journey-sticky .jpan ul:has(> li:nth-child(4)) li a{font-size:16px;padding:9px 16px;min-height:42px;line-height:1.4}
+}
+
+/* Claude q3：B 人生旅程不再釘住捲動，改點選站點切換 */
+@media (min-width:761px){
+  .edition-b #life.journey-sticky.journey-free{height:auto!important;min-height:0!important;overflow:visible;padding:88px 0 40px}
+  .edition-b #life.journey-sticky.journey-free>.wrap{position:static!important;height:auto!important;padding-top:0;display:block}
+  .edition-b #life.journey-free .stn{cursor:pointer}
+  .edition-b #life.journey-free .stn:hover .dotc{transform:translateY(-4px);box-shadow:0 10px 22px -10px rgba(180,83,42,.6)}
+  .edition-b #life.journey-free .dotc{transition:transform .25s,box-shadow .25s}
+  .edition-b #life.journey-free .jpan:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:36px;padding:22px;min-height:0}
+  .edition-b #life.journey-free .jpic{height:auto;aspect-ratio:4/3;max-height:none}
+  .edition-b #life.journey-free .jpan ul{gap:12px}
+  .edition-b #life.journey-free .jpan h3{font-size:28px;margin-bottom:14px}
+  .edition-b #life.journey-free .jpan ul li a{font-size:18px!important;padding:14px 20px!important;min-height:52px!important}
+}
+/* Claude q3：新聞真照片填滿圖框 */
+.photo7{overflow:hidden;background:#dfe7f7}
+.photo7 img{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;opacity:1!important;display:block}

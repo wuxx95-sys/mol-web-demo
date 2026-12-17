@@ -1,0 +1,24 @@
+/* Claude q52：B 正式版改藍綠（Penny 12/11：客戶喜歡藍綠色），覆蓋共用檔裡的紫色 */
+.edition-b{--k5:#2f7f86;--k5l:#e3f0f1;--lav:#2f7f86;--lav-50:#e3f0f1;--blue-2:#1d5459;--blue-50:#e8f2f2}
+.biz38.o2 .mid{color:#24676d}.biz38.o2 .btn38{background:#24676d}
+.edition-b .bizrow>a:hover::after,.edition-b .bizrow>a:focus-visible::after{--tc:#24676d}
+.snsB .sb[aria-expanded=true] .sc51{color:#24676d}
+.edition-b .promoB .pB{background:linear-gradient(120deg,rgba(224,102,79,.14),rgba(224,154,18,.12) 35%,rgba(47,134,201,.12) 70%,rgba(47,127,134,.18));box-shadow:0 30px 60px -40px rgba(20,60,64,.5)}
+.edition-b .promoB .cStage{box-shadow:0 18px 40px -22px rgba(20,60,64,.55)}
+.edition-b .promoB .cTrack:focus-visible{outline-color:#24676d}
+.edition-b .promoB .cTabs [role=tab][aria-selected=true]{box-shadow:0 12px 24px -14px rgba(20,60,64,.6)!important}
+.edition-b .promoB .cCtl button:hover{background:#24676d;border-color:#24676d}
+.edition-b .fpc .fpi{background:#e8f2f2;color:#24676d}
+.edition-b .fpsort{background:#e8f2f2}
+.edition-b .fpq{background:#2f7f86}
+.edition-b .fpu{color:#24676d}
+.edition-b .lst{background:#e8f2f2}
+.edition-b .lk:nth-child(5n+5) .lkd{background:#2f7f86}
+.snsB .sfab{box-shadow:0 16px 34px -14px rgba(20,60,64,.55)}
+.edition-b .fqchips button{--l:#e8f2f2}
+.edition-b .fqchips .k5{--c:#24676d;--l:#e3f0f1}
+.edition-b .fqlog .bq.k5{--c:#2f7f86}
+/* 深墨字（帶紫）改中性深藍綠墨 */
+.edition-b .fqchips button{--c:#1d3f43}
+/* q56 第 4 則主題色原本仍是梅紫 */
+.edition-b .promoB .cTabs [role=tab]:nth-child(4){--dc:#2f7f86!important}

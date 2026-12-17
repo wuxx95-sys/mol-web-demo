@@ -1,0 +1,4 @@
+/* Claude q6：提案切換膠囊往下捲收起、往上捲出現 */
+(()=>{const b=document.querySelector('.pbar');if(!b)return;let y=scrollY;addEventListener('scroll',()=>{const n=scrollY,atEnd=n+innerHeight>=document.documentElement.scrollHeight-40;b.classList.toggle('hide7',n>y&&n>200&&!atEnd);y=n},{passive:true})})();
+(()=>{const c=document.querySelector('.ck');if(!c||!window.ResizeObserver)return;new ResizeObserver(()=>document.documentElement.style.setProperty('--ckh',c.offsetHeight+'px')).observe(c)})();
+(()=>{const w=document.querySelector('.pbar .wrap');if(!w)return;const b=document.createElement('button');b.type='button';b.className='more7';b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','更多展示功能');b.title='更多展示功能';b.textContent='⋯';b.addEventListener('click',()=>{const o=w.closest('.pbar').classList.toggle('more');b.setAttribute('aria-expanded',o)});w.appendChild(b)})();
