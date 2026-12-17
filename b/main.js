@@ -26,7 +26,7 @@ const sq=([a,b,c,e])=>{const X=a[0]-b[0]+c[0]-e[0],Y=a[1]-b[1]+c[1]-e[1],x1=b[0]
 const mul=(A,B)=>A.map((_,i)=>{const r=i/3|0,c=i%3;return A[r*3]*B[c]+A[r*3+1]*B[c+3]+A[r*3+2]*B[c+6]}),inv=([a,b,c,e,f,g,h,i,j])=>[f*j-g*i,c*i-b*j,b*g-c*f,g*h-e*j,a*j-c*h,c*e-a*g,e*i-f*h,b*h-a*i,a*f-b*e];
 const css=M=>{const[a,b,c,e,f,g,h,i,j]=M.map(v=>v/M[8]);return`matrix3d(${[a,e,0,h,b,f,0,i,0,0,1,0,c,g,0,j].map(v=>+v.toFixed(9)).join()})`};
 if(innerWidth<=760){const so=d.querySelector('.hero picture source');so&&so.remove()}
-let dz=-1;const dive=()=>{const mob=innerWidth<=760;const w=hero.clientWidth,h=hero.clientHeight,V=innerHeight,z=C(y/(V*(mob?.9:1.05))),k=Math.max(w/IW,h/IH),ox=(w-IW*k)*.6,oy=(h-IH*k)*.4;
+let dz=-1;const dive=()=>{const mob=innerWidth<=760;const w=hero.clientWidth,h=hero.clientHeight,V=innerHeight,z=C(y/(V*(mob?.9:1.05))),k=mob?w/IW*1.75:Math.max(w/IW,h/IH),ox=mob?w*.5-1723*k:(w-IW*k)*.6,oy=mob?h-IH*k*.96:(h-IH*k)*.4;if(mob&&dz!==w*1e4+h){dz=w*1e4+h;const g=d.querySelector('.hero .bgl');g.style.cssText=`position:absolute;inset:auto;left:${ox}px;top:${oy}px;width:${IW*k}px;height:${IH*k}px;margin:0`}
  const A=Q0.map(([a,b])=>[a*k+ox,b*k+oy]),s=mob?w/SW*1.04:Math.max(w/SW,h/SH),bx=(w-SW*s)/2,by=mob?(h-SH*s)*.46:0,B=[[bx,by],[bx+SW*s,by],[bx+SW*s,by+SH*s],[bx,by+SH*s]],e=z*z*(3-2*z),zm=1.035,dx=-mx*10*(1-e),dy=-my*7*(1-e),cx=w*.6,cy=h*.5;
  const N=A.map(([a,b],i)=>{const X0=(a-cx)*zm+cx+dx,Y0=(b-cy)*zm+cy+dy;return[X0+(B[i][0]-X0)*e,Y0+(B[i][1]-Y0)*e]}),G=sq(N);
  cam.style.transform=css(mul(G,inv(sq(A))));scr.style.transform=css(mul(G,[1/SW,0,0,0,1/SH,0,0,0,1]));scr.style.opacity=C(z*9);
