@@ -153,3 +153,5 @@ footer{background:var(--deep);padding:36px;display:flex;justify-content:center}f
 #f-zh .fs video{position:relative;z-index:1;background:transparent}
 #f-zh .fs .pz,#f-zh .cue{z-index:2}
 @media(max-width:760px){#f-zh .frost,#f-zh .fs::before{display:none}}
+
+.gt .pw{margin-top:8px;font-weight:600;letter-spacing:.04em}.gt .pw b{color:var(--sun);font-size:1.1em}
